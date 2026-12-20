@@ -1,0 +1,37 @@
+name: Atualizar Preços (/produtos)
+
+on:
+  schedule:
+    # Roda automaticamente todo dia às 05:00 (horário de Brasília / 08:00 UTC)
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Consultar preços vigentes no Mercado Livre e Amazon
+        run: node scripts/update-prices.mjs
+
+      - name: Salvar preços atualizados
+        run: |
+          if [ -n "$(git status --porcelain src/data/produtos.json)" ]; then
+            git config user.name "Aprendemos Juntos Bot"
+            git config user.email "bot@aprendemosjuntos.net"
+            git add src/data/produtos.json
+            git commit -m "chore(produtos): atualizar preços vigentes"
+            git push
+          else
+            echo "Nenhuma alteração de preço hoje."
+          fi
