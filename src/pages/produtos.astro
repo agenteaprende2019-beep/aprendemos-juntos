@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import YouTubeIcon from '../components/YouTubeIcon.astro';
+import InstagramIcon from '../components/InstagramIcon.astro';
+import { SITE } from '../config/site';
+import {
+  PRODUCT_CATEGORIES,
+  RECOMMENDED_PRODUCTS,
+} from '../data/produtos';
+
+const totalProducts = RECOMMENDED_PRODUCTS.length;
+const featuredProducts = RECOMMENDED_PRODUCTS.filter((p) => p.featured);
+---
+
+<BaseLayout
+  title="Produtos Recomendados"
+  description="Links oficiais de todos os produtos, Smart TVs, ar-condicionado, câmeras Wi-Fi, tablets, acessórios automotivos e planos recomendados nos vídeos do Aprendemos Juntos."
+>
+  <section class="lt-shell">
+    <div class="lt-container">
+      <!-- Cabeçalho estilo Linktree Premium AJ -->
+      <header class="lt-profile">
+        <div class="lt-avatar-wrap">
+          <img
+            src="/brand/logo-v2.png"
+            alt="Aprendemos Juntos"
+            class="brand-logo-light"
+            width="64"
+            height="64"
+          />
+          <img
+            src="/brand/logo-v3.png"
+            alt="Aprendemos Juntos"
+            class="brand-logo-dark"
+            width="64"
+            height="64"
+          />
+        </div>
+
+        <span class="pill">Curadoria Oficial · Últimos 20 Vídeos</span>
+        <h1>Produtos & Ofertas Recomendadas</h1>
+        <p>
+          Todos os eletrônicos, Smart TVs, ar-condicionado, câmeras, acessórios e planos testados e indicados por <strong>Mateus Pelisser</strong> no canal <strong>@Aprendemos.Juntos</strong>.
+        </p>
+
+        <div class="lt-social-row">
+          <a href={SITE.youtubeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-yt" style="padding: 8px 15px; font-size: 0.84rem;">
+            <YouTubeIcon size={18} variant="mono" />
+            Canal no YouTube
+          </a>
+          <a href={SITE.instagramCanal} target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.84rem;">
+            <InstagramIcon size={16} />
+            @canalaprendemosjuntos
+          </a>
+          <a href="/midia-kit/" class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.84rem;">
+            Mídia Kit & Parcerias
+          </a>
+        </div>
+      </header>
+
+      <!-- Busca instantânea + Filtro por categoria -->
+      <div class="lt-controls">
+        <div class="search-box" style="max-width: 100%; margin-bottom: 14px;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="search"
+            id="prod-search"
+            placeholder={`Buscar entre ${totalProducts} produtos (ex.: TCL, Midea, WindFree, câmera, Carlinkit, fibra...)`}
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="lt-filter-bar" role="tablist" aria-label="Filtrar produtos por categoria">
+          <button type="button" class="cat-chip active" data-prod-filter="all">
+            Todos ({totalProducts})
+          </button>
+          <button type="button" class="cat-chip" data-prod-filter="featured">
+            Destaques ({featuredProducts.length})
+          </button>
+          {PRODUCT_CATEGORIES.map((cat) => {
+            const count = RECOMMENDED_PRODUCTS.filter((p) => p.category === cat.slug).length;
+            return (
+              <button type="button" class="cat-chip" data-prod-filter={cat.slug}>
+                {cat.shortName} ({count})
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Lista de Links estilo Linktree agrupada por categoria -->
+      <div id="lt-groups">
+        {PRODUCT_CATEGORIES.map((cat) => {
+          const items = RECOMMENDED_PRODUCTS.filter((p) => p.category === cat.slug);
+          return (
+            <div class="lt-group" data-group-cat={cat.slug}>
+              <div class="lt-group-head">
+                <h2>{cat.name}</h2>
+                <span>{items.length} {items.length === 1 ? 'item' : 'itens'}</span>
+              </div>
+
+              <div class="lt-list">
+                {items.map((item) => (
+                  <div
+                    class="lt-item"
+                    data-cat={item.category}
+                    data-featured={item.featured ? 'true' : 'false'}
+                    data-search={`${item.name} ${item.subtitle} ${item.storeLabel} ${item.badge || ''} ${item.videoTitle}`.toLowerCase()}
+                  >
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                      class="lt-card-main"
+                    >
+                      <div class="lt-card-top">
+                        <span class={`lt-store lt-store--${item.store}`}>
+                          {item.storeLabel}
+                        </span>
+                        {item.badge && (
+                          <span class="lt-badge">{item.badge}</span>
+                        )}
+                      </div>
+
+                      <div class="lt-card-row">
+                        <div class="lt-card-text">
+                          <strong>{item.name}</strong>
+                          <span>{item.subtitle}</span>
+                        </div>
+                        <span class="lt-cta-arrow" aria-hidden="true">
+                          Ver oferta ↗
+                        </span>
+                      </div>
+                    </a>
+
+                    <div class="lt-card-footer">
+                      <a
+                        href={`https://www.youtube.com/watch?v=${item.videoId}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="lt-video-link"
+                      >
+                        <YouTubeIcon size={15} variant="color" />
+                        <span>Vídeo: {item.videoTitle}</span>
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <p
+        id="lt-empty"
+        style="display: none; text-align: center; padding: 40px 16px; color: var(--text-muted);"
+      >
+        Nenhum produto encontrado com esse termo. Tente buscar pela marca (ex.: TCL, Samsung, Midea, LG, Carlinkit).
+      </p>
+
+      <!-- Transparência de afiliados -->
+      <aside class="lt-disclaimer">
+        <strong>Transparência:</strong> os links desta página são links oficiais de afiliados (Mercado Livre, Amazon, Magazine Luiza e Melhor Plano). Comprando por eles, você paga exatamente o mesmo preço da loja — muitas vezes com cupons exclusivos — e apoia diretamente a produção dos testes gratuitos do <strong>Aprendemos Juntos</strong>.
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const searchInput = document.getElementById('prod-search');
+    const filterButtons = document.querySelectorAll('[data-prod-filter]');
+    const items = document.querySelectorAll('.lt-item');
+    const groups = document.querySelectorAll('.lt-group');
+    const emptyMsg = document.getElementById('lt-empty');
+    let activeFilter = 'all';
+
+    function normalize(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function applyFilters() {
+      const q = normalize(searchInput ? searchInput.value.trim() : '');
+      const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+      let totalVisible = 0;
+
+      items.forEach(function (el) {
+        const cat = el.getAttribute('data-cat');
+        const isFeatured = el.getAttribute('data-featured') === 'true';
+        const haystack = normalize(el.getAttribute('data-search') || '');
+
+        const matchCat =
+          activeFilter === 'all' ||
+          (activeFilter === 'featured' && isFeatured) ||
+          cat === activeFilter;
+
+        const matchQuery = tokens.every((t) => haystack.includes(t));
+        const show = matchCat && matchQuery;
+        el.style.display = show ? '' : 'none';
+        if (show) totalVisible++;
+      });
+
+      groups.forEach(function (group) {
+        const visibleInGroup = group.querySelectorAll('.lt-item:not([style*="display: none"])').length;
+        group.style.display = visibleInGroup > 0 ? '' : 'none';
+      });
+
+      if (emptyMsg) {
+        emptyMsg.style.display = totalVisible === 0 ? 'block' : 'none';
+      }
+    }
+
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeFilter = btn.getAttribute('data-prod-filter') || 'all';
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilters();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilters);
+    }
+  })();
+</script>
