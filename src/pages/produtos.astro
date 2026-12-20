@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import YouTubeIcon from '../components/YouTubeIcon.astro';
 import {
   PRODUCT_CATEGORIES,
+  PRODUCTS_UPDATED_AT,
   RECOMMENDED_PRODUCTS,
 } from '../data/produtos';
 
@@ -172,7 +173,7 @@ const featuredProducts = RECOMMENDED_PRODUCTS.filter((p) => p.featured);
 
       <!-- Transparência de afiliados e variação de preços -->
       <aside class="lt-disclaimer">
-        <strong>Sobre preços e links:</strong> os valores exibidos foram verificados nos links oficiais em <strong>20/12/2026</strong> e podem sofrer alterações a qualquer momento conforme promoções ou estoque de cada loja. Os links são de afiliados (Mercado Livre, Amazon, Magazine Luiza e Melhor Plano) — você não paga nada a mais por isso e apoia os testes do <strong>Aprendemos Juntos</strong>.
+        <strong>Sobre preços e links:</strong> os valores exibidos são atualizados automaticamente (última verificação em <strong>{PRODUCTS_UPDATED_AT}</strong>) e podem variar conforme promoções ou estoque de cada loja. Os links são de afiliados (Mercado Livre, Amazon, Magazine Luiza, AliExpress e Melhor Plano) — você não paga nada a mais por isso e apoia os testes do <strong>Aprendemos Juntos</strong>.
       </aside>
     </div>
   </section>
