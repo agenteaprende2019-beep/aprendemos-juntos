@@ -18,7 +18,7 @@ const ARTICLES_DIR = path.resolve(process.cwd(), 'src/content/artigos');
 const YOUTUBE_HANDLE = process.env.YOUTUBE_HANDLE || '@Aprendemos.Juntos';
 const YOUTUBE_CHANNEL_ID = process.env.YOUTUBE_CHANNEL_ID || 'UCi7uJOATAjOsoi9UlTl_3DQ';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
-const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
 const INCLUDE_SHORTS = (process.env.INCLUDE_SHORTS || 'false').toLowerCase() === 'true';
 const MAX_NEW_VIDEOS = Number(process.env.MAX_NEW_VIDEOS || '3');
 const MIN_AGE_MINUTES_WITHOUT_CAPTIONS = Number(process.env.MIN_AGE_MINUTES_WITHOUT_CAPTIONS || '45');
