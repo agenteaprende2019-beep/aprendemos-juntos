@@ -13,8 +13,12 @@
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fetchProductMeta } from './update-prices.mjs';
 
 const ARTICLES_DIR = path.resolve(process.cwd(), 'src/content/artigos');
+const PRODUCTS_PATH = path.resolve(process.cwd(), 'src/data/produtos.json');
+const AFFILIATE_URL_RE =
+  /(meli\.la|mercadolivre\.com|link\.amazon|amzn\.to|amazon\.com\.br|a\.co\/|magazineluiza\.onelink\.me|magalu\.com|melhorplano\.net|dada\.link|shope\.ee|s\.shopee\.com\.br|aliexpress\.com|s\.click\.aliexpress\.com|kabum\.com\.br)/i;
 const YOUTUBE_HANDLE = process.env.YOUTUBE_HANDLE || '@Aprendemos.Juntos';
 const YOUTUBE_CHANNEL_ID = process.env.YOUTUBE_CHANNEL_ID || 'UCi7uJOATAjOsoi9UlTl_3DQ';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
@@ -397,6 +401,99 @@ function buildMarkdownFile(article, video) {
   return lines.join('\n');
 }
 
+function detectStore(url) {
+  if (/meli\.la|mercadolivre\.com/i.test(url)) return { store: 'mercadolivre', storeLabel: 'Mercado Livre' };
+  if (/link\.amazon|amzn\.to|amazon\.com|a\.co\//i.test(url)) return { store: 'amazon', storeLabel: 'Amazon' };
+  if (/magazineluiza\.onelink\.me|magalu\.com/i.test(url)) return { store: 'magalu', storeLabel: 'Magazine Luiza' };
+  if (/melhorplano\.net/i.test(url)) return { store: 'melhorplano', storeLabel: 'Melhor Plano' };
+  if (/aliexpress\.com/i.test(url)) return { store: 'oferta', storeLabel: 'AliExpress' };
+  return { store: 'oferta', storeLabel: 'Oferta Oficial' };
+}
+
+function classifyProductCategory(name, videoTitle, store) {
+  const txt = `${name} ${videoTitle}`.toLowerCase();
+  if (store === 'melhorplano' || /fibra|globoplay|plano de celular/i.test(txt)) return 'planos-e-servicos';
+  if (/ar condicionado|ar-condicionado|btu|inverter|windfree|ecomaster|breeze|elgin|t-pro/i.test(txt)) return 'climatizacao';
+  if (/tv box|tv stick|fire tv stick|roku|izy play|vivensis|century|aquário|dongle|projetor|bettdow|everycom|wanbo/i.test(txt)) return 'tv-box-e-projetores';
+  if (/câmera|camera|icsee|yoosee|tapo|alexa|echo dot|fechadura/i.test(txt)) return 'casa-inteligente';
+  if (/carlinkit|android auto|carplay|multimídia|automotiv/i.test(txt)) return 'automotivo';
+  if (/smart tv|hisense|tcl p|tcl c|tcl s|qned|mini led|oled|m75h|s85h/i.test(txt)) return 'smart-tvs';
+  return 'audio-tech-e-casa';
+}
+
+async function syncProductsFromVideo(video) {
+  try {
+    const raw = await fs.readFile(PRODUCTS_PATH, 'utf8');
+    const catalog = JSON.parse(raw);
+    const existingUrls = new Set((catalog.items || []).map((x) => x.url.trim()));
+
+    const lines = (video.description || '').split('\n').map((l) => l.trim()).filter(Boolean);
+    const extracted = [];
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i];
+      const urls = l.match(/https?:\/\/[^\s)]+/gi) || [];
+      for (const rawUrl of urls) {
+        const url = rawUrl.replace(/[.,;]+$/, '');
+        if (!AFFILIATE_URL_RE.test(url) || existingUrls.has(url)) continue;
+        let label = l
+          .replace(/https?:\/\/[^\s)]+/gi, '')
+          .replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\s👉👇🔗📲📺❄️🚘🚀•\-:*]+/gu, '')
+          .replace(/^Confira o (MENOR|MELHOR) PREÇO do\s+/i, '')
+          .replace(/[:\-\s]+$/, '')
+          .trim();
+        if (label.length < 4 && i > 0 && !/https?:\/\//i.test(lines[i - 1])) {
+          label = lines[i - 1]
+            .replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\s👉👇🔗📲📺❄️🚘🚀•\-:*]+/gu, '')
+            .replace(/[:\-\s]+$/, '')
+            .trim();
+        }
+        if (label.length < 4) label = video.title.slice(0, 68);
+        existingUrls.add(url);
+        extracted.push({ url, label: label.slice(0, 84) });
+      }
+    }
+
+    if (extracted.length === 0) return 0;
+
+    const newItems = [];
+    for (const item of extracted) {
+      const { store, storeLabel } = detectStore(item.url);
+      const { image, price } = await fetchProductMeta(item.url);
+      const category = classifyProductCategory(item.label, video.title, store);
+      const cupom = item.label.match(/Cupom\s+([A-Z0-9]+)/i)?.[1];
+      newItems.push({
+        name: item.label,
+        subtitle: `Indicado no vídeo: ${video.title.slice(0, 76)}${video.title.length > 76 ? '…' : ''}`,
+        url: item.url,
+        store,
+        storeLabel,
+        category,
+        ...(cupom ? { badge: `Cupom ${cupom.toUpperCase()}` } : { badge: 'Novo' }),
+        image: image || video.thumbnail || `https://i.ytimg.com/vi/${video.videoId}/maxresdefault.jpg`,
+        imageFit: image ? 'contain' : 'cover',
+        ...(price ? { price } : {}),
+        videoId: video.videoId,
+        videoTitle: video.title,
+      });
+    }
+
+    catalog.items = [...newItems, ...(catalog.items || [])];
+    catalog.updatedAt = new Intl.DateTimeFormat('pt-BR', {
+      timeZone: 'America/Sao_Paulo',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    }).format(new Date());
+
+    await fs.writeFile(PRODUCTS_PATH, JSON.stringify(catalog, null, 2) + '\n', 'utf8');
+    console.log(`✓ ${newItems.length} produto(s) adicionado(s) automaticamente em /produtos.`);
+    return newItems.length;
+  } catch (err) {
+    console.warn('Aviso ao sincronizar produtos:', err.message);
+    return 0;
+  }
+}
+
 async function main() {
   const existingIds = await getExistingYoutubeIds();
   let candidates = [];
@@ -483,6 +580,7 @@ async function main() {
 
     const content = buildMarkdownFile(article, enrichedVideo);
     await fs.writeFile(filePath, content, 'utf8');
+    await syncProductsFromVideo(enrichedVideo);
     existingIds.add(video.videoId);
     createdCount++;
     console.log(`✓ Artigo publicado em src/content/artigos/${fileName}`);
