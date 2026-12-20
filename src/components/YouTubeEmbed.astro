@@ -1,0 +1,67 @@
+---
+import YouTubeIcon from './YouTubeIcon.astro';
+
+interface Props {
+  youtubeId: string;
+  title: string;
+  thumbnail?: string;
+}
+
+const { youtubeId, title, thumbnail } = Astro.props;
+const hdThumb =
+  thumbnail && !thumbnail.includes('/hqdefault.jpg')
+    ? thumbnail
+    : `https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`;
+const fallbackThumb = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
+const watchUrl = `https://www.youtube.com/watch?v=${youtubeId}`;
+---
+
+<div class="yt-facade" data-yt-id={youtubeId} data-yt-title={title}>
+  <img
+    src={hdThumb}
+    alt={`Miniatura em alta resolução do vídeo: ${title}`}
+    loading="eager"
+    width="1280"
+    height="720"
+    onerror={`this.onerror=null;this.src='${fallbackThumb}';`}
+  />
+  <button type="button" class="yt-play-btn" aria-label={`Reproduzir vídeo: ${title}`}>
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M8 5v14l11-7z"></path>
+    </svg>
+  </button>
+  <span class="yt-caption-bar">
+    <YouTubeIcon size={18} variant="color" />
+    Assistir ao vídeo completo aqui
+  </span>
+</div>
+
+<div style="display: flex; justify-content: flex-end; margin: -18px 0 24px;">
+  <a
+    href={watchUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    style="display: inline-flex; align-items: center; gap: 7px; font-size: 0.86rem; color: var(--text-muted); text-decoration: underline;"
+  >
+    <YouTubeIcon size={17} variant="color" />
+    Abrir diretamente no YouTube ↗
+  </a>
+</div>
+
+<script is:inline>
+  document.querySelectorAll('.yt-facade').forEach(function (el) {
+    el.addEventListener('click', function () {
+      const id = el.getAttribute('data-yt-id');
+      const title = el.getAttribute('data-yt-title') || 'Vídeo do YouTube';
+      if (!id) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+      iframe.title = title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      el.innerHTML = '';
+      el.style.cursor = 'default';
+      el.appendChild(iframe);
+    }, { once: true });
+  });
+</script>

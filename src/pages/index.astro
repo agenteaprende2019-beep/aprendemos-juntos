@@ -1,0 +1,226 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import YouTubeIcon from '../components/YouTubeIcon.astro';
+import { CATEGORIES, CATEGORY_MAP, SITE } from '../config/site';
+import {
+  formatDateBR,
+  getArticleFallbackThumbnail,
+  getArticleThumbnail,
+  getPublishedArticles,
+} from '../utils/articles';
+
+const articles = await getPublishedArticles();
+const leadArticle = articles.find((a) => a.data.featured) || articles[0];
+const remaining = articles.filter((a) => a.id !== leadArticle?.id);
+const sideArticles = remaining.slice(0, 2);
+const gridArticles = articles;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    email: SITE.email,
+    sameAs: [SITE.youtubeUrl, SITE.instagramCanal, SITE.instagramMateus],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: SITE.url,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE.url}/buscar/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+];
+---
+
+<BaseLayout title={SITE.name} description={SITE.description} jsonLd={jsonLd}>
+  {leadArticle && (
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <a href={`/artigos/${leadArticle.id}/`} class="hero-lead">
+            <div class="hero-lead-thumb">
+              <img
+                src={getArticleThumbnail(leadArticle)}
+                alt={leadArticle.data.title}
+                loading="eager"
+                width="1280"
+                height="720"
+                onerror={`this.onerror=null;this.src='${getArticleFallbackThumbnail(leadArticle)}';`}
+              />
+              {leadArticle.data.youtubeId && (
+                <span class="thumb-badge">
+                  <YouTubeIcon size={17} variant="color" />
+                  Vídeo + Artigo Completo
+                </span>
+              )}
+            </div>
+            <div class="hero-lead-body">
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span class={`pill cat-pill--${leadArticle.data.category}`}>
+                  {CATEGORY_MAP[leadArticle.data.category]?.shortName || leadArticle.data.category}
+                </span>
+                <span class="pill pill-video">Destaque</span>
+              </div>
+              <h1>{leadArticle.data.title}</h1>
+              <p>{leadArticle.data.description}</p>
+              <div class="meta-row">
+                <span>Por {leadArticle.data.author}</span>
+                <span class="meta-dot"></span>
+                <time datetime={leadArticle.data.pubDate.toISOString()}>
+                  {formatDateBR(leadArticle.data.pubDate)}
+                </time>
+                <span class="meta-dot"></span>
+                <span>{leadArticle.data.readingTime} min de leitura</span>
+              </div>
+            </div>
+          </a>
+
+          <div class="hero-side">
+            <div class="channel-strip">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <img src="/brand/logo-v3.png" alt="AJ" width="36" height="36" style="flex-shrink: 0;" />
+                <div>
+                  <strong>Canal @Aprendemos.Juntos</strong>
+                  <span>299,9K inscritos • 73,8M views totais</span>
+                </div>
+              </div>
+              <a
+                href={SITE.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-yt"
+                style="padding: 8px 14px; font-size: 0.8rem;"
+              >
+                <YouTubeIcon size={18} variant="mono" />
+                Assistir no YouTube
+              </a>
+            </div>
+
+            {sideArticles.map((art) => (
+              <a href={`/artigos/${art.id}/`} class="side-card">
+                <div class="side-card-thumb">
+                  <img
+                    src={getArticleThumbnail(art)}
+                    alt={art.data.title}
+                    loading="eager"
+                    width="1280"
+                    height="720"
+                    onerror={`this.onerror=null;this.src='${getArticleFallbackThumbnail(art)}';`}
+                  />
+                </div>
+                <div>
+                  <span class={`pill cat-pill--${art.data.category}`} style="font-size: 0.68rem; padding: 3px 8px;">
+                    {CATEGORY_MAP[art.data.category]?.shortName || art.data.category}
+                  </span>
+                  <h2>{art.data.title}</h2>
+                  <div class="meta-row" style="padding-top: 0;">
+                    <time datetime={art.data.pubDate.toISOString()}>
+                      {formatDateBR(art.data.pubDate)}
+                    </time>
+                    <span class="meta-dot"></span>
+                    <span>{art.data.readingTime} min</span>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section-block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Últimas Notícias & Tutoriais</h2>
+          <p>Conteúdos atualizados automaticamente a cada novo vídeo no YouTube.</p>
+        </div>
+        <a href="/buscar/" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">
+          Buscar tudo →
+        </a>
+      </div>
+
+      <div class="category-bar" role="tablist" aria-label="Filtrar por editoria">
+        <button type="button" class="cat-chip active" data-filter="all">
+          Todos ({gridArticles.length})
+        </button>
+        {CATEGORIES.map((cat) => {
+          const count = gridArticles.filter((a) => a.data.category === cat.slug).length;
+          return (
+            <button type="button" class="cat-chip" data-filter={cat.slug}>
+              {cat.shortName} {count > 0 ? `(${count})` : ''}
+            </button>
+          );
+        })}
+      </div>
+
+      <div class="articles-grid" id="articles-grid" style="margin-top: 20px;">
+        {gridArticles.map((article) => (
+          <ArticleCard article={article} />
+        ))}
+      </div>
+
+      <p
+        id="empty-filter-msg"
+        style="display: none; text-align: center; padding: 40px 20px; color: var(--text-muted);"
+      >
+        Ainda não há artigos publicados nesta editoria. Assim que o próximo vídeo sair no YouTube, ele aparecerá aqui automaticamente!
+      </p>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="partner-banner">
+      <div>
+        <span class="pill" style="background: rgba(56, 189, 248, 0.2); color: #7dd3fc;">
+          Para Marcas & Agências
+        </span>
+        <h2>Quer divulgar sua marca no Aprendemos Juntos?</h2>
+        <p>
+          Alcance centenas de milhares de pessoas que pesquisam tecnologia todos os dias — com entregas combinadas no YouTube, Instagram e artigos permanentes no Google.
+        </p>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="/midia-kit/" class="btn btn-primary">Ver Mídia Kit & Parcerias</a>
+        <a href={`mailto:${SITE.email}?subject=Parceria%20Aprendemos%20Juntos`} class="btn btn-secondary" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25);">
+          Falar por E-mail
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const buttons = document.querySelectorAll('.cat-chip');
+    const cards = document.querySelectorAll('#articles-grid .article-card');
+    const emptyMsg = document.getElementById('empty-filter-msg');
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const filter = btn.getAttribute('data-filter');
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        let visible = 0;
+        cards.forEach(function (card) {
+          const show = filter === 'all' || card.getAttribute('data-category') === filter;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+
+        if (emptyMsg) {
+          emptyMsg.style.display = visible === 0 ? 'block' : 'none';
+        }
+      });
+    });
+  })();
+</script>

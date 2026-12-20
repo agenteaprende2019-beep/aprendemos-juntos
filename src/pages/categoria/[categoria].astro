@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { CATEGORIES } from '../../config/site';
+import { getPublishedArticles } from '../../utils/articles';
+
+export async function getStaticPaths() {
+  return CATEGORIES.map((category) => ({
+    params: { categoria: category.slug },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const all = await getPublishedArticles();
+const articles = all.filter((a) => a.data.category === category.slug);
+---
+
+<BaseLayout title={category.name} description={category.description}>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Caminho de navegação">
+        <a href="/">Início</a>
+        <span>/</span>
+        <span>{category.shortName}</span>
+      </nav>
+
+      <div style="max-width: 760px; margin-bottom: 32px;">
+        <span class={`pill cat-pill--${category.slug}`}>
+          Editoria • {articles.length} {articles.length === 1 ? 'artigo' : 'artigos'}
+        </span>
+        <h1 style="font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 12px 0 10px;">
+          {category.name}
+        </h1>
+        <p style="margin: 0; color: var(--text-secondary); font-size: 1.04rem;">
+          {category.description}
+        </p>
+      </div>
+
+      {articles.length > 0 ? (
+        <div class="articles-grid">
+          {articles.map((article) => (
+            <ArticleCard article={article} />
+          ))}
+        </div>
+      ) : (
+        <div class="panel-card" style="text-align: center; padding: 48px 24px;">
+          <h3>Novos conteúdos chegando em breve!</h3>
+          <p>
+            Assim que o próximo vídeo desta categoria for publicado em @Aprendemos.Juntos, o artigo aparecerá aqui automaticamente.
+          </p>
+          <div style="margin-top: 12px;">
+            <a href="/" class="btn btn-primary">Voltar para o início</a>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

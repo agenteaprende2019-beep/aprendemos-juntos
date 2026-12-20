@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aprendemosjuntos.net/sitemap-index.xml

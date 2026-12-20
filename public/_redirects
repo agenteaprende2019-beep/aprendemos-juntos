@@ -1,0 +1,7 @@
+# Redirecionamentos 301 (Cloudflare Pages)
+# Se alguma página antiga do Wix tiver tráfego no Google, adicione abaixo:
+# /blog  /  301
+# /portfolio  /midia-kit/  301
+/parcerias  /midia-kit/  301
+/anuncie  /midia-kit/  301
+/contato  /midia-kit/#contato  301

@@ -1,0 +1,62 @@
+---
+import { CATEGORY_MAP } from '../config/site';
+import YouTubeIcon from './YouTubeIcon.astro';
+import {
+  formatDateBR,
+  getArticleFallbackThumbnail,
+  getArticleThumbnail,
+  type ArticleEntry,
+} from '../utils/articles';
+
+interface Props {
+  article: ArticleEntry;
+}
+
+const { article } = Astro.props;
+const cat = CATEGORY_MAP[article.data.category];
+const thumb = getArticleThumbnail(article);
+const fallbackThumb = getArticleFallbackThumbnail(article);
+---
+
+<a
+  href={`/artigos/${article.id}/`}
+  class="article-card"
+  data-category={article.data.category}
+>
+  <div class="card-thumb">
+    <img
+      src={thumb}
+      alt={article.data.title}
+      loading="lazy"
+      decoding="async"
+      width="1280"
+      height="720"
+      onerror={`this.onerror=null;this.src='${fallbackThumb}';`}
+    />
+    {article.data.youtubeId && (
+      <span class="thumb-badge">
+        <YouTubeIcon size={16} variant="color" />
+        Vídeo + Artigo
+      </span>
+    )}
+  </div>
+
+  <div class="card-body">
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+      <span class={`pill cat-pill--${article.data.category}`}>
+        {cat ? cat.shortName : article.data.category}
+      </span>
+    </div>
+
+    <h3 class="card-title">{article.data.title}</h3>
+    <p class="card-excerpt">{article.data.description}</p>
+
+    <div class="meta-row">
+      <time datetime={article.data.pubDate.toISOString()}>
+        {formatDateBR(article.data.pubDate)}
+      </time>
+      <span class="meta-dot"></span>
+      <span>{article.data.readingTime} min de leitura</span>
+    </div>
+  </div>
+</a>

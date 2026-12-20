@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CATEGORIES } from '../config/site';
+---
+
+<BaseLayout
+  title="Buscar artigos"
+  description="Pesquise tutoriais, notícias, dicas de Smart TVs, Windows, Android e reviews no Aprendemos Juntos."
+>
+  <section class="section-block">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Caminho de navegação">
+        <a href="/">Início</a>
+        <span>/</span>
+        <span>Buscar</span>
+      </nav>
+
+      <h1 style="font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 14px;">
+        Buscar no Aprendemos Juntos
+      </h1>
+      <p style="color: var(--text-secondary); margin: 0 0 22px;">
+        Digite o aparelho, aplicativo ou dúvida (ex.: Smart TV Samsung, Windows 11, golpe, roteador).
+      </p>
+
+      <div class="search-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="O que você procura hoje?"
+          autocomplete="off"
+          autofocus
+        />
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;">
+        {CATEGORIES.map((cat) => (
+          <a href={`/categoria/${cat.slug}/`} class="tag-chip">
+            {cat.shortName}
+          </a>
+        ))}
+      </div>
+
+      <p id="search-status" style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px;"></p>
+      <div id="search-results" class="articles-grid"></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const input = document.getElementById('search-input');
+    const resultsEl = document.getElementById('search-results');
+    const statusEl = document.getElementById('search-status');
+    let indexData = [];
+
+    function normalize(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function escapeHtml(str) {
+      return (str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render(items, query) {
+      if (!query.trim()) {
+        statusEl.textContent = `Mostrando os ${items.length} artigos mais recentes:`;
+      } else {
+        statusEl.textContent =
+          items.length === 0
+            ? `Nenhum artigo encontrado para "${query}". Tente outro termo.`
+            : `${items.length} ${items.length === 1 ? 'resultado encontrado' : 'resultados encontrados'} para "${query}":`;
+      }
+
+      const ytSvg =
+        '<svg width="16" height="11" viewBox="0 0 24 17" fill="none" aria-hidden="true"><path d="M23.498 2.655A3.016 3.016 0 0 0 21.376.52C19.505 0 12 0 12 0S4.495 0 2.624.52A3.016 3.016 0 0 0 .502 2.655C0 4.539 0 8.5 0 8.5s0 3.961.502 5.845a3.016 3.016 0 0 0 2.122 2.135C4.495 17 12 17 12 17s7.505 0 9.376-.52a3.016 3.016 0 0 0 2.122-2.135C24 12.461 24 8.5 24 8.5s0-3.961-.502-5.845Z" fill="#FF0000"/><path d="M9.6 12.143 15.84 8.5 9.6 4.857v7.286Z" fill="#FFFFFF"/></svg>';
+
+      resultsEl.innerHTML = items
+        .map(
+          (item) => `
+          <a href="${escapeHtml(item.url)}" class="article-card">
+            <div class="card-thumb">
+              <img
+                src="${escapeHtml(item.thumbnail)}"
+                alt="${escapeHtml(item.title)}"
+                loading="lazy"
+                width="1280"
+                height="720"
+                onerror="this.onerror=null;this.src='${escapeHtml(item.thumbnail.replace('/maxresdefault.jpg', '/hqdefault.jpg'))}';"
+              />
+              ${
+                item.hasVideo
+                  ? `<span class="thumb-badge">${ytSvg} Vídeo + Artigo</span>`
+                  : ''
+              }
+            </div>
+            <div class="card-body">
+              <div><span class="pill cat-pill--${escapeHtml(item.category)}">${escapeHtml(item.categoryName)}</span></div>
+              <h3 class="card-title">${escapeHtml(item.title)}</h3>
+              <p class="card-excerpt">${escapeHtml(item.description)}</p>
+              <div class="meta-row">
+                <span>${escapeHtml(item.dateLabel)}</span>
+                <span class="meta-dot"></span>
+                <span>${item.readingTime} min de leitura</span>
+              </div>
+            </div>
+          </a>
+        `
+        )
+        .join('');
+    }
+
+    function performSearch(query) {
+      const q = normalize(query.trim());
+      if (!q) {
+        render(indexData.slice(0, 12), '');
+        return;
+      }
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const matched = indexData.filter((item) => {
+        const haystack = normalize(
+          [item.title, item.description, item.categoryName, ...(item.tags || [])].join(' ')
+        );
+        return tokens.every((t) => haystack.includes(t));
+      });
+      render(matched, query);
+    }
+
+    fetch('/search-index.json')
+      .then((res) => res.json())
+      .then((data) => {
+        indexData = data;
+        const params = new URLSearchParams(window.location.search);
+        const initialQ = params.get('q') || '';
+        if (input) input.value = initialQ;
+        performSearch(initialQ);
+      })
+      .catch(() => {
+        statusEl.textContent = 'Não foi possível carregar o índice de busca.';
+      });
+
+    if (input) {
+      input.addEventListener('input', function () {
+        performSearch(input.value);
+      });
+    }
+  })();
+</script>

@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InstagramIcon from '../components/InstagramIcon.astro';
+import { MEDIA_KIT, SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Sobre"
+  description="Conheça o Aprendemos Juntos: desde dezembro de 2019 simplificando tecnologia com mais de 73,8 milhões de visualizações."
+>
+  <section class="article-wrap">
+    <nav class="breadcrumbs" aria-label="Caminho de navegação">
+      <a href="/">Início</a>
+      <span>/</span>
+      <span>Sobre</span>
+    </nav>
+
+    <div style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap; margin-bottom: 24px;">
+      <img src="/brand/logo-v1.png" alt="Aprendemos Juntos" class="brand-logo-light" width="96" height="96" style="object-fit: contain;" />
+      <img src="/brand/logo-v4.png" alt="Aprendemos Juntos" class="brand-logo-dark" width="96" height="96" style="object-fit: contain;" />
+      <div>
+        <span class="pill">Desde dezembro de 2019</span>
+        <h1 style="font-size: clamp(1.9rem, 3.4vw, 2.7rem); margin: 10px 0 0;">
+          Tecnologia prática para comprar certo e aproveitar ao máximo.
+        </h1>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>
+        O <strong>Aprendemos Juntos</strong> nasceu no YouTube em dezembro de 2019 com um propósito claro: descomplicar a tecnologia do dia a dia e ajudar pessoas reais a escolherem e configurarem melhor seus dispositivos.
+      </p>
+      <p>
+        Hoje, o canal <a href={SITE.youtubeUrl} target="_blank" rel="noopener noreferrer">{SITE.youtubeHandle}</a> soma <strong>299,9 mil inscritos</strong>, <strong>73,8 milhões de visualizações totais</strong> e <strong>1.570 conteúdos publicados</strong> sobre Smart TVs, smartphones, casa conectada, eletrodomésticos, informática e tecnologia automotiva. No portal <strong>aprendemosjuntos.net</strong>, cada novo vídeo também se transforma em guia e notícia permanente em texto.
+      </p>
+
+      <h2>Nossa equipe</h2>
+    </div>
+
+    <div class="grid-2" style="margin: 18px 0 32px;">
+      {MEDIA_KIT.team.map((member) => (
+        <div class="panel-card">
+          <h3>{member.name}</h3>
+          <span style="font-size: 0.88rem; color: var(--accent-sky); font-weight: 600;">
+            {member.role}
+          </span>
+          <p>{member.bio}</p>
+          <a
+            href={member.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            style="display: inline-flex; align-items: center; gap: 7px; font-size: 0.9rem; font-weight: 600; color: var(--accent-sky);"
+          >
+            <InstagramIcon size={18} />
+            <span>{member.handle} ↗</span>
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <div class="prose">
+      <h2>Transparência editorial</h2>
+      <p>
+        Nossas análises, tutoriais e listas recomendadas priorizam utilidade prática e clareza. Quando um conteúdo inclui parceria comercial ou links de afiliados (como Mercado Livre, Amazon ou parceiros), isso é sinalizado com transparência, mantendo nosso compromisso com recomendações honestas.
+      </p>
+      <p>
+        Para campanhas, imprensa ou parcerias, acesse o <a href="/midia-kit/">Mídia Kit Oficial 2026 / 2027</a> ou escreva para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

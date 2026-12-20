@@ -1,0 +1,260 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import YouTubeIcon from '../../components/YouTubeIcon.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { CATEGORY_MAP, SITE } from '../../config/site';
+import {
+  formatDateLongBR,
+  getArticleThumbnail,
+  getPublishedArticles,
+} from '../../utils/articles';
+
+export async function getStaticPaths() {
+  const articles = await getPublishedArticles();
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const cat = CATEGORY_MAP[article.data.category];
+const thumb = getArticleThumbnail(article);
+const articleUrl = new URL(`/artigos/${article.id}/`, SITE.url).href;
+
+const allArticles = await getPublishedArticles();
+const related = allArticles
+  .filter((a) => a.id !== article.id && a.data.category === article.data.category)
+  .slice(0, 3);
+const fallbackRelated =
+  related.length >= 3
+    ? related
+    : [
+        ...related,
+        ...allArticles
+          .filter((a) => a.id !== article.id && !related.some((r) => r.id === a.id))
+          .slice(0, 3 - related.length),
+      ];
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: article.data.title,
+    description: article.data.description,
+    image: [thumb.startsWith('http') ? thumb : new URL(thumb, SITE.url).href],
+    datePublished: article.data.pubDate.toISOString(),
+    dateModified: (article.data.updatedDate || article.data.pubDate).toISOString(),
+    author: {
+      '@type': 'Person',
+      name: article.data.author,
+      url: `${SITE.url}/sobre/`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.name,
+      url: SITE.url,
+    },
+    mainEntityOfPage: articleUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: SITE.url },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: cat?.shortName || article.data.category,
+        item: `${SITE.url}/categoria/${article.data.category}/`,
+      },
+      { '@type': 'ListItem', position: 3, name: article.data.title, item: articleUrl },
+    ],
+  },
+];
+
+if (article.data.youtubeId) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: article.data.title,
+    description: article.data.description,
+    thumbnailUrl: [thumb],
+    uploadDate: article.data.pubDate.toISOString(),
+    embedUrl: `https://www.youtube-nocookie.com/embed/${article.data.youtubeId}`,
+    contentUrl: `https://www.youtube.com/watch?v=${article.data.youtubeId}`,
+  });
+}
+
+const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${article.data.title} — ${articleUrl}`)}`;
+const twitterHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(article.data.title)}&url=${encodeURIComponent(articleUrl)}`;
+const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`;
+---
+
+<BaseLayout
+  title={article.data.title}
+  description={article.data.description}
+  image={thumb}
+  type="article"
+  publishedTime={article.data.pubDate.toISOString()}
+  modifiedTime={(article.data.updatedDate || article.data.pubDate).toISOString()}
+  jsonLd={jsonLd}
+>
+  <article class="article-wrap">
+    <nav class="breadcrumbs" aria-label="Caminho de navegação">
+      <a href="/">Início</a>
+      <span>/</span>
+      <a href={`/categoria/${article.data.category}/`}>
+        {cat?.shortName || article.data.category}
+      </a>
+      <span>/</span>
+      <span aria-current="page">Artigo</span>
+    </nav>
+
+    <header class="article-header">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+        <a href={`/categoria/${article.data.category}/`} class={`pill cat-pill--${article.data.category}`}>
+          {cat?.name || article.data.category}
+        </a>
+        {article.data.youtubeId && (
+          <span class="pill pill-video">
+            <YouTubeIcon size={15} variant="color" />
+            Vídeo + Guia em Texto
+          </span>
+        )}
+      </div>
+
+      <h1>{article.data.title}</h1>
+      <p class="article-subtitle">{article.data.description}</p>
+
+      <div class="article-byline">
+        <div class="author-inline">
+          <div class="author-avatar" aria-hidden="true">MP</div>
+          <div>
+            <strong>{article.data.author}</strong>
+            <span>Aprendemos Juntos</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <time datetime={article.data.pubDate.toISOString()}>
+            Publicado em {formatDateLongBR(article.data.pubDate)}
+          </time>
+          <span class="meta-dot"></span>
+          <span>{article.data.readingTime} min de leitura</span>
+        </div>
+      </div>
+    </header>
+
+    {article.data.youtubeId && (
+      <YouTubeEmbed
+        youtubeId={article.data.youtubeId}
+        title={article.data.title}
+        thumbnail={thumb}
+      />
+    )}
+
+    {article.data.highlights && article.data.highlights.length > 0 && (
+      <aside class="highlights-box" aria-label="Resumo rápido do artigo">
+        <h2>Pontos principais</h2>
+        <ul>
+          {article.data.highlights.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </aside>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {article.data.tags && article.data.tags.length > 0 && (
+      <div class="tags-list" aria-label="Tags">
+        {article.data.tags.map((tag) => (
+          <span class="tag-chip">#{tag}</span>
+        ))}
+      </div>
+    )}
+
+    <div class="share-bar">
+      <div>
+        <strong style="display: block; font-family: var(--font-display);">Esse guia te ajudou?</strong>
+        <span style="font-size: 0.86rem; color: var(--text-muted);">
+          Compartilhe com quem precisa resolver isso também.
+        </span>
+      </div>
+      <div class="share-actions">
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.84rem;">
+          WhatsApp
+        </a>
+        <a href={twitterHref} target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.84rem;">
+          X / Twitter
+        </a>
+        <a href={linkedinHref} target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.84rem;">
+          LinkedIn
+        </a>
+        <button
+          type="button"
+          id="copy-article-link"
+          data-url={articleUrl}
+          class="btn btn-primary"
+          style="padding: 8px 14px; font-size: 0.84rem;"
+        >
+          Copiar link
+        </button>
+      </div>
+    </div>
+
+    <div class="panel-card" style="margin-top: 26px; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+      <div style="max-width: 560px;">
+        <span class="pill">Sobre o canal</span>
+        <h3 style="margin-top: 8px;">Acompanhe o Aprendemos Juntos no YouTube</h3>
+        <p style="margin-top: 4px;">
+          Novos tutoriais práticos de tecnologia, Smart TVs, Windows, Android e análises toda semana.
+        </p>
+      </div>
+      <a href={SITE.youtubeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-yt">
+        <YouTubeIcon size={20} variant="mono" />
+        Inscrever-se ({SITE.youtubeHandle})
+      </a>
+    </div>
+  </article>
+
+  {fallbackRelated.length > 0 && (
+    <section class="section-block" style="border-top: 1px solid var(--border); background: var(--bg-subtle);">
+      <div class="container">
+        <div class="section-head">
+          <h2>Continue lendo</h2>
+          <a href="/" class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.85rem;">
+            Ver todos os artigos →
+          </a>
+        </div>
+        <div class="articles-grid">
+          {fallbackRelated.map((rel) => (
+            <ArticleCard article={rel} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById('copy-article-link');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      const url = btn.getAttribute('data-url') || window.location.href;
+      navigator.clipboard.writeText(url).then(function () {
+        const prev = btn.textContent;
+        btn.textContent = 'Link copiado!';
+        setTimeout(() => {
+          btn.textContent = prev;
+        }, 2000);
+      });
+    });
+  })();
+</script>

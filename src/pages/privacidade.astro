@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Política de Privacidade"
+  description="Política de privacidade, cookies e proteção de dados (LGPD) do portal Aprendemos Juntos."
+>
+  <article class="article-wrap">
+    <nav class="breadcrumbs" aria-label="Caminho de navegação">
+      <a href="/">Início</a>
+      <span>/</span>
+      <span>Política de Privacidade</span>
+    </nav>
+
+    <h1 style="font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 18px;">
+      Política de Privacidade
+    </h1>
+
+    <div class="prose">
+      <p>
+        A sua privacidade é importante para o <strong>Aprendemos Juntos</strong> (<code>aprendemosjuntos.net</code>). Esta página explica de forma transparente como lidamos com informações durante a sua navegação, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).
+      </p>
+
+      <h2>1. Coleta de dados</h2>
+      <p>
+        Nosso portal tem caráter informativo e não exige cadastro para leitura dos artigos. Podemos utilizar cookies essenciais (como sua preferência de tema claro/escuro salva apenas no seu navegador) e ferramentas de análise agregada de tráfego para entender quais tutoriais são mais úteis para o público.
+      </p>
+
+      <h2>2. Vídeos incorporados do YouTube</h2>
+      <p>
+        Nossos artigos incorporam vídeos do canal <strong>{SITE.youtubeHandle}</strong> utilizando o modo de privacidade aprimorada do YouTube (<code>youtube-nocookie.com</code>), carregado apenas quando você opta por reproduzir o vídeo.
+      </p>
+
+      <h2>3. Publicidade e links de afiliados</h2>
+      <p>
+        Este site pode exibir anúncios (como Google AdSense) e conter links de afiliados para lojas parceiras. Caso você realize uma compra por meio desses links, podemos receber uma comissão sem qualquer custo adicional para você.
+      </p>
+
+      <h2>4. Contato</h2>
+      <p>
+        Em caso de dúvidas ou solicitações relacionadas aos seus dados, entre em contato pelo e-mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

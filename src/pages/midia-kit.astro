@@ -1,0 +1,861 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import YouTubeIcon from '../components/YouTubeIcon.astro';
+import InstagramIcon from '../components/InstagramIcon.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { MEDIA_KIT, SITE } from '../config/site';
+
+const mailtoProposal = `mailto:${SITE.email}?subject=${encodeURIComponent(
+  'Proposta Comercial / Parceria — Aprendemos Juntos'
+)}&body=${encodeURIComponent(
+  'Olá Mateus,\n\nGostaria de conversar sobre uma parceria comercial com o Aprendemos Juntos.\n\n• Marca / Empresa:\n• Formato de interesse (Vídeo Dedicado $200 / Inserção 30s $100 / Link 6 meses $70 / Permuta acima de US$ 200):\n• Período desejado:\n• Detalhes da campanha:\n'
+)}`;
+
+const whatsappProposal = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  'Olá Mateus! Vi o Mídia Kit do Aprendemos Juntos e gostaria de conversar sobre uma parceria comercial.'
+)}`;
+
+// Pontos do gráfico SVG de Evolução Anual (viewBox 560x185)
+const maxAnnual = 15;
+const annualPts = MEDIA_KIT.scale.annualEvolution.map((item, idx, arr) => {
+  const x = 36 + (idx * 488) / (arr.length - 1);
+  const y = 148 - (item.value / maxAnnual) * 114;
+  return { ...item, x: Math.round(x), y: Math.round(y) };
+});
+const polylinePoints = annualPts.map((p) => `${p.x},${p.y}`).join(' ');
+const areaPoints = `${annualPts[0].x},148 ${polylinePoints} ${annualPts[annualPts.length - 1].x},148`;
+
+const maxMonthly = Math.max(...MEDIA_KIT.scale.monthly2026.map((m) => m.value));
+const maxAge = Math.max(...MEDIA_KIT.demographics.ageGroups.map((a) => a.pct));
+---
+
+<BaseLayout
+  title="Mídia Kit & Parcerias"
+  description="Mídia Kit Oficial 2026/2027 do Aprendemos Juntos: 299,9K inscritos, 73,8M de views totais, 2,15M views/28d e 96,9% público brasileiro."
+>
+  <div class="mk-page">
+    <!-- CAPA OFICIAL -->
+    <section class="mk-hero">
+      <div class="container">
+        <div class="mk-cover">
+          <div class="mk-cover-top">
+            <span>{MEDIA_KIT.edition}</span>
+            <span class="mk-cover-brand">
+              <img src="/brand/logo-v3.png" alt="AJ" width="32" height="32" />
+              APRENDEMOS JUNTOS
+            </span>
+          </div>
+
+          <div class="mk-cover-center">
+            <h1>
+              {MEDIA_KIT.headline}<br />
+              <span class="mk-gradient-text">{MEDIA_KIT.headlineAccent}</span>
+            </h1>
+            <p>{MEDIA_KIT.subheadline}</p>
+
+            <div class="mk-contact-pill">
+              <span>{SITE.email}</span>
+              <span style="opacity: 0.45;">·</span>
+              <a
+                href={SITE.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style="display: inline-flex; align-items: center; gap: 7px;"
+              >
+                <YouTubeIcon size={18} variant="color" />
+                youtube.com/@aprendemos.juntos
+              </a>
+            </div>
+
+            <div class="no-print" style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+              <a href={mailtoProposal} class="btn btn-primary">
+                Solicitar proposta comercial
+              </a>
+              <button
+                type="button"
+                id="copy-email-btn"
+                data-email={SITE.email}
+                class="btn btn-secondary"
+                style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(124,196,255,0.32);"
+              >
+                Copiar e-mail
+              </button>
+              <button
+                type="button"
+                id="print-kit-btn"
+                class="btn btn-secondary"
+                style="background: transparent; color: #dbeafe; border-color: rgba(124,196,255,0.24);"
+              >
+                Salvar em PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="mk-hero-kpis">
+            {MEDIA_KIT.heroStats.map((item) => (
+              <div class="mk-kpi-bar">
+                <strong>{item.value}</strong>
+                <span>{item.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 · POSICIONAMENTO & AUTORIDADE -->
+    <section class="mk-section" style="border-top: none; padding-top: 20px;">
+      <div class="container">
+        <span class="mk-kicker">01 · Posicionamento & Autoridade</span>
+        <h2 class="mk-section-title">{MEDIA_KIT.authority.title}</h2>
+        <p class="mk-section-sub">{MEDIA_KIT.authority.subtitle}</p>
+
+        <div class="grid-2" style="align-items: stretch;">
+          <div class="mk-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 22px;">
+            <div>
+              <div style="display: flex; align-items: center; gap: 18px; margin-bottom: 18px;">
+                <img src="/brand/logo-v1.png" alt="Aprendemos Juntos" class="brand-logo-light" width="76" height="76" style="object-fit: contain; flex-shrink: 0;" />
+                <img src="/brand/logo-v4.png" alt="Aprendemos Juntos" class="brand-logo-dark" width="76" height="76" style="object-fit: contain; flex-shrink: 0;" />
+                <div>
+                  <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent-sky); text-transform: uppercase;">
+                    <YouTubeIcon size={16} variant="color" />
+                    Canal @Aprendemos.Juntos
+                  </span>
+                  <h3 style="font-size: 1.3rem; margin: 4px 0 0;">
+                    {MEDIA_KIT.authority.cardTitle}
+                  </h3>
+                </div>
+              </div>
+
+              {MEDIA_KIT.authority.paragraphs.map((p) => (
+                <p style="color: var(--text-secondary); margin: 0 0 14px; font-size: 0.96rem;">
+                  {p}
+                </p>
+              ))}
+            </div>
+
+            <div class="grid-3" style="padding-top: 18px; border-top: 1px solid var(--border); gap: 14px;">
+              {MEDIA_KIT.authority.miniStats.map((ms) => (
+                <div>
+                  <div style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--text);">
+                    {ms.value}
+                  </div>
+                  <div style="font-size: 0.8rem; color: var(--text-muted);">{ms.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            {MEDIA_KIT.authority.differentials.map((diff) => (
+              <div class="mk-card" style="flex: 1;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;">
+                  <h3 style="margin: 0; font-size: 1.08rem;">{diff.title}</h3>
+                  <span class="pill">{diff.badge}</span>
+                </div>
+                <p style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;">
+                  {diff.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · ESCALA, ALCANCE & CONSISTÊNCIA -->
+    <section class="mk-section">
+      <div class="container">
+        <span class="mk-kicker">02 · Escala, Alcance & Consistência</span>
+        <h2 class="mk-section-title">{MEDIA_KIT.scale.title}</h2>
+        <p class="mk-section-sub">{MEDIA_KIT.scale.subtitle}</p>
+
+        <div class="mk-scale-grid">
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="grid-2" style="gap: 14px;">
+              {MEDIA_KIT.scale.cards28d.map((card) => (
+                <div class="mk-card" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 158px;">
+                  <div>
+                    <div style="font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-sky); margin-bottom: 6px;">
+                      {card.kicker}
+                    </div>
+                    <div class="mk-stat-big">{card.value}</div>
+                  </div>
+                  <p style="margin: 12px 0 0; font-size: 0.84rem; color: var(--text-muted);">
+                    {card.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div class="mk-card">
+              <div class="grid-3" style="gap: 12px;">
+                {MEDIA_KIT.scale.quickHighlights.map((qh) => (
+                  <div>
+                    <div style="font-family: var(--font-display); font-size: 1.32rem; font-weight: 800; color: var(--accent-sky);">
+                      {qh.value}
+                    </div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">{qh.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <!-- Evolução Anual SVG -->
+            <div class="mk-card">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+                <strong style="font-family: var(--font-display); font-size: 1rem;">
+                  Evolução Anual — Visualizações Intencionais
+                </strong>
+                <span style="font-size: 0.8rem; color: var(--accent-sky); font-weight: 600;">
+                  4 anos seguidos acima de 13M/ano
+                </span>
+              </div>
+
+              <svg viewBox="0 0 560 182" width="100%" aria-label="Gráfico de evolução anual de visualizações de 2020 a 2026">
+                <defs>
+                  <linearGradient id="ajAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" style="stop-color: var(--chart-area-top);" />
+                    <stop offset="100%" style="stop-color: var(--chart-area-bottom);" />
+                  </linearGradient>
+                </defs>
+                <line x1="28" y1="34" x2="540" y2="34" stroke="var(--chart-grid)" />
+                <line x1="28" y1="72" x2="540" y2="72" stroke="var(--chart-grid)" />
+                <line x1="28" y1="110" x2="540" y2="110" stroke="var(--chart-grid)" />
+                <line x1="28" y1="148" x2="540" y2="148" stroke="var(--chart-grid)" />
+
+                <polygon points={areaPoints} fill="url(#ajAreaGrad)" />
+                <polyline
+                  points={polylinePoints}
+                  fill="none"
+                  stroke="var(--chart-line)"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                {annualPts.map((pt) => (
+                  <g>
+                    <circle cx={pt.x} cy={pt.y} r="5" fill="var(--chart-dot-fill)" stroke="var(--chart-dot-stroke)" stroke-width="2.5" />
+                    <text
+                      x={pt.x}
+                      y={pt.y - 12}
+                      text-anchor="middle"
+                      fill="currentColor"
+                      font-size="11"
+                      font-weight="700"
+                    >
+                      {pt.label}
+                    </text>
+                    <text
+                      x={pt.x}
+                      y="170"
+                      text-anchor="middle"
+                      fill="var(--chart-label)"
+                      font-size="11"
+                      font-weight="600"
+                    >
+                      {pt.year}
+                    </text>
+                  </g>
+                ))}
+              </svg>
+            </div>
+
+            <!-- Consistência Mensal 2026 -->
+            <div class="mk-card">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                <strong style="font-family: var(--font-display); font-size: 1rem;">
+                  Consistência Mensal em 2026
+                </strong>
+                <span style="font-size: 0.78rem; color: var(--accent-sky); font-weight: 600;">
+                  Média Jan–Nov: 1,16M intencionais/mês (em milhões)
+                </span>
+              </div>
+
+              <div class="mk-bars-row">
+                {MEDIA_KIT.scale.monthly2026.map((m) => (
+                  <div class="mk-bar-col">
+                    <span class="mk-bar-val">{m.label.replace('M', '')}</span>
+                    <div
+                      class:list={['mk-bar-fill', m.partial && 'muted']}
+                      style={`height: ${Math.round((m.value / maxMonthly) * 100)}%;`}
+                    />
+                    <span class="mk-bar-lbl">{m.month}</span>
+                  </div>
+                ))}
+              </div>
+              <p style="margin: 10px 0 0; font-size: 0.76rem; color: var(--text-muted);">
+                *Dezembro parcial até 18/12/2026.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · PERFIL DEMOGRÁFICO -->
+    <section class="mk-section">
+      <div class="container">
+        <span class="mk-kicker">03 · Perfil Demográfico da Audiência</span>
+        <h2 class="mk-section-title">{MEDIA_KIT.demographics.title}</h2>
+        <p class="mk-section-sub">{MEDIA_KIT.demographics.subtitle}</p>
+
+        <div class="grid-3">
+          <!-- Gênero -->
+          <div class="mk-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3 style="margin: 0 0 4px;">Gênero</h3>
+              <p style="margin: 0 0 18px; font-size: 0.84rem; color: var(--text-muted);">
+                Distribuição por visualizações (28d)
+              </p>
+
+              <div style="display: flex; justify-content: center; margin-bottom: 18px;">
+                <svg viewBox="0 0 140 140" width="144" height="144" aria-label="84,8% masculino, 15,1% feminino">
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="15" />
+                  <circle
+                    cx="70"
+                    cy="70"
+                    r="52"
+                    fill="none"
+                    stroke="#2563eb"
+                    stroke-width="15"
+                    stroke-dasharray={`${(84.8 / 100) * 326.7} 326.7`}
+                    transform="rotate(-90 70 70)"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    cx="70"
+                    cy="70"
+                    r="52"
+                    fill="none"
+                    stroke="#38bdf8"
+                    stroke-width="15"
+                    stroke-dasharray={`${(15.1 / 100) * 326.7} 326.7`}
+                    stroke-dashoffset={`-${(84.8 / 100) * 326.7}`}
+                    transform="rotate(-90 70 70)"
+                  />
+                  <text x="70" y="68" text-anchor="middle" fill="currentColor" font-size="22" font-weight="800">
+                    84,8%
+                  </text>
+                  <text x="70" y="84" text-anchor="middle" fill="var(--chart-label)" font-size="9" font-weight="700">
+                    MASCULINO
+                  </text>
+                </svg>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                {MEDIA_KIT.demographics.gender.map((g) => (
+                  <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.9rem; padding: 6px 10px; border-radius: 8px; background: var(--bg-subtle);">
+                    <span style="display: inline-flex; align-items: center; gap: 8px;">
+                      <span style={`width: 9px; height: 9px; border-radius: 50%; background: ${g.color};`} />
+                      {g.label}
+                    </span>
+                    <strong>{g.pct.toFixed(1).replace('.', ',')}%</strong>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <p style="margin: 16px 0 0; font-size: 0.84rem; color: var(--text-muted);">
+              Forte aderência ao perfil decisor de tecnologia, eletrônicos, casa conectada e automotivo.
+            </p>
+          </div>
+
+          <!-- Faixa Etária -->
+          <div class="mk-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                <h3 style="margin: 0;">Faixa Etária</h3>
+                <span class="pill">Núcleo Decisor · 62,7%</span>
+              </div>
+              <p style="margin: 4px 0 0; font-size: 0.84rem; color: var(--text-muted);">
+                Alta concentração em adultos economicamente ativos
+              </p>
+
+              <div class="mk-age-grid">
+                {MEDIA_KIT.demographics.ageGroups.map((a) => (
+                  <div class="mk-bar-col">
+                    <span class="mk-bar-val">{a.pct.toFixed(1).replace('.', ',')}%</span>
+                    <div
+                      class:list={['mk-bar-fill', !a.core && 'muted']}
+                      style={`height: ${Math.round((a.pct / maxAge) * 100)}%;`}
+                    />
+                    <span class="mk-bar-lbl">{a.range}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <p style="margin: 16px 0 0; font-size: 0.84rem; color: var(--text-secondary);">
+              <strong>90,0% têm 25 anos ou mais</strong> · 62,7% estão entre 25 e 54 anos (pico em 35–44 anos com 23,0%) e 27,3% têm 55+ anos.
+            </p>
+          </div>
+
+          <!-- Geografia & Comportamento -->
+          <div class="mk-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 18px;">
+            <div>
+              <h3 style="margin: 0 0 4px;">Geografia & Descoberta</h3>
+              <p style="margin: 0 0 14px; font-size: 0.84rem; color: var(--text-muted);">
+                Principais países (visualizações · 28d)
+              </p>
+
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                {MEDIA_KIT.demographics.geo.map((item) => (
+                  <div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                      <span>{item.country}</span>
+                      <strong style="color: var(--accent-sky);">{item.pct.toFixed(1).replace('.', ',')}%</strong>
+                    </div>
+                    <div class="mk-progress-track">
+                      <div class="mk-progress-fill" style={`width: ${Math.max(4, item.pct)}%;`} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 style="margin: 0 0 10px; font-size: 0.96rem;">Comportamento Mensal</h4>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                {MEDIA_KIT.demographics.behavior.map((b) => (
+                  <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.88rem; padding: 6px 10px; border-radius: 8px; background: var(--bg-subtle);">
+                    <span style="display: inline-flex; align-items: center; gap: 8px;">
+                      <span style={`width: 9px; height: 9px; border-radius: 50%; background: ${b.color};`} />
+                      {b.label}
+                    </span>
+                    <strong>{b.pct.toFixed(1).replace('.', ',')}%</strong>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · DISPOSITIVOS, ATENÇÃO & HÁBITOS -->
+    <section class="mk-section">
+      <div class="container">
+        <span class="mk-kicker">04 · Dispositivos, Atenção & Hábitos de Consumo</span>
+        <h2 class="mk-section-title">{MEDIA_KIT.devices.title}</h2>
+        <p class="mk-section-sub">{MEDIA_KIT.devices.subtitle}</p>
+
+        <div class="grid-2">
+          <div class="mk-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 18px;">
+            <div>
+              <h3 style="margin: 0 0 4px;">Tipo de Dispositivo (Tempo de Exibição · 28d)</h3>
+              <p style="margin: 0 0 18px; font-size: 0.84rem; color: var(--text-muted);">
+                Impacto simultâneo em smartphone e Smart TV
+              </p>
+
+              <div style="display: grid; grid-template-columns: 140px 1fr; gap: 20px; align-items: center;">
+                <svg viewBox="0 0 140 140" width="136" height="136" aria-label="48,6% celular, 39,5% Smart TV">
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="15" />
+                  <circle
+                    cx="70"
+                    cy="70"
+                    r="52"
+                    fill="none"
+                    stroke="#2563eb"
+                    stroke-width="15"
+                    stroke-dasharray={`${(48.6 / 100) * 326.7} 326.7`}
+                    transform="rotate(-90 70 70)"
+                  />
+                  <circle
+                    cx="70"
+                    cy="70"
+                    r="52"
+                    fill="none"
+                    stroke="#38bdf8"
+                    stroke-width="15"
+                    stroke-dasharray={`${(39.5 / 100) * 326.7} 326.7`}
+                    stroke-dashoffset={`-${(48.6 / 100) * 326.7}`}
+                    transform="rotate(-90 70 70)"
+                  />
+                  <circle
+                    cx="70"
+                    cy="70"
+                    r="52"
+                    fill="none"
+                    stroke="#818cf8"
+                    stroke-width="15"
+                    stroke-dasharray={`${(10.6 / 100) * 326.7} 326.7`}
+                    stroke-dashoffset={`-${(88.1 / 100) * 326.7}`}
+                    transform="rotate(-90 70 70)"
+                  />
+                  <text x="70" y="68" text-anchor="middle" fill="currentColor" font-size="21" font-weight="800">
+                    39,5%
+                  </text>
+                  <text x="70" y="84" text-anchor="middle" fill="var(--chart-label)" font-size="8.5" font-weight="700">
+                    EM SMART TV
+                  </text>
+                </svg>
+
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  {MEDIA_KIT.devices.breakdown.map((d) => (
+                    <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.88rem; padding: 6px 10px; border-radius: 8px; background: var(--bg-subtle);">
+                      <span style="display: inline-flex; align-items: center; gap: 8px;">
+                        <span style={`width: 9px; height: 9px; border-radius: 50%; background: ${d.color};`} />
+                        {d.label}
+                      </span>
+                      <strong>{d.pct.toFixed(1).replace('.', ',')}%</strong>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div style="padding: 14px 16px; border-radius: 12px; background: var(--bg-subtle); font-size: 0.86rem; color: var(--text-secondary);">
+              <strong style="color: var(--text);">Diferencial Smart TV (Covisualização 1,44x):</strong> em quase 40% das horas exibidas, o conteúdo é assistido em tela grande na sala de estar com média de 1,44 espectadores por sessão — amplificando o alcance real da marca dentro do lar.
+            </div>
+          </div>
+
+          <div class="mk-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 18px;">
+            <div>
+              <h3 style="margin: 0 0 4px;">Quando a Audiência Está Online (GMT-03:00)</h3>
+              <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted);">
+                Pico diário das 19h às 22h · Sábado 15h–22h · Domingo 12h–22h
+              </p>
+
+              <div class="mk-heatmap">
+                <div></div>
+                {MEDIA_KIT.devices.heatmapDays.map((day) => (
+                  <div class="mk-hm-head">{day}</div>
+                ))}
+
+                {MEDIA_KIT.devices.heatmapRows.map((row) => (
+                  <>
+                    <div class="mk-hm-slot">{row.slot}</div>
+                    {row.levels.map((lvl) => (
+                      <div class={`mk-hm-cell mk-hm-${lvl}`} />
+                    ))}
+                  </>
+                ))}
+              </div>
+
+              <div class="mk-hm-legend">
+                <span><i class="mk-hm-swatch mk-hm-0" /> Baixa (0h–7h)</span>
+                <span><i class="mk-hm-swatch mk-hm-1" /> Média</span>
+                <span><i class="mk-hm-swatch mk-hm-2" /> Pico de audiência</span>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;">
+                Qualidade de Atenção & Engajamento
+              </div>
+              <div class="grid-3" style="gap: 10px;">
+                {MEDIA_KIT.devices.engagement.map((e) => (
+                  <div style="padding: 12px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border);">
+                    <div style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--accent-sky);">
+                      {e.value}
+                    </div>
+                    <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">
+                      {e.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · EDITORIAS & TERRITÓRIOS DE MARCA -->
+    <section class="mk-section">
+      <div class="container">
+        <span class="mk-kicker">05 · Editorias & Territórios de Marca</span>
+        <h2 class="mk-section-title">6 verticais consolidadas em 1.464 vídeos ativos.</h2>
+        <p class="mk-section-sub">
+          Distribuição real do catálogo do Aprendemos Juntos por território temático e volume acumulado de visualizações.
+        </p>
+
+        <div class="mk-scale-grid">
+          <div class="mk-card" style="display: flex; flex-direction: column; gap: 18px;">
+            {MEDIA_KIT.verticals.map((v) => (
+              <div>
+                <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+                  <div>
+                    <strong style="font-family: var(--font-display); font-size: 0.98rem;">
+                      {v.title}
+                    </strong>
+                    <div style="font-size: 0.82rem; color: var(--text-muted);">{v.examples}</div>
+                  </div>
+                  <div style="text-align: right; flex-shrink: 0;">
+                    <strong style="color: var(--accent-sky); font-size: 0.96rem; display: block;">
+                      {v.views}
+                    </strong>
+                    <span style="font-size: 0.76rem; color: var(--text-muted);">{v.videos}</span>
+                  </div>
+                </div>
+                <div class="mk-progress-track">
+                  <div class="mk-progress-fill" style={`width: ${v.pct}%;`} />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="mk-card">
+            <h3 style="margin: 0 0 4px;">Fit Ideal para Marcas</h3>
+            <p style="margin: 0 0 16px; font-size: 0.86rem; color: var(--text-muted);">
+              Segmentos com maior aderência orgânica no canal
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              {MEDIA_KIT.brandFits.map((fit) => (
+                <div style="padding: 13px 15px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border);">
+                  <strong style="display: block; font-family: var(--font-display); font-size: 0.96rem; margin-bottom: 3px;">
+                    {fit.title}
+                  </strong>
+                  <span style="font-size: 0.85rem; color: var(--text-secondary);">
+                    {fit.description}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · CASES & VÍDEOS DE ALTA PERFORMANCE -->
+    <section class="mk-section">
+      <div class="container">
+        <span class="mk-kicker">06 · Cases & Vídeos de Alta Performance</span>
+        <h2 class="mk-section-title">Conteúdos reais que geram alcance e conversão.</h2>
+        <p class="mk-section-sub">
+          Exemplos reais do equilíbrio entre lançamentos de explosão rápida e guias técnicos evergreen que performam todos os meses.
+        </p>
+
+        <div class="grid-3">
+          {MEDIA_KIT.cases.map((c) => (
+            <a
+              href={`https://www.youtube.com/watch?v=${c.youtubeId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mk-case-card"
+            >
+              <div class="mk-case-thumb">
+                <img
+                  src={`https://i.ytimg.com/vi/${c.youtubeId}/maxresdefault.jpg`}
+                  alt={c.title}
+                  loading="lazy"
+                  width="1280"
+                  height="720"
+                  onerror={`this.onerror=null;this.src='https://i.ytimg.com/vi/${c.youtubeId}/hqdefault.jpg';`}
+                />
+                <span class="mk-case-tag">{c.tag}</span>
+              </div>
+              <div class="mk-case-body">
+                <h3>{c.title}</h3>
+                <div class="mk-case-metrics">
+                  <strong>{c.metricPrimary}</strong>
+                  <span>{c.metricSecondary}</span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <div class="mk-card" style="margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; font-size: 0.88rem; color: var(--text-secondary);">
+          {MEDIA_KIT.casesSummary.map((line) => (
+            <span>• {line}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · FORMATOS DE PARCERIA & INVESTIMENTO -->
+    <section class="mk-section" id="investimento">
+      <div class="container">
+        <span class="mk-kicker">07 · Formatos de Parceria & Investimento</span>
+        <h2 class="mk-section-title">Três formatos, valores definidos.</h2>
+        <p class="mk-section-sub">
+          Tabela de investimento em dólares americanos (USD) — transparência e agilidade para fechar sua campanha.
+        </p>
+
+        <div class="grid-3">
+          {MEDIA_KIT.pricing.map((plan) => (
+            <div class:list={['mk-price-card', plan.featured && 'featured']}>
+              <span class="mk-price-badge">{plan.badge}</span>
+              <h3 style="margin: 0; font-size: 1.25rem;">{plan.title}</h3>
+              <div class="mk-price-amount">
+                <span>{plan.price}</span>
+                <small>{plan.currency}</small>
+              </div>
+              <p style="margin: 0; font-size: 0.92rem; line-height: 1.65;">
+                {plan.description}
+              </p>
+              <div class="no-print" style="margin-top: auto; padding-top: 10px;">
+                <a
+                  href={mailtoProposal}
+                  class:list={['btn', plan.featured ? 'btn-secondary' : 'btn-primary']}
+                  style={plan.featured ? 'width: 100%; background: #ffffff; color: #0031a8; border-color: transparent;' : 'width: 100%;'}
+                >
+                  Solicitar este formato
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · POLÍTICA DE PERMUTA & DIRETRIZES COMERCIAIS -->
+    <section class="mk-section" id="permuta">
+      <div class="container">
+        <span class="mk-kicker">08 · Política de Permuta & Diretrizes Comerciais</span>
+        <h2 class="mk-section-title">Condições claras, resultados mensuráveis.</h2>
+        <p class="mk-section-sub">
+          Como funciona a permuta de produtos físicos e o que toda marca parceira recebe.
+        </p>
+
+        <div class="grid-2" style="align-items: stretch;">
+          <div class="mk-barter-card">
+            <span class="mk-price-badge" style="background: #ffffff; color: #0031a8;">
+              {MEDIA_KIT.barter.badge}
+            </span>
+            <div style="font-size: 0.98rem; color: #dbeafe; margin-top: 4px;">
+              {MEDIA_KIT.barter.thresholdLabel}
+            </div>
+            <div class="mk-barter-value">{MEDIA_KIT.barter.thresholdValue}</div>
+            <p style="margin: 6px 0 0; color: #dbeafe; font-size: 0.96rem; line-height: 1.65;">
+              {MEDIA_KIT.barter.description}
+            </p>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            {MEDIA_KIT.barter.guidelines.map((g) => (
+              <div class="mk-card" style="flex: 1;">
+                <h3 style="margin: 0 0 6px; font-size: 1.08rem;">{g.title}</h3>
+                <p style="margin: 0; font-size: 0.92rem; color: var(--text-secondary);">
+                  {g.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · FORMATOS ADICIONAIS, EQUIPE & CONTATO -->
+    <section class="mk-section" id="contato">
+      <div class="container">
+        <span class="mk-kicker">09 · Formatos Comerciais & Contato Direto</span>
+        <h2 class="mk-section-title">Soluções sob medida e contato direto</h2>
+        <p class="mk-section-sub">
+          Cada entrega no YouTube pode ser combinada com presença editorial permanente em aprendemosjuntos.net.
+        </p>
+
+        <div class="grid-4">
+          {MEDIA_KIT.formats.map((f) => (
+            <div class="mk-card" style="display: flex; flex-direction: column; gap: 10px;">
+              <span style="font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-sky);">
+                {f.number}
+              </span>
+              <h3 style="margin: 0; font-size: 1.08rem;">{f.title}</h3>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--text-secondary);">
+                {f.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div class="grid-2" style="margin-top: 22px;">
+          {MEDIA_KIT.team.map((member) => (
+            <div class="mk-card" style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;">
+              <div>
+                <h3 style="margin: 0 0 2px; font-size: 1.08rem;">{member.name}</h3>
+                <span style="font-size: 0.86rem; color: var(--text-muted);">{member.role}</span>
+              </div>
+              <a
+                href={member.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary no-print"
+                style="padding: 8px 14px; font-size: 0.84rem;"
+              >
+                <InstagramIcon size={17} />
+                {member.handle}
+              </a>
+            </div>
+          ))}
+        </div>
+
+        <div class="mk-cta-box">
+          <div style="font-size: 0.86rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #93c5fd; margin-bottom: 10px;">
+            Mateus Pelisser · Creator
+          </div>
+          <h2>
+            Vamos construir <span class="mk-gradient-text">sua próxima campanha?</span>
+          </h2>
+          <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
+            <a href={whatsappProposal} target="_blank" rel="noopener noreferrer" class="mk-contact-pill" style="margin-bottom: 0;">
+              <WhatsAppIcon size={18} />
+              <strong>{SITE.whatsappDisplay}</strong>
+            </a>
+            <a href={mailtoProposal} class="mk-contact-pill" style="margin-bottom: 0;">
+              <strong>{SITE.email}</strong>
+            </a>
+          </div>
+          <p style="margin: 0 0 24px; color: #b8cde9; font-size: 0.96rem;">
+            Propostas comerciais, pacotes e valores personalizados sob consulta.
+          </p>
+          <div class="no-print" style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <a href={whatsappProposal} target="_blank" rel="noopener noreferrer" class="btn btn-wa">
+              <WhatsAppIcon size={19} variant="mono" />
+              Chamar no WhatsApp
+            </a>
+            <a href={mailtoProposal} class="btn btn-primary">
+              Enviar e-mail comercial
+            </a>
+            <a href={SITE.youtubeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-yt">
+              <YouTubeIcon size={20} variant="mono" />
+              Abrir canal no YouTube
+            </a>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.82rem; color: var(--text-muted);">
+          <span style="display: inline-flex; align-items: center; gap: 8px;">
+            <img src="/brand/logo-v2.png" alt="AJ" class="brand-logo-light" width="22" height="22" />
+            <img src="/brand/logo-v3.png" alt="AJ" class="brand-logo-dark" width="22" height="22" />
+            Aprendemos Juntos ·
+            <YouTubeIcon size={16} variant="color" />
+            youtube.com/@aprendemos.juntos
+          </span>
+          <span>{MEDIA_KIT.dataSource} · Atualizado em {MEDIA_KIT.updatedAt}</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const copyBtn = document.getElementById('copy-email-btn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        const email = copyBtn.getAttribute('data-email');
+        if (!email) return;
+        navigator.clipboard.writeText(email).then(function () {
+          const original = copyBtn.textContent;
+          copyBtn.textContent = 'E-mail copiado!';
+          setTimeout(() => {
+            copyBtn.textContent = original;
+          }, 2200);
+        });
+      });
+    }
+
+    const printBtn = document.getElementById('print-kit-btn');
+    if (printBtn) {
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+    }
+  })();
+</script>

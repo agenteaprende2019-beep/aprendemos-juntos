@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Página não encontrada">
+  <section class="section-block" style="text-align: center; padding: 80px 20px;">
+    <div class="container" style="max-width: 580px;">
+      <span class="pill">Erro 404</span>
+      <h1 style="font-size: 2.4rem; margin: 14px 0 12px;">Conteúdo não encontrado</h1>
+      <p style="color: var(--text-secondary); margin: 0 0 26px;">
+        A página que você tentou acessar mudou de lugar ou não existe mais. Use a busca para encontrar tutoriais e notícias atualizadas.
+      </p>
+      <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+        <a href="/" class="btn btn-primary">Ir para a página inicial</a>
+        <a href="/buscar/" class="btn btn-secondary">Buscar artigos</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

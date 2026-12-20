@@ -1,0 +1,44 @@
+---
+interface Props {
+  size?: number;
+  variant?: 'color' | 'mono';
+  class?: string;
+}
+
+const { size = 18, variant = 'color', class: className = '' } = Astro.props;
+const height = Math.round((size * 17) / 24);
+---
+
+{variant === 'color' ? (
+  <svg
+    width={size}
+    height={height}
+    viewBox="0 0 24 17"
+    fill="none"
+    aria-hidden="true"
+    class={className}
+    style="flex-shrink: 0; display: inline-block; vertical-align: middle;"
+  >
+    <path
+      d="M23.498 2.655A3.016 3.016 0 0 0 21.376.52C19.505 0 12 0 12 0S4.495 0 2.624.52A3.016 3.016 0 0 0 .502 2.655C0 4.539 0 8.5 0 8.5s0 3.961.502 5.845a3.016 3.016 0 0 0 2.122 2.135C4.495 17 12 17 12 17s7.505 0 9.376-.52a3.016 3.016 0 0 0 2.122-2.135C24 12.461 24 8.5 24 8.5s0-3.961-.502-5.845Z"
+      fill="#FF0000"
+    />
+    <path d="M9.6 12.143 15.84 8.5 9.6 4.857v7.286Z" fill="#FFFFFF" />
+  </svg>
+) : (
+  <svg
+    width={size}
+    height={height}
+    viewBox="0 0 24 17"
+    fill="none"
+    aria-hidden="true"
+    class={className}
+    style="flex-shrink: 0; display: inline-block; vertical-align: middle;"
+  >
+    <path
+      d="M23.498 2.655A3.016 3.016 0 0 0 21.376.52C19.505 0 12 0 12 0S4.495 0 2.624.52A3.016 3.016 0 0 0 .502 2.655C0 4.539 0 8.5 0 8.5s0 3.961.502 5.845a3.016 3.016 0 0 0 2.122 2.135C4.495 17 12 17 12 17s7.505 0 9.376-.52a3.016 3.016 0 0 0 2.122-2.135C24 12.461 24 8.5 24 8.5s0-3.961-.502-5.845Z"
+      fill="currentColor"
+    />
+    <path d="M9.6 12.143 15.84 8.5 9.6 4.857v7.286Z" fill="#dc2626" />
+  </svg>
+)}

@@ -1,0 +1,104 @@
+---
+import { CATEGORIES, SITE } from '../config/site';
+import YouTubeIcon from './YouTubeIcon.astro';
+import InstagramIcon from './InstagramIcon.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="/" class="brand" style="margin-bottom: 14px;">
+          <img src="/brand/logo-v2.png" alt="Aprendemos Juntos" class="brand-mark brand-logo-light" width="38" height="38" />
+          <img src="/brand/logo-v3.png" alt="Aprendemos Juntos" class="brand-mark brand-logo-dark" width="38" height="38" />
+          <span class="brand-wordmark">APRENDEMOS JUNTOS</span>
+        </a>
+        <p style="color: var(--text-secondary); font-size: 0.92rem; margin: 0 0 16px; max-width: 340px;">
+          {SITE.tagline}
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <a href={SITE.youtubeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-yt" style="padding: 8px 14px; font-size: 0.82rem;">
+            <YouTubeIcon size={18} variant="mono" />
+            YouTube ({SITE.youtubeHandle})
+          </a>
+          <a href={SITE.instagramCanal} target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.82rem;">
+            <InstagramIcon size={16} />
+            Instagram
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3>Editorias</h3>
+        <ul>
+          {CATEGORIES.map((cat) => (
+            <li>
+              <a href={`/categoria/${cat.slug}/`}>{cat.shortName}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Institucional</h3>
+        <ul>
+          <li><a href="/midia-kit/">Mídia Kit & Parcerias</a></li>
+          <li><a href="/sobre/">Sobre o Aprendemos Juntos</a></li>
+          <li><a href="/buscar/">Buscar no portal</a></li>
+          <li><a href="/rss.xml">Feed RSS</a></li>
+          <li><a href="/privacidade/">Política de Privacidade</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contato Comercial</h3>
+        <ul>
+          <li>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </li>
+          <li>
+            <a
+              href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent('Olá Mateus, gostaria de falar sobre uma parceria com o Aprendemos Juntos!')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              style="display: inline-flex; align-items: center; gap: 7px;"
+            >
+              <WhatsAppIcon size={16} />
+              {SITE.whatsappDisplay}
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.instagramMateus}
+              target="_blank"
+              rel="noopener noreferrer"
+              style="display: inline-flex; align-items: center; gap: 7px;"
+            >
+              <InstagramIcon size={16} />
+              Mateus Pelisser (@mateus_pelisser)
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.instagramDiego}
+              target="_blank"
+              rel="noopener noreferrer"
+              style="display: inline-flex; align-items: center; gap: 7px;"
+            >
+              <InstagramIcon size={16} />
+              Diego Morales (@diegomoralesnunes)
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {year} {SITE.name}. Todos os direitos reservados.</span>
+      <span>Conteúdo em texto & vídeo sincronizado com {SITE.youtubeHandle}</span>
+    </div>
+  </div>
+</footer>
