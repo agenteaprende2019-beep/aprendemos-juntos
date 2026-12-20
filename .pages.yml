@@ -1,0 +1,65 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+  - name: artigos
+    label: Artigos & Notícias
+    type: collection
+    path: src/content/artigos
+    view:
+      fields: [title, category, pubDate, featured]
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: description
+        label: Resumo / Meta descrição (SEO)
+        type: string
+        required: true
+      - name: pubDate
+        label: Data de publicação
+        type: date
+        required: true
+      - name: category
+        label: Editoria
+        type: select
+        required: true
+        options:
+          values:
+            - { value: smart-tvs, label: Smart TVs & Casa Conectada }
+            - { value: windows-e-pc, label: Windows & Informática }
+            - { value: android-e-celulares, label: Android & Celulares }
+            - { value: noticias-e-seguranca, label: Notícias & Segurança Digital }
+            - { value: reviews-e-produtos, label: Reviews & Guias de Compra }
+            - { value: streaming-e-apps, label: Streaming & Aplicativos }
+      - name: youtubeId
+        label: ID do Vídeo no YouTube (ex. dQw4w9WgXcQ)
+        type: string
+      - name: thumbnail
+        label: URL da imagem de capa
+        type: string
+      - name: readingTime
+        label: Tempo de leitura (minutos)
+        type: number
+        default: 4
+      - name: highlights
+        label: Pontos principais (Resumo rápido)
+        type: string
+        list: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: featured
+        label: Destaque na capa
+        type: boolean
+        default: false
+      - name: draft
+        label: Rascunho (ocultar do site)
+        type: boolean
+        default: false
+      - name: body
+        label: Texto do artigo (Markdown)
+        type: rich-text
