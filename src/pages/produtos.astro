@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import YouTubeIcon from '../components/YouTubeIcon.astro';
-import InstagramIcon from '../components/InstagramIcon.astro';
-import { SITE } from '../config/site';
 import {
   PRODUCT_CATEGORIES,
   RECOMMENDED_PRODUCTS,
@@ -14,61 +12,46 @@ const featuredProducts = RECOMMENDED_PRODUCTS.filter((p) => p.featured);
 
 <BaseLayout
   title="Produtos Recomendados"
-  description="Links oficiais de todos os produtos, Smart TVs, ar-condicionado, câmeras Wi-Fi, tablets, acessórios automotivos e planos recomendados nos vídeos do Aprendemos Juntos."
+  description="Links oficiais com preços e fotos de todos os produtos, Smart TVs, ar-condicionado, câmeras Wi-Fi, tablets, acessórios automotivos e planos recomendados pelo Aprendemos Juntos."
 >
   <section class="lt-shell">
     <div class="lt-container">
-      <!-- Cabeçalho estilo Linktree Premium AJ -->
+      <!-- Topo compacto mobile-first -->
       <header class="lt-profile">
         <div class="lt-avatar-wrap">
           <img
             src="/brand/logo-v2.png"
             alt="Aprendemos Juntos"
             class="brand-logo-light"
-            width="64"
-            height="64"
+            width="52"
+            height="52"
           />
           <img
             src="/brand/logo-v3.png"
             alt="Aprendemos Juntos"
             class="brand-logo-dark"
-            width="64"
-            height="64"
+            width="52"
+            height="52"
           />
         </div>
 
-        <span class="pill">Curadoria Oficial · Últimos 20 Vídeos</span>
-        <h1>Produtos & Ofertas Recomendadas</h1>
+        <h1>Produtos Recomendados</h1>
         <p>
-          Todos os eletrônicos, Smart TVs, ar-condicionado, câmeras, acessórios e planos testados e indicados por <strong>Mateus Pelisser</strong> no canal <strong>@Aprendemos.Juntos</strong>.
+          Ofertas e links oficiais dos produtos testados no canal <strong>@Aprendemos.Juntos</strong>.
         </p>
-
-        <div class="lt-social-row">
-          <a href={SITE.youtubeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-yt" style="padding: 8px 15px; font-size: 0.84rem;">
-            <YouTubeIcon size={18} variant="mono" />
-            Canal no YouTube
-          </a>
-          <a href={SITE.instagramCanal} target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.84rem;">
-            <InstagramIcon size={16} />
-            @canalaprendemosjuntos
-          </a>
-          <a href="/midia-kit/" class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.84rem;">
-            Mídia Kit & Parcerias
-          </a>
-        </div>
       </header>
 
       <!-- Busca instantânea + Filtro por categoria -->
       <div class="lt-controls">
-        <div class="search-box" style="max-width: 100%; margin-bottom: 14px;">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="search-box" style="max-width: 100%; margin-bottom: 12px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <path d="m21 21-4.3-4.3"></path>
           </svg>
           <input
             type="search"
             id="prod-search"
-            placeholder={`Buscar entre ${totalProducts} produtos (ex.: TCL, Midea, WindFree, câmera, Carlinkit, fibra...)`}
+            placeholder={`Buscar entre ${totalProducts} produtos (TCL, Midea, WindFree, câmera...)`}
             autocomplete="off"
           />
         </div>
@@ -91,7 +74,7 @@ const featuredProducts = RECOMMENDED_PRODUCTS.filter((p) => p.featured);
         </div>
       </div>
 
-      <!-- Lista de Links estilo Linktree agrupada por categoria -->
+      <!-- Lista de Produtos estilo Linktree com miniatura + preço vigente -->
       <div id="lt-groups">
         {PRODUCT_CATEGORIES.map((cat) => {
           const items = RECOMMENDED_PRODUCTS.filter((p) => p.category === cat.slug);
@@ -103,52 +86,77 @@ const featuredProducts = RECOMMENDED_PRODUCTS.filter((p) => p.featured);
               </div>
 
               <div class="lt-list">
-                {items.map((item) => (
-                  <div
-                    class="lt-item"
-                    data-cat={item.category}
-                    data-featured={item.featured ? 'true' : 'false'}
-                    data-search={`${item.name} ${item.subtitle} ${item.storeLabel} ${item.badge || ''} ${item.videoTitle}`.toLowerCase()}
-                  >
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      class="lt-card-main"
+                {items.map((item) => {
+                  const thumb =
+                    item.image ||
+                    `https://i.ytimg.com/vi/${item.videoId}/maxresdefault.jpg`;
+                  const fallback = `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`;
+                  const isCover = item.imageFit === 'cover';
+                  return (
+                    <div
+                      class="lt-item"
+                      data-cat={item.category}
+                      data-featured={item.featured ? 'true' : 'false'}
+                      data-search={`${item.name} ${item.subtitle} ${item.storeLabel} ${item.badge || ''} ${item.price || ''} ${item.videoTitle}`.toLowerCase()}
                     >
-                      <div class="lt-card-top">
-                        <span class={`lt-store lt-store--${item.store}`}>
-                          {item.storeLabel}
-                        </span>
-                        {item.badge && (
-                          <span class="lt-badge">{item.badge}</span>
-                        )}
-                      </div>
-
-                      <div class="lt-card-row">
-                        <div class="lt-card-text">
-                          <strong>{item.name}</strong>
-                          <span>{item.subtitle}</span>
-                        </div>
-                        <span class="lt-cta-arrow" aria-hidden="true">
-                          Ver oferta ↗
-                        </span>
-                      </div>
-                    </a>
-
-                    <div class="lt-card-footer">
                       <a
-                        href={`https://www.youtube.com/watch?v=${item.videoId}`}
+                        href={item.url}
                         target="_blank"
-                        rel="noopener noreferrer"
-                        class="lt-video-link"
+                        rel="noopener noreferrer sponsored"
+                        class="lt-card-main"
                       >
-                        <YouTubeIcon size={15} variant="color" />
-                        <span>Vídeo: {item.videoTitle}</span>
+                        <div class="lt-card-grid">
+                          <div class:list={['lt-thumb', isCover && 'lt-thumb--cover']}>
+                            <img
+                              src={thumb}
+                              alt={item.name}
+                              loading="lazy"
+                              decoding="async"
+                              onerror={`this.onerror=null;this.src='${fallback}';this.parentElement.classList.add('lt-thumb--cover');`}
+                            />
+                          </div>
+
+                          <div class="lt-card-content">
+                            <div class="lt-card-top">
+                              <span class={`lt-store lt-store--${item.store}`}>
+                                {item.storeLabel}
+                              </span>
+                              {item.badge && (
+                                <span class="lt-badge">{item.badge}</span>
+                              )}
+                            </div>
+
+                            <strong class="lt-prod-name">{item.name}</strong>
+                            <span class="lt-prod-sub">{item.subtitle}</span>
+
+                            <div class="lt-price-row">
+                              {item.price ? (
+                                <span class="lt-price">{item.price}</span>
+                              ) : (
+                                <span class="lt-price lt-price--muted">Consultar na loja</span>
+                              )}
+                              <span class="lt-cta-arrow" aria-hidden="true">
+                                Ver oferta ↗
+                              </span>
+                            </div>
+                          </div>
+                        </div>
                       </a>
+
+                      <div class="lt-card-footer">
+                        <a
+                          href={`https://www.youtube.com/watch?v=${item.videoId}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="lt-video-link"
+                        >
+                          <YouTubeIcon size={15} variant="color" />
+                          <span>Vídeo: {item.videoTitle}</span>
+                        </a>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           );
@@ -162,9 +170,9 @@ const featuredProducts = RECOMMENDED_PRODUCTS.filter((p) => p.featured);
         Nenhum produto encontrado com esse termo. Tente buscar pela marca (ex.: TCL, Samsung, Midea, LG, Carlinkit).
       </p>
 
-      <!-- Transparência de afiliados -->
+      <!-- Transparência de afiliados e variação de preços -->
       <aside class="lt-disclaimer">
-        <strong>Transparência:</strong> os links desta página são links oficiais de afiliados (Mercado Livre, Amazon, Magazine Luiza e Melhor Plano). Comprando por eles, você paga exatamente o mesmo preço da loja — muitas vezes com cupons exclusivos — e apoia diretamente a produção dos testes gratuitos do <strong>Aprendemos Juntos</strong>.
+        <strong>Sobre preços e links:</strong> os valores exibidos foram verificados nos links oficiais em <strong>20/12/2026</strong> e podem sofrer alterações a qualquer momento conforme promoções ou estoque de cada loja. Os links são de afiliados (Mercado Livre, Amazon, Magazine Luiza e Melhor Plano) — você não paga nada a mais por isso e apoia os testes do <strong>Aprendemos Juntos</strong>.
       </aside>
     </div>
   </section>
