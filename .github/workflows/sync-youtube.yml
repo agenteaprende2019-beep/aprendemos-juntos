@@ -46,11 +46,11 @@ jobs:
 
       - name: Publicar novos artigos no repositório
         run: |
-          if [ -n "$(git status --porcelain src/content/artigos)" ]; then
+          if [ -n "$(git status --porcelain src/content/artigos src/data/produtos.json)" ]; then
             git config user.name "Aprendemos Juntos Bot"
             git config user.email "bot@aprendemosjuntos.net"
-            git add src/content/artigos
-            git commit -m "feat(conteudo): publicar novos artigos do YouTube"
+            git add src/content/artigos src/data/produtos.json
+            git commit -m "feat(conteudo): publicar novos artigos e produtos do YouTube"
             git push
           else
             echo "Nenhum vídeo novo para publicar neste ciclo."
