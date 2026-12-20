@@ -16,6 +16,9 @@ export interface ProductItem {
   storeLabel: string;
   category: ProductCategorySlug;
   badge?: string;
+  image?: string;
+  imageFit?: 'contain' | 'cover';
+  price?: string;
   videoId: string;
   videoTitle: string;
   featured?: boolean;
@@ -47,6 +50,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'tablets-e-utilidades',
     badge: 'Recente',
     videoId: 'q0pUO1Xl_x4',
+    image: "https://http2.mlstatic.com/D_NQ_NP_605159-MLA114500017983_072026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 2.369",
     videoTitle: 'TCL TAB A1 Plus — O melhor tablet até R$ 1.500?',
     featured: true,
   },
@@ -59,6 +65,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'tablets-e-utilidades',
     badge: 'Tela NXTPAPER',
     videoId: 'q0pUO1Xl_x4',
+    image: "https://http2.mlstatic.com/D_NQ_NP_975862-MLA119589807456_112026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 2.133",
     videoTitle: 'TCL TAB A1 Plus — O melhor tablet até R$ 1.500?',
     featured: true,
   },
@@ -71,6 +80,8 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'tablets-e-utilidades',
     badge: 'Custo-Benefício',
     videoId: 'lUCnryNzA3A',
+    image: "https://i.ytimg.com/vi/lUCnryNzA3A/maxresdefault.jpg",
+    imageFit: 'cover',
     videoTitle: 'A melhor parafusadeira/furadeira barata da internet: Tecepo TP-BA50',
   },
 
@@ -84,6 +95,8 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'smart-tvs',
     badge: 'Cupom LU350',
     videoId: 'Y-EW1Rl1ODg',
+    image: "https://m.media-amazon.com/images/I/61DwpBNgQAL._AC_SL1000_.jpg",
+    imageFit: 'contain',
     videoTitle: 'TCL C7L Mini LED — Análise completa e testes',
     featured: true,
   },
@@ -96,6 +109,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'smart-tvs',
     badge: 'Top Mini LED',
     videoId: '-v5QIMtJb7I',
+    image: "https://m.media-amazon.com/images/I/61DwpBNgQAL._AC_SL1000_.jpg",
+    imageFit: 'contain',
+    price: "R$ 7.299",
     videoTitle: 'TCL C7L — A melhor TV que eu já testei',
   },
   {
@@ -107,6 +123,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'smart-tvs',
     badge: 'Mini LED',
     videoId: 'WbwXEE4O0FY',
+    image: "https://http2.mlstatic.com/D_NQ_NP_976857-MLA114607312864_082026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 3.403",
     videoTitle: 'Por que comprar uma TV Mini LED?',
   },
   {
@@ -117,6 +136,8 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Magazine Luiza',
     category: 'smart-tvs',
     videoId: 'R0duJaLgRXY',
+    image: "https://http2.mlstatic.com/D_NQ_NP_976857-MLA114607312864_082026-P.webp",
+    imageFit: 'contain',
     videoTitle: 'Qual TV comprar? Lista dos melhores preços',
   },
   {
@@ -128,6 +149,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'smart-tvs',
     badge: '65 Polegadas',
     videoId: 'R0duJaLgRXY',
+    image: "https://m.media-amazon.com/images/I/71yrEWLtSJL._AC_SL1000_.jpg",
+    imageFit: 'contain',
+    price: "R$ 4.384,98",
     videoTitle: 'Qual TV comprar? Lista dos melhores preços',
   },
   {
@@ -139,6 +163,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'smart-tvs',
     badge: 'Mini LED',
     videoId: 'WbwXEE4O0FY',
+    image: "https://http2.mlstatic.com/D_NQ_NP_861874-MLA121581938632_122026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 2.514",
     videoTitle: 'Por que comprar uma TV Mini LED?',
   },
   {
@@ -149,6 +176,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Mercado Livre',
     category: 'smart-tvs',
     videoId: 'WbwXEE4O0FY',
+    image: "https://http2.mlstatic.com/D_NQ_NP_829406-MLA116062248430_092026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 2.799",
     videoTitle: 'Por que comprar uma TV Mini LED?',
   },
   {
@@ -159,6 +189,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Mercado Livre',
     category: 'smart-tvs',
     videoId: 'R0duJaLgRXY',
+    image: "https://http2.mlstatic.com/D_NQ_NP_615876-MLA116061870194_092026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 2.944",
     videoTitle: 'Qual TV comprar? Lista dos melhores preços',
   },
   {
@@ -170,6 +203,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'smart-tvs',
     badge: 'Premium',
     videoId: 'R0duJaLgRXY',
+    image: "https://m.media-amazon.com/images/I/61EevKXAgKL._AC_SL1000_.jpg",
+    imageFit: 'contain',
+    price: "R$ 5.924,25",
     videoTitle: 'Qual TV comprar? Lista dos melhores preços',
   },
   {
@@ -181,6 +217,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'smart-tvs',
     badge: 'Mini LED',
     videoId: 'WbwXEE4O0FY',
+    image: "https://m.media-amazon.com/images/I/81t5fjTy1vL._AC_SL1500_.jpg",
+    imageFit: 'contain',
+    price: "R$ 3.584,65",
     videoTitle: 'Por que comprar uma TV Mini LED?',
   },
   {
@@ -191,6 +230,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Mercado Livre',
     category: 'smart-tvs',
     videoId: 'WbwXEE4O0FY',
+    image: "https://http2.mlstatic.com/D_NQ_NP_808743-MLA115887588061_082026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 3.899",
     videoTitle: 'Por que comprar uma TV Mini LED?',
   },
   {
@@ -202,6 +244,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'smart-tvs',
     badge: 'Até R$ 2.000',
     videoId: 'R0duJaLgRXY',
+    image: "https://m.media-amazon.com/images/I/81K9D+mhhlL._AC_SL1500_.jpg",
+    imageFit: 'contain',
+    price: "R$ 2.336,06",
     videoTitle: 'Qual TV comprar? Lista dos melhores preços',
   },
   {
@@ -213,6 +258,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'smart-tvs',
     badge: 'Até R$ 1.000',
     videoId: 'R0duJaLgRXY',
+    image: "https://m.media-amazon.com/images/I/81v-cxglXcL._AC_SL1500_.jpg",
+    imageFit: 'contain',
+    price: "R$ 1.107,10",
     videoTitle: 'Qual TV comprar? Lista dos melhores preços',
   },
   {
@@ -224,6 +272,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'smart-tvs',
     badge: 'Projetor',
     videoId: 'IcP7TkyBO08',
+    image: "https://http2.mlstatic.com/D_NQ_NP_612639-MLB95278473668_102025-P.webp",
+    imageFit: 'contain',
+    price: "R$ 2.463",
     videoTitle: 'Não compre projetor barato! Wanbo X5 Pro',
   },
 
@@ -237,6 +288,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'climatizacao',
     badge: 'Top Economia',
     videoId: 'pg_tAQ9EB50',
+    image: "https://http2.mlstatic.com/D_NQ_NP_985060-MLA119993389961_102026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 2.039",
     videoTitle: 'Qual ar-condicionado mais econômico para 2027?',
     featured: true,
   },
@@ -248,6 +302,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Mercado Livre',
     category: 'climatizacao',
     videoId: 'mXo86RXzzck',
+    image: "https://http2.mlstatic.com/D_NQ_NP_794582-MLB123731294249_122026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 2.586",
     videoTitle: 'Como fazer seu ar-condicionado bombar no verão 2027',
   },
   {
@@ -259,6 +316,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'climatizacao',
     badge: 'WindFree AI',
     videoId: 'pg_tAQ9EB50',
+    image: "https://http2.mlstatic.com/D_NQ_NP_710498-MLA118117894185_092026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 2.039",
     videoTitle: 'Qual ar-condicionado mais econômico para 2027?',
   },
   {
@@ -269,6 +329,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Amazon',
     category: 'climatizacao',
     videoId: 'mXo86RXzzck',
+    image: "https://m.media-amazon.com/images/I/71XpLsM961L._AC_SL1500_.jpg",
+    imageFit: 'contain',
+    price: "R$ 2.142,90",
     videoTitle: 'Como fazer seu ar-condicionado bombar no verão 2027',
   },
   {
@@ -279,6 +342,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Amazon',
     category: 'climatizacao',
     videoId: 'mXo86RXzzck',
+    image: "https://m.media-amazon.com/images/I/51sXdJFcJgL._AC_SL1000_.jpg",
+    imageFit: 'contain',
+    price: "R$ 2.159,46",
     videoTitle: 'Como fazer seu ar-condicionado bombar no verão 2027',
   },
   {
@@ -290,6 +356,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'climatizacao',
     badge: 'Dual Inverter',
     videoId: 'pg_tAQ9EB50',
+    image: "https://http2.mlstatic.com/D_NQ_NP_880344-MLA99423241978_112025-P.webp",
+    imageFit: 'contain',
+    price: "R$ 2.730",
     videoTitle: 'Qual ar-condicionado mais econômico para 2027?',
   },
   {
@@ -300,6 +369,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Mercado Livre',
     category: 'climatizacao',
     videoId: 'mXo86RXzzck',
+    image: "https://http2.mlstatic.com/D_NQ_NP_989110-MLA107367310445_022026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 2.660",
     videoTitle: 'Como fazer seu ar-condicionado bombar no verão 2027',
   },
   {
@@ -311,6 +383,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'climatizacao',
     badge: '12.000 BTUs',
     videoId: 'pg_tAQ9EB50',
+    image: "https://http2.mlstatic.com/D_NQ_NP_816367-MLA103652375611_012026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 2.099",
     videoTitle: 'Qual ar-condicionado mais econômico para 2027?',
   },
   {
@@ -321,6 +396,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Mercado Livre',
     category: 'climatizacao',
     videoId: 'pg_tAQ9EB50',
+    image: "https://http2.mlstatic.com/D_NQ_NP_952375-MLA114456361939_072026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 1.689",
     videoTitle: 'Qual ar-condicionado mais econômico para 2027?',
   },
   {
@@ -331,6 +409,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Mercado Livre',
     category: 'climatizacao',
     videoId: 'pg_tAQ9EB50',
+    image: "https://http2.mlstatic.com/D_NQ_NP_819525-MLA122970929961_122026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 1.995",
     videoTitle: 'Qual ar-condicionado mais econômico para 2027?',
   },
   {
@@ -341,6 +422,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Amazon',
     category: 'climatizacao',
     videoId: 'mXo86RXzzck',
+    image: "https://m.media-amazon.com/images/I/51XPqqFVH0L._AC_SL1000_.jpg",
+    imageFit: 'contain',
+    price: "R$ 2.104,21",
     videoTitle: 'Como fazer seu ar-condicionado bombar no verão 2027',
   },
   {
@@ -352,6 +436,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'climatizacao',
     badge: '24.000 BTUs',
     videoId: 'mXo86RXzzck',
+    image: "https://http2.mlstatic.com/D_NQ_NP_712945-MLA115295435100_082026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 4.222",
     videoTitle: 'Como fazer seu ar-condicionado bombar no verão 2027',
   },
   {
@@ -362,6 +449,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Mercado Livre',
     category: 'climatizacao',
     videoId: 'pg_tAQ9EB50',
+    image: "https://http2.mlstatic.com/D_NQ_NP_874615-MLA112540043901_052026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 2.203",
     videoTitle: 'Qual ar-condicionado mais econômico para 2027?',
   },
   {
@@ -372,6 +462,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Mercado Livre',
     category: 'climatizacao',
     videoId: 'pg_tAQ9EB50',
+    image: "https://http2.mlstatic.com/D_NQ_NP_653500-MLA122286736635_112026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 2.139",
     videoTitle: 'Qual ar-condicionado mais econômico para 2027?',
   },
 
@@ -385,6 +478,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'casa-inteligente',
     badge: 'ONVIF / RTSP',
     videoId: 'W0k-yIBuWfg',
+    image: "https://http2.mlstatic.com/D_NQ_NP_726365-MLA99937808493_112025-P.webp",
+    imageFit: 'contain',
+    price: "R$ 259,99",
     videoTitle: 'Como colocar câmeras de marcas diferentes no mesmo app',
   },
   {
@@ -395,6 +491,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Mercado Livre',
     category: 'casa-inteligente',
     videoId: 'W0k-yIBuWfg',
+    image: "https://http2.mlstatic.com/D_NQ_NP_956317-MLA99482016644_112025-P.webp",
+    imageFit: 'contain',
+    price: "R$ 212,41",
     videoTitle: 'Como colocar câmeras de marcas diferentes no mesmo app',
   },
   {
@@ -405,6 +504,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Mercado Livre',
     category: 'casa-inteligente',
     videoId: 'W0k-yIBuWfg',
+    image: "https://http2.mlstatic.com/D_NQ_NP_672322-MLB122149926066_122026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 113,79",
     videoTitle: 'Como colocar câmeras de marcas diferentes no mesmo app',
   },
   {
@@ -415,6 +517,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Mercado Livre',
     category: 'casa-inteligente',
     videoId: 'W0k-yIBuWfg',
+    image: "https://http2.mlstatic.com/D_NQ_NP_781712-MLA89131722950_082025-P.webp",
+    imageFit: 'contain',
+    price: "R$ 97,99",
     videoTitle: 'Como colocar câmeras de marcas diferentes no mesmo app',
   },
 
@@ -428,6 +533,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'automotivo',
     badge: 'Mais vendido',
     videoId: 'srS5UbaheFI',
+    image: "https://http2.mlstatic.com/D_NQ_NP_621101-MLA99932129083_112025-P.webp",
+    imageFit: 'contain',
+    price: "R$ 897,93",
     videoTitle: 'Waze vs Maps — Qual o melhor GPS em viagens longas?',
     featured: true,
   },
@@ -439,6 +547,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     storeLabel: 'Mercado Livre',
     category: 'automotivo',
     videoId: 'mYlV1oluXGI',
+    image: "https://http2.mlstatic.com/D_NQ_NP_621101-MLA99932129083_112025-P.webp",
+    imageFit: 'contain',
+    price: "R$ 820",
     videoTitle: 'Como configurar o Google Maps no Android Auto',
   },
   {
@@ -450,6 +561,9 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'automotivo',
     badge: 'Sem Fio',
     videoId: 'mYlV1oluXGI',
+    image: "https://http2.mlstatic.com/D_NQ_NP_938284-MLB117528988241_092026-P.webp",
+    imageFit: 'contain',
+    price: "R$ 180",
     videoTitle: 'Como configurar o Google Maps no Android Auto',
   },
 
@@ -463,6 +577,8 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'planos-e-servicos',
     badge: 'Melhor Custo/GB',
     videoId: '9ofw7VjJ1Ng',
+    image: "https://i.ytimg.com/vi/9ofw7VjJ1Ng/maxresdefault.jpg",
+    imageFit: 'cover',
     videoTitle: 'Plano Controle vs Pós-Pago vs Pré-Pago: melhor custo por GB',
     featured: true,
   },
@@ -475,6 +591,8 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'planos-e-servicos',
     badge: '600 Mega',
     videoId: 'rDCNSGCM7W8',
+    image: "https://i.ytimg.com/vi/rDCNSGCM7W8/maxresdefault.jpg",
+    imageFit: 'cover',
     videoTitle: 'Vivo Fibra 600 Mega x Claro Fibra 750 Mega',
   },
   {
@@ -486,6 +604,8 @@ export const RECOMMENDED_PRODUCTS: ProductItem[] = [
     category: 'planos-e-servicos',
     badge: '750 Mega',
     videoId: 'rDCNSGCM7W8',
+    image: "https://i.ytimg.com/vi/rDCNSGCM7W8/maxresdefault.jpg",
+    imageFit: 'cover',
     videoTitle: 'Vivo Fibra 600 Mega x Claro Fibra 750 Mega',
   },
 ];
