@@ -504,10 +504,29 @@ async function main() {
       throw new Error(`URL ou ID do YouTube inválido: ${SINGLE_VIDEO_INPUT}`);
     }
     const meta = await fetchVideoMetadataAndTranscript(videoId);
+    let fallbackTitle = meta.title;
+    if (!fallbackTitle) {
+      try {
+        const oe = await fetch(
+          `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`
+        );
+        if (oe.ok) {
+          const oeJson = await oe.json();
+          fallbackTitle = oeJson?.title || '';
+        }
+      } catch {
+        // ignora erro de oEmbed
+      }
+    }
+    if (!fallbackTitle && !meta.description && !meta.transcript) {
+      throw new Error(
+        `Não foi possível ler título/descrição do vídeo ${videoId} no YouTube (bloqueio temporário de IP do runner). Abortando para não publicar artigo genérico.`
+      );
+    }
     candidates = [
       {
         videoId,
-        title: meta.title || `Vídeo ${videoId}`,
+        title: fallbackTitle || `Vídeo ${videoId}`,
         description: meta.description || '',
         published: meta.publishDate || new Date().toISOString(),
         thumbnail: await resolveBestThumbnail(videoId),
