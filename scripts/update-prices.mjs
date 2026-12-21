@@ -12,7 +12,7 @@ const GUIA_PATH = path.resolve(process.cwd(), 'src/data/guia-produtos.json');
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
-function parseBRL(str) {
+export function parseBRL(str) {
   if (!str) return null;
   const cleaned = String(str).replace(/[^0-9.,]/g, '');
   if (!cleaned) return null;
@@ -37,6 +37,7 @@ function formatBRL(num) {
 export async function fetchProductMeta(url) {
   let image = '';
   let price = '';
+  let availability = 'unknown';
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 12000);
@@ -50,12 +51,24 @@ export async function fetchProductMeta(url) {
       },
     });
     clearTimeout(timer);
-    if (!res.ok) return { image, price };
+    if (res.status === 404 || res.status === 410) {
+      return { image, price, availability: 'unavailable' };
+    }
+    if (!res.ok) return { image, price, availability: 'unknown' };
 
     const finalUrl = res.url;
     const html = await res.text();
+    const lowHtml = html.toLowerCase();
 
     if (finalUrl.includes('amazon.com.br')) {
+      if (
+        lowHtml.includes('validatecaptcha') ||
+        lowHtml.includes('robot check') ||
+        lowHtml.includes('api-services-support@amazon.com')
+      ) {
+        return { image, price, availability: 'unknown' };
+      }
+
       image =
         html.match(/"hiRes":"(https:\/\/m\.media-amazon\.com\/images\/I\/[^"]+)"/)?.[1] ||
         html.match(/data-old-hires="(https:\/\/m\.media-amazon\.com\/images\/I\/[^"]+)"/)?.[1] ||
@@ -71,7 +84,41 @@ export async function fetchProductMeta(url) {
           : parseFloat(pAmt);
         price = formatBRL(num);
       }
-    } else if (finalUrl.includes('mercadolivre.com.br') && !finalUrl.includes('/lists')) {
+
+      const availBlock = (html.match(/id="availability"[\s\S]{0,600}/i)?.[0] || '').toLowerCase();
+      if (price) {
+        availability = 'available';
+      } else if (
+        availBlock.includes('não disponível') ||
+        availBlock.includes('atualmente indisponível') ||
+        availBlock.includes('temporariamente fora de estoque') ||
+        availBlock.includes('currently unavailable')
+      ) {
+        availability = 'unavailable';
+      } else if (availBlock.includes('em estoque') || availBlock.includes('somente ')) {
+        availability = 'available';
+      }
+    } else if (finalUrl.includes('mercadolivre.com.br') || finalUrl.includes('mercadolibre.com')) {
+      const parsedFinal = new URL(finalUrl);
+      const pathname = parsedFinal.pathname || '/';
+
+      if (
+        finalUrl.includes('accounts.mercadolivre') ||
+        pathname.includes('/login') ||
+        lowHtml.includes('suspicious-traffic')
+      ) {
+        return { image, price, availability: 'unknown' };
+      }
+
+      if (
+        pathname === '/' ||
+        pathname.includes('/lists') ||
+        pathname.includes('/social/') ||
+        pathname.includes('/perfil/')
+      ) {
+        return { image, price, availability: 'unavailable' };
+      }
+
       const ogImg =
         html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)?.[1] ||
         html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i)?.[1] ||
@@ -95,11 +142,23 @@ export async function fetchProductMeta(url) {
             : parseFloat(whole + cents);
         price = formatBRL(num);
       }
+
+      if (price) {
+        availability = 'available';
+      } else if (
+        lowHtml.includes('anúncio pausado') ||
+        lowHtml.includes('publicação pausada') ||
+        lowHtml.includes('anúncio finalizado') ||
+        lowHtml.includes('este produto não está mais disponível') ||
+        lowHtml.includes('sem estoque disponível')
+      ) {
+        availability = 'unavailable';
+      }
     }
   } catch {
     // Mantém dados existentes em caso de falha temporária de rede
   }
-  return { image, price };
+  return { image, price, availability };
 }
 
 async function main() {
@@ -145,18 +204,21 @@ async function main() {
   await fs.writeFile(PRODUCTS_PATH, JSON.stringify(catalog, null, 2) + '\n', 'utf8');
   console.log(`Preços verificados em ${catalog.items.length} produtos. Alterações detectadas: ${updatedPrices}.`);
 
-  // Atualiza também os preços do Recomendador Interativo (/guia)
+  // Atualiza também os preços e estoque (regra de 2 dias) do Recomendador Interativo (/guia)
   try {
     const guiaRaw = await fs.readFile(GUIA_PATH, 'utf8');
     const guiaCatalog = JSON.parse(guiaRaw);
     let updatedGuia = 0;
+    let pausedGuia = 0;
+    let restoredGuia = 0;
 
     for (let i = 0; i < guiaCatalog.items.length; i += 6) {
       const slice = guiaCatalog.items.slice(i, i + 6);
       await Promise.all(
         slice.map(async (item) => {
           if (item.store !== 'mercadolivre' && item.store !== 'amazon') return;
-          const { image, price } = await getCachedMeta(item.url);
+          const { image, price, availability } = await getCachedMeta(item.url);
+
           if (price && price !== item.price) {
             item.price = price;
             item.priceNum = parseBRL(price);
@@ -166,13 +228,28 @@ async function main() {
             item.image = image;
             item.imageFit = 'contain';
           }
+
+          if (availability === 'available' || price) {
+            if (item.inStock === false) restoredGuia++;
+            item.missStreak = 0;
+            item.inStock = true;
+          } else if (availability === 'unavailable') {
+            item.missStreak = (item.missStreak || 0) + 1;
+            if (item.missStreak >= 2 && item.inStock !== false) {
+              item.inStock = false;
+              pausedGuia++;
+            }
+          }
+          // Se availability === 'unknown' (CAPTCHA/timeout/erro temporário), preserva estado atual!
         })
       );
     }
 
     guiaCatalog.updatedAt = todayBR;
     await fs.writeFile(GUIA_PATH, JSON.stringify(guiaCatalog, null, 2) + '\n', 'utf8');
-    console.log(`Guia de Compra: ${guiaCatalog.items.length} itens verificados. Alterações: ${updatedGuia}.`);
+    console.log(
+      `Guia de Compra: ${guiaCatalog.items.length} itens verificados. Preços: ${updatedGuia} | Pausados (2 dias sem estoque): ${pausedGuia} | Reativados: ${restoredGuia}.`
+    );
   } catch {
     // guia-produtos.json opcional
   }

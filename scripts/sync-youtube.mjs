@@ -13,10 +13,19 @@
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fetchProductMeta } from './update-prices.mjs';
+import { fetchProductMeta, parseBRL } from './update-prices.mjs';
 
 const ARTICLES_DIR = path.resolve(process.cwd(), 'src/content/artigos');
 const PRODUCTS_PATH = path.resolve(process.cwd(), 'src/data/produtos.json');
+const GUIA_PATH = path.resolve(process.cwd(), 'src/data/guia-produtos.json');
+const GUIA_CATEGORIES = [
+  'smart-tvs',
+  'ar-condicionado',
+  'projetores',
+  'tv-box',
+  'casa-inteligente',
+  'automotivo',
+];
 const AFFILIATE_URL_RE =
   /(meli\.la|mercadolivre\.com|link\.amazon|amzn\.to|amazon\.com\.br|a\.co\/|magazineluiza\.onelink\.me|magalu\.com|melhorplano\.net|dada\.link|shope\.ee|s\.shopee\.com\.br|aliexpress\.com|s\.click\.aliexpress\.com|kabum\.com\.br)/i;
 const YOUTUBE_HANDLE = process.env.YOUTUBE_HANDLE || '@Aprendemos.Juntos';
@@ -487,9 +496,173 @@ async function syncProductsFromVideo(video) {
 
     await fs.writeFile(PRODUCTS_PATH, JSON.stringify(catalog, null, 2) + '\n', 'utf8');
     console.log(`✓ ${newItems.length} produto(s) adicionado(s) automaticamente em /produtos.`);
+    await syncGuiaFromVideo(video, newItems);
     return newItems.length;
   } catch (err) {
     console.warn('Aviso ao sincronizar produtos:', err.message);
+    return 0;
+  }
+}
+
+function normalizeModelKey(category, name) {
+  return `${category}|${String(name || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\b(smart tv|tv|projetor|ar[\s-]?condicionado|inverter|camera|wi-fi|wifi|full hd|4k|uhd|btus|btu)\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .replace(/\s+/g, ' ')}`;
+}
+
+async function syncGuiaFromVideo(video, newProductItems) {
+  try {
+    if (!GEMINI_API_KEY || !Array.isArray(newProductItems) || newProductItems.length === 0) return 0;
+
+    const eligible = newProductItems.filter(
+      (x) => (x.store === 'mercadolivre' || x.store === 'amazon') && x.url
+    );
+    if (eligible.length === 0) return 0;
+
+    // Pré-filtro rápido para só chamar Gemini em vídeos das 6 categorias do /guia
+    const joinedText = `${video.title} ${eligible.map((x) => x.name).join(' ')}`.toLowerCase();
+    const looksRelevant =
+      /(smart tv|tcl|hisense|qled|qned|mini ?led|oled|ar[- ]?condicionado|btu|inverter|windfree|ecomaster|projetor|bettdow|byintek|magcubic|thundeal|wanbo|epson|freestyle|tv box|tv stick|fire tv|roku|izy play|vivensis|aqu[aá]rio|c[aâ]mera|tapo|icsee|yoosee|intelbras|alexa|echo dot|carlinkit|android auto|carplay|dashcam|ddpai)/i.test(
+        joinedText
+      );
+    if (!looksRelevant) return 0;
+
+    const guiaRaw = await fs.readFile(GUIA_PATH, 'utf8');
+    const guiaCatalog = JSON.parse(guiaRaw);
+    const existingUrls = new Set((guiaCatalog.items || []).map((x) => x.url.trim().replace(/\/+$/, '')));
+
+    const toClassify = eligible.filter((x) => !existingUrls.has(x.url.trim().replace(/\/+$/, '')));
+    if (toClassify.length === 0) return 0;
+
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(
+      GEMINI_API_KEY
+    )}`;
+
+    const prompt = `Classifique os links de afiliado abaixo extraídos de um vídeo do canal Aprendemos Juntos para o Guia de Compra interativo (/guia).
+
+VÍDEO: ${video.title}
+DESCRIÇÃO (trecho): ${(video.description || '').slice(0, 1800)}
+
+PRODUTOS CANDIDATOS:
+${JSON.stringify(
+  toClassify.map((x) => ({ name: x.name, url: x.url, store: x.storeLabel, price: x.price || '' })),
+  null,
+  2
+)}
+
+REGRAS:
+1. Inclua APENAS produtos claros que pertençam a uma destas 6 categorias:
+   - "smart-tvs" -> specs: {"size": 55, "panel": "led"|"qled"|"qned"|"miniled"|"oled", "os": "google-tv"|"tizen"|"webos"|"vidaa", "hz": 60|120|144, "bright": "medium"|"high"|"very-high", "gaming": true|false}
+   - "ar-condicionado" -> specs: {"btu": 9000|12000|18000|24000, "cycle": "frio"|"quente-frio", "economy": "good"|"high"|"max", "windfree": true|false, "wifi": true|false, "quiet": true|false}
+   - "projetores" -> specs: {"tier": "entrada"|"intermediario"|"avancado", "ansi": 800, "googleTv": true|false, "portable": true|false, "ambient": "dark"|"dim"|"bright"}
+   - "tv-box" -> specs: {"res": "hd"|"4k", "os": "google-tv"|"fire-tv"|"roku"|"android", "format": "stick"|"box", "apk": true|false}
+   - "casa-inteligente" -> specs: {"kind": "externa"|"interna"|"solar"|"lampada"|"alexa", "noOutlet": true|false, "kit": 1|2, "reliability": "budget"|"good"|"pro"}
+   - "automotivo" -> specs: {"kind": "sem-fio"|"streaming-box"|"dashcam"|"cabo", "apps": true|false}
+2. Ignore cabos genéricos (exceto cabo Android Auto), telas de projeção, controles, tablets, celulares, antenas ou links genéricos sem modelo claro. Se nenhum produto se encaixar, retorne {"items": []}.
+3. Mantenha a URL EXATAMENTE igual à recebida. Não invente URLs.
+4. Retorne JSON puro no formato:
+{"items": [{"url": "...", "category": "...", "name": "Nome limpo e completo do produto", "brand": "Marca", "highlight": "Frase curta de destaque (máx. 95 caracteres)", "specs": {...}}]}`;
+
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.15, responseMimeType: 'application/json' },
+      }),
+    });
+
+    if (!res.ok) return 0;
+    const data = await res.json();
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!rawText) return 0;
+
+    const parsed = JSON.parse(rawText);
+    const aiItems = Array.isArray(parsed?.items) ? parsed.items : [];
+    if (aiItems.length === 0) return 0;
+
+    const byUrl = new Map(toClassify.map((x) => [x.url.trim().replace(/\/+$/, ''), x]));
+    const existingByKey = new Map(
+      (guiaCatalog.items || []).map((x) => [normalizeModelKey(x.category, x.name), x])
+    );
+
+    let added = 0;
+    let upgraded = 0;
+
+    for (const ai of aiItems) {
+      const cleanUrl = String(ai.url || '').trim().replace(/\/+$/, '');
+      const src = byUrl.get(cleanUrl);
+      if (!src || !GUIA_CATEGORIES.includes(ai.category) || !ai.name || !ai.specs) continue;
+
+      const modelKey = normalizeModelKey(ai.category, ai.name);
+      const existing = existingByKey.get(modelKey);
+
+      if (existing) {
+        // Atualiza modelo já existente com o link mais recente do novo vídeo
+        existing.url = src.url;
+        existing.store = src.store;
+        existing.storeLabel = src.storeLabel;
+        if (src.price) {
+          existing.price = src.price;
+          existing.priceNum = parseBRL(src.price);
+        }
+        if (src.image && src.imageFit === 'contain') {
+          existing.image = src.image;
+          existing.imageFit = 'contain';
+        }
+        existing.videoId = video.videoId;
+        existing.videoTitle = video.title;
+        existing.pub = new Date(video.published || Date.now()).toISOString();
+        existing.inStock = true;
+        existing.missStreak = 0;
+        upgraded++;
+      } else {
+        const entry = {
+          id: `${ai.category}-${Date.now().toString(36)}-${added + 1}`,
+          category: ai.category,
+          name: String(ai.name).trim().slice(0, 96),
+          brand: String(ai.brand || 'Destaque').trim().slice(0, 32),
+          highlight: String(ai.highlight || `Recomendado no vídeo: ${video.title}`).trim().slice(0, 110),
+          url: src.url,
+          store: src.store,
+          storeLabel: src.storeLabel,
+          price: src.price || '',
+          priceNum: parseBRL(src.price),
+          image: src.image || video.thumbnail || `https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`,
+          imageFit: src.imageFit === 'contain' ? 'contain' : 'cover',
+          videoId: video.videoId,
+          videoTitle: video.title,
+          views: 0,
+          pub: new Date(video.published || Date.now()).toISOString(),
+          inStock: true,
+          missStreak: 0,
+          specs: ai.specs,
+        };
+        guiaCatalog.items.push(entry);
+        existingByKey.set(modelKey, entry);
+        added++;
+      }
+    }
+
+    if (added > 0 || upgraded > 0) {
+      guiaCatalog.updatedAt = new Intl.DateTimeFormat('pt-BR', {
+        timeZone: 'America/Sao_Paulo',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+      }).format(new Date());
+      await fs.writeFile(GUIA_PATH, JSON.stringify(guiaCatalog, null, 2) + '\n', 'utf8');
+      console.log(`✓ Guia de Compra atualizado: +${added} novo(s), ${upgraded} link(s) atualizado(s).`);
+    }
+
+    return added + upgraded;
+  } catch (err) {
+    console.warn('Aviso ao sincronizar /guia:', err.message);
     return 0;
   }
 }
