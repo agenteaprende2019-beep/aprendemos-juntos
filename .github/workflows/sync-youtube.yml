@@ -44,12 +44,12 @@ jobs:
           INCLUDE_SHORTS: ${{ github.event.inputs.include_shorts || 'false' }}
         run: node scripts/sync-youtube.mjs
 
-      - name: Publicar novos artigos no repositório
+      - name: Publicar novos artigos e produtos no repositório
         run: |
-          if [ -n "$(git status --porcelain src/content/artigos src/data/produtos.json)" ]; then
+          if [ -n "$(git status --porcelain src/content/artigos src/data/produtos.json src/data/guia-produtos.json)" ]; then
             git config user.name "Aprendemos Juntos Bot"
             git config user.email "bot@aprendemosjuntos.net"
-            git add src/content/artigos src/data/produtos.json
+            git add src/content/artigos src/data/produtos.json src/data/guia-produtos.json
             git commit -m "feat(conteudo): publicar novos artigos e produtos do YouTube"
             git push
           else
