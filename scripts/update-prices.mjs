@@ -8,8 +8,20 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const PRODUCTS_PATH = path.resolve(process.cwd(), 'src/data/produtos.json');
+const GUIA_PATH = path.resolve(process.cwd(), 'src/data/guia-produtos.json');
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
+function parseBRL(str) {
+  if (!str) return null;
+  const cleaned = String(str).replace(/[^0-9.,]/g, '');
+  if (!cleaned) return null;
+  const normalized = cleaned.includes(',')
+    ? cleaned.replace(/\./g, '').replace(',', '.')
+    : cleaned.replace(/\./g, '');
+  const n = parseFloat(normalized);
+  return Number.isFinite(n) ? n : null;
+}
 
 function formatBRL(num) {
   if (!Number.isFinite(num) || num <= 10 || num > 50000) return '';
@@ -93,14 +105,22 @@ export async function fetchProductMeta(url) {
 async function main() {
   const raw = await fs.readFile(PRODUCTS_PATH, 'utf8');
   const catalog = JSON.parse(raw);
+  const metaCache = new Map();
   let updatedPrices = 0;
+
+  async function getCachedMeta(url) {
+    if (metaCache.has(url)) return metaCache.get(url);
+    const meta = await fetchProductMeta(url);
+    metaCache.set(url, meta);
+    return meta;
+  }
 
   for (let i = 0; i < catalog.items.length; i += 6) {
     const slice = catalog.items.slice(i, i + 6);
     await Promise.all(
       slice.map(async (item) => {
         if (item.store !== 'mercadolivre' && item.store !== 'amazon') return;
-        const { image, price } = await fetchProductMeta(item.url);
+        const { image, price } = await getCachedMeta(item.url);
         if (price && price !== item.price) {
           item.price = price;
           updatedPrices++;
@@ -113,15 +133,49 @@ async function main() {
     );
   }
 
-  catalog.updatedAt = new Intl.DateTimeFormat('pt-BR', {
+  const todayBR = new Intl.DateTimeFormat('pt-BR', {
     timeZone: 'America/Sao_Paulo',
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
   }).format(new Date());
 
+  catalog.updatedAt = todayBR;
+
   await fs.writeFile(PRODUCTS_PATH, JSON.stringify(catalog, null, 2) + '\n', 'utf8');
   console.log(`Preços verificados em ${catalog.items.length} produtos. Alterações detectadas: ${updatedPrices}.`);
+
+  // Atualiza também os preços do Recomendador Interativo (/guia)
+  try {
+    const guiaRaw = await fs.readFile(GUIA_PATH, 'utf8');
+    const guiaCatalog = JSON.parse(guiaRaw);
+    let updatedGuia = 0;
+
+    for (let i = 0; i < guiaCatalog.items.length; i += 6) {
+      const slice = guiaCatalog.items.slice(i, i + 6);
+      await Promise.all(
+        slice.map(async (item) => {
+          if (item.store !== 'mercadolivre' && item.store !== 'amazon') return;
+          const { image, price } = await getCachedMeta(item.url);
+          if (price && price !== item.price) {
+            item.price = price;
+            item.priceNum = parseBRL(price);
+            updatedGuia++;
+          }
+          if (image && (!item.image || item.imageFit === 'cover')) {
+            item.image = image;
+            item.imageFit = 'contain';
+          }
+        })
+      );
+    }
+
+    guiaCatalog.updatedAt = todayBR;
+    await fs.writeFile(GUIA_PATH, JSON.stringify(guiaCatalog, null, 2) + '\n', 'utf8');
+    console.log(`Guia de Compra: ${guiaCatalog.items.length} itens verificados. Alterações: ${updatedGuia}.`);
+  } catch {
+    // guia-produtos.json opcional
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1].replace(/\\/g, '/')}` || process.argv[1]?.endsWith('update-prices.mjs')) {
