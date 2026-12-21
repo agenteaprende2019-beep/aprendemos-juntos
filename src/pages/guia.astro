@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../config/site';
 import guiaData from '../data/guia-produtos.json';
 
-const items = guiaData.items;
+const items = guiaData.items.filter((x) => (x as { inStock?: boolean }).inStock !== false);
 const totalModels = items.length;
 const updatedAt = guiaData.updatedAt;
 
