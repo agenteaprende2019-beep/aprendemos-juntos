@@ -5,6 +5,7 @@ import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
 import YouTubeIcon from '../../components/YouTubeIcon.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { CATEGORY_MAP, SITE } from '../../config/site';
+import { matchArticleToGuide } from '../../data/guia-seo';
 import {
   formatDateLongBR,
   getArticleThumbnail,
@@ -92,6 +93,7 @@ if (article.data.youtubeId) {
 const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${article.data.title} — ${articleUrl}`)}`;
 const twitterHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(article.data.title)}&url=${encodeURIComponent(articleUrl)}`;
 const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`;
+const matchedGuide = matchArticleToGuide(article.data.title, article.data.category, article.data.tags || []);
 ---
 
 <BaseLayout
@@ -178,6 +180,17 @@ const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${enco
         ))}
       </div>
     )}
+
+    <aside class="article-guia-cta" aria-label="Guia de Compra Interativo">
+      <div class="article-guia-copy">
+        <span class="guia-eyebrow">Ferramenta Gratuita • Guia de Compra</span>
+        <h3>{matchedGuide.ctaTitle}</h3>
+        <p>{matchedGuide.ctaDesc}</p>
+      </div>
+      <a href={`/guia/${matchedGuide.slug}/`} class="btn btn-primary article-guia-btn">
+        {matchedGuide.ctaButton}
+      </a>
+    </aside>
 
     <div class="share-bar">
       <div>
