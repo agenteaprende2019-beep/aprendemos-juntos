@@ -2292,6 +2292,46 @@ a.btn-wa:hover {
   margin: 0 auto 30px;
 }
 
+.guia-hero.is-compact {
+  display: none;
+}
+
+@media (max-width: 440px) {
+  .header-inner {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brand-wordmark {
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+  }
+
+  .brand-wordmark small {
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
+  }
+
+  .header-actions {
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
 .guia-eyebrow {
   display: inline-flex;
   align-items: center;
