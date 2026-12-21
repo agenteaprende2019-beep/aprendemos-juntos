@@ -96,7 +96,7 @@
       "videoId": "WbwXEE4O0FY",
       "image": "https://http2.mlstatic.com/D_NQ_NP_976857-MLA114607312864_082026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 3.403",
+      "price": "R$ 3.599",
       "videoTitle": "Por que comprar uma TV Mini LED?"
     },
     {
@@ -149,7 +149,7 @@
       "videoId": "WbwXEE4O0FY",
       "image": "https://http2.mlstatic.com/D_NQ_NP_829406-MLA116062248430_092026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 2.799",
+      "price": "R$ 2.599",
       "videoTitle": "Por que comprar uma TV Mini LED?"
     },
     {
@@ -380,7 +380,7 @@
       "videoId": "pg_tAQ9EB50",
       "image": "https://http2.mlstatic.com/D_NQ_NP_819525-MLA122970929961_122026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 1.995",
+      "price": "R$ 2.137",
       "videoTitle": "Qual ar-condicionado mais econômico para 2027?"
     },
     {
@@ -447,7 +447,7 @@
       "videoId": "W0k-yIBuWfg",
       "image": "https://http2.mlstatic.com/D_NQ_NP_726365-MLA99937808493_112025-P.webp",
       "imageFit": "contain",
-      "price": "R$ 259,99",
+      "price": "R$ 271",
       "videoTitle": "Como colocar câmeras de marcas diferentes no mesmo app"
     },
     {
@@ -616,10 +616,11 @@
       "storeLabel": "Amazon",
       "category": "smart-tvs",
       "badge": "Cupom FIRETV200",
-      "image": "https://i.ytimg.com/vi/FOsupe_I6I0/maxresdefault.jpg",
-      "imageFit": "cover",
+      "image": "https://m.media-amazon.com/images/I/71mSlRiEzuL._AC_SL1500_.jpg",
+      "imageFit": "contain",
       "videoId": "FOsupe_I6I0",
-      "videoTitle": "A PRIMEIRA TV com FIRE TV OS da AMAZON no BRASIL! HISENSE QD6SF"
+      "videoTitle": "A PRIMEIRA TV com FIRE TV OS da AMAZON no BRASIL! HISENSE QD6SF",
+      "price": "R$ 2.148"
     },
     {
       "name": "Projetor Magcubic HY350GT Full HD (Google TV · 900 ANSI)",
@@ -657,10 +658,11 @@
       "storeLabel": "Amazon",
       "category": "tv-box-e-projetores",
       "badge": "Entrada",
-      "image": "https://i.ytimg.com/vi/9bYzOBhIDUI/maxresdefault.jpg",
-      "imageFit": "cover",
+      "image": "https://m.media-amazon.com/images/I/61H+OxOqTbL._AC_SL1500_.jpg",
+      "imageFit": "contain",
       "videoId": "9bYzOBhIDUI",
-      "videoTitle": "Vale a Pena Comprar um PROJETOR no Lugar de uma TV? Explicamos!"
+      "videoTitle": "Vale a Pena Comprar um PROJETOR no Lugar de uma TV? Explicamos!",
+      "price": "R$ 1.196"
     },
     {
       "name": "Projetor Thundeal TD80 Pro Full HD (Android 13 · Wi-Fi 6)",
@@ -686,7 +688,7 @@
       "badge": "Intermediário",
       "image": "https://http2.mlstatic.com/D_NQ_NP_762707-MLA120331117137_102026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 1.805",
+      "price": "R$ 1.807",
       "videoId": "9bYzOBhIDUI",
       "videoTitle": "Vale a Pena Comprar um PROJETOR no Lugar de uma TV? Explicamos!"
     },
@@ -815,10 +817,11 @@
       "store": "amazon",
       "storeLabel": "Amazon",
       "category": "climatizacao",
-      "image": "https://i.ytimg.com/vi/aUhgYTjVim8/maxresdefault.jpg",
-      "imageFit": "cover",
+      "image": "https://m.media-amazon.com/images/I/51XHzWTiUPL._AC_SL1000_.jpg",
+      "imageFit": "contain",
       "videoId": "aUhgYTjVim8",
-      "videoTitle": "Qual AR CONDICIONADO Comprar para o VERÃO 2027? Melhores Modelos Bons e Baratos!"
+      "videoTitle": "Qual AR CONDICIONADO Comprar para o VERÃO 2027? Melhores Modelos Bons e Baratos!",
+      "price": "R$ 2.352,93"
     },
     {
       "name": "Midea AI Ecomaster 12.000 BTUs Frio",
@@ -843,7 +846,7 @@
       "badge": "Quente e Frio",
       "image": "https://http2.mlstatic.com/D_NQ_NP_819525-MLA122970929961_122026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 2.199",
+      "price": "R$ 2.137",
       "videoId": "aUhgYTjVim8",
       "videoTitle": "Qual AR CONDICIONADO Comprar para o VERÃO 2027? Melhores Modelos Bons e Baratos!"
     },
@@ -919,8 +922,8 @@
       "store": "amazon",
       "storeLabel": "Amazon",
       "category": "smart-tvs",
-      "image": "https://i.ytimg.com/vi/_GEEBdsubKs/maxresdefault.jpg",
-      "imageFit": "cover",
+      "image": "https://m.media-amazon.com/images/I/91getIbVvnL._AC_SL1500_.jpg",
+      "imageFit": "contain",
       "videoId": "_GEEBdsubKs",
       "videoTitle": "TV TCL: MELHOR CONFIGURAÇÃO DE IMAGEM em 2026 | GUIA DEFINITIVO"
     },
@@ -934,7 +937,8 @@
       "image": "https://http2.mlstatic.com/D_NQ_NP_976857-MLA114607312864_082026-P.webp",
       "imageFit": "contain",
       "videoId": "_GEEBdsubKs",
-      "videoTitle": "TV TCL: MELHOR CONFIGURAÇÃO DE IMAGEM em 2026 | GUIA DEFINITIVO"
+      "videoTitle": "TV TCL: MELHOR CONFIGURAÇÃO DE IMAGEM em 2026 | GUIA DEFINITIVO",
+      "price": "R$ 3.599"
     },
     {
       "name": "Smart TV TCL P8L 75\" QLED 144Hz (Amazon)",
@@ -943,8 +947,8 @@
       "store": "amazon",
       "storeLabel": "Amazon",
       "category": "smart-tvs",
-      "image": "https://i.ytimg.com/vi/HowORPz9V7E/maxresdefault.jpg",
-      "imageFit": "cover",
+      "image": "https://m.media-amazon.com/images/I/91getIbVvnL._AC_SL1500_.jpg",
+      "imageFit": "contain",
       "videoId": "HowORPz9V7E",
       "videoTitle": "SMART TV TCL P8L 75\" - QLED GIGANTE com 144HZ e SUBWOOFER! Análise Completa"
     },
@@ -1174,10 +1178,11 @@
       "store": "amazon",
       "storeLabel": "Amazon",
       "category": "smart-tvs",
-      "image": "https://i.ytimg.com/vi/sofOXHFAP4A/maxresdefault.jpg",
-      "imageFit": "cover",
+      "image": "https://m.media-amazon.com/images/I/71JvlwEntGL._AC_SL1200_.jpg",
+      "imageFit": "contain",
       "videoId": "sofOXHFAP4A",
-      "videoTitle": "QUAL TV COMPRAR? NOVOS LANÇAMENTOS e TECNOLOGIAS CHEGARAM!"
+      "videoTitle": "QUAL TV COMPRAR? NOVOS LANÇAMENTOS e TECNOLOGIAS CHEGARAM!",
+      "price": "R$ 2.295,95"
     },
     {
       "name": "Smart TV Philips PUG7019 50\" Google TV",
@@ -1201,7 +1206,8 @@
       "image": "https://m.media-amazon.com/images/I/81K9D+mhhlL._AC_SL1500_.jpg",
       "imageFit": "contain",
       "videoId": "sofOXHFAP4A",
-      "videoTitle": "QUAL TV COMPRAR? NOVOS LANÇAMENTOS e TECNOLOGIAS CHEGARAM!"
+      "videoTitle": "QUAL TV COMPRAR? NOVOS LANÇAMENTOS e TECNOLOGIAS CHEGARAM!",
+      "price": "R$ 2.512,24"
     },
     {
       "name": "Smart TV LG QNED73 55\"",
@@ -1225,7 +1231,7 @@
       "category": "smart-tvs",
       "image": "https://http2.mlstatic.com/D_NQ_NP_687172-MLB112927265704_072026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 3.134",
+      "price": "R$ 3.040",
       "videoId": "sofOXHFAP4A",
       "videoTitle": "QUAL TV COMPRAR? NOVOS LANÇAMENTOS e TECNOLOGIAS CHEGARAM!"
     },
@@ -1325,10 +1331,11 @@
       "store": "amazon",
       "storeLabel": "Amazon",
       "category": "smart-tvs",
-      "image": "https://i.ytimg.com/vi/34yKqkPlTwg/maxresdefault.jpg",
-      "imageFit": "cover",
+      "image": "https://m.media-amazon.com/images/I/61nlIl+k9jL._AC_SL1000_.jpg",
+      "imageFit": "contain",
       "videoId": "34yKqkPlTwg",
-      "videoTitle": "TCL P7L VS TCL P7K - Comparativo REAL LADO a LADO | Qual a Melhor?"
+      "videoTitle": "TCL P7L VS TCL P7K - Comparativo REAL LADO a LADO | Qual a Melhor?",
+      "price": "R$ 2.512,24"
     },
     {
       "name": "Smart TV TCL P7L 65\" 4K (Magalu)",
@@ -1414,10 +1421,11 @@
       "store": "amazon",
       "storeLabel": "Amazon",
       "category": "audio-tech-e-casa",
-      "image": "https://i.ytimg.com/vi/NuXcHGClFwc/maxresdefault.jpg",
-      "imageFit": "cover",
+      "image": "https://m.media-amazon.com/images/I/71GiojmKOxL._AC_SL1500_.jpg",
+      "imageFit": "contain",
       "videoId": "NuXcHGClFwc",
-      "videoTitle": "O COMBO BARATO da FIFINE para o MELHOR ÁUDIO - MICROFONE K688 + MESA SC3 | Avaliação Completa"
+      "videoTitle": "O COMBO BARATO da FIFINE para o MELHOR ÁUDIO - MICROFONE K688 + MESA SC3 | Avaliação Completa",
+      "price": "R$ 358"
     },
     {
       "name": "Cabo XLR Fifine para Microfone",
