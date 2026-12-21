@@ -3,12 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import YouTubeIcon from '../components/YouTubeIcon.astro';
 import { CATEGORIES, CATEGORY_MAP, SITE } from '../config/site';
+import { RECOMMENDED_PRODUCTS } from '../data/produtos';
 import {
   formatDateBR,
   getArticleFallbackThumbnail,
   getArticleThumbnail,
   getPublishedArticles,
 } from '../utils/articles';
+
+const totalProducts = RECOMMENDED_PRODUCTS.length;
 
 const articles = await getPublishedArticles();
 const leadArticle = articles.find((a) => a.data.featured) || articles[0];
@@ -40,6 +43,18 @@ const jsonLd = [
 ---
 
 <BaseLayout title={SITE.name} description={SITE.description} jsonLd={jsonLd}>
+  <nav class="mobile-quick-bar" aria-label="Acesso rápido">
+    <div class="container mobile-quick-track">
+      <a href="/produtos/" class="mq-pill mq-pill--primary">Produtos ({totalProducts})</a>
+      <a href="/midia-kit/" class="mq-pill mq-pill--soft">Mídia Kit</a>
+      <a href="/categoria/smart-tvs/" class="mq-pill">Smart TVs</a>
+      <a href="/categoria/reviews-e-produtos/" class="mq-pill">Reviews</a>
+      <a href="/categoria/android-e-celulares/" class="mq-pill">Celulares</a>
+      <a href="/categoria/noticias-e-seguranca/" class="mq-pill">Notícias</a>
+      <a href="/categoria/streaming-e-apps/" class="mq-pill">Apps</a>
+    </div>
+  </nav>
+
   {leadArticle && (
     <section class="hero-section">
       <div class="container">
