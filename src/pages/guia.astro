@@ -132,7 +132,7 @@ const jsonLd = [
           Responda perguntas rápidas e receba o <strong>Top 3 recomendado pelo canal</strong> para o seu espaço, uso e orçamento — com preço atualizado.
         </p>
         <div class="guia-trust-row">
-          <span><strong>{totalModels}</strong> modelos ativos verificados</span>
+          <span>Curadoria oficial do canal</span>
           <span class="guia-dot" aria-hidden="true"></span>
           <span>Preços atualizados em <strong>{updatedAt}</strong></span>
           <span class="guia-dot" aria-hidden="true"></span>
@@ -199,7 +199,7 @@ const jsonLd = [
               <h3>{cat.title}</h3>
               <p>{cat.subtitle}</p>
               <div class="guia-cat-foot">
-                <span>{cat.count} modelos analisados</span>
+                <span>Iniciar guia</span>
                 <span class="guia-cat-arrow" aria-hidden="true">→</span>
               </div>
             </button>
@@ -281,8 +281,8 @@ const jsonLd = [
         <h2>Como o Guia de Compra escolhe os modelos?</h2>
         <div class="guia-faq-grid">
           <div class="guia-faq-item">
-            <h3>Base 100% real do canal</h3>
-            <p>Todos os {totalModels} produtos vêm diretamente da nossa planilha oficial de links ativos testados e analisados no canal Aprendemos Juntos.</p>
+            <h3>Curadoria real do canal</h3>
+            <p>Todos os produtos recomendados vêm diretamente da nossa seleção oficial de ofertas ativas testadas e analisadas no canal Aprendemos Juntos.</p>
           </div>
           <div class="guia-faq-item">
             <h3>Preços verificados todo dia</h3>
@@ -919,7 +919,7 @@ const jsonLd = [
       const maxScore = Math.max(top3[0]?.score || 100, 90);
 
       resultsTitle.textContent = `Top 3 ${flow.label} para o seu perfil`;
-      resultsSubtitle.textContent = `Comparamos ${pool.length} modelos ativos recomendados pelo canal e selecionamos os que mais combinam com as suas respostas.`;
+      resultsSubtitle.textContent = `Selecionamos os modelos ativos recomendados pelo canal que mais combinam com as suas respostas e orçamento.`;
 
       answersPills.innerHTML = flow.questions
         .map((q) => {
