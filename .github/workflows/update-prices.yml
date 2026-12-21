@@ -1,4 +1,4 @@
-name: Atualizar Preços (/produtos)
+name: Atualizar Preços (/produtos e /guia)
 
 on:
   schedule:
@@ -26,10 +26,10 @@ jobs:
 
       - name: Salvar preços atualizados
         run: |
-          if [ -n "$(git status --porcelain src/data/produtos.json)" ]; then
+          if [ -n "$(git status --porcelain src/data/produtos.json src/data/guia-produtos.json)" ]; then
             git config user.name "Aprendemos Juntos Bot"
             git config user.email "bot@aprendemosjuntos.net"
-            git add src/data/produtos.json
+            git add src/data/produtos.json src/data/guia-produtos.json
             git commit -m "chore(produtos): atualizar preços vigentes"
             git push
           else
