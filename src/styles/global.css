@@ -470,6 +470,56 @@ a.btn-yt:hover {
   border-radius: var(--radius-md);
 }
 
+/* Barra rápida mobile/tablet (aparece quando o menu desktop recolhe) */
+.mobile-quick-bar {
+  display: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.mobile-quick-track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  scrollbar-width: none;
+}
+
+.mobile-quick-track::-webkit-scrollbar {
+  display: none;
+}
+
+.mq-pill {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.mq-pill--primary {
+  background: linear-gradient(135deg, #0038b8 0%, #1d6ef5 100%);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.mq-pill--soft {
+  background: var(--accent-soft);
+  color: var(--accent-sky);
+  border-color: rgba(0, 56, 184, 0.22);
+}
+
+[data-theme='dark'] .mq-pill--soft {
+  border-color: rgba(124, 196, 255, 0.3);
+}
+
 /* Hero Section */
 .hero-section {
   padding: 28px 0 18px;
@@ -2093,6 +2143,10 @@ a.btn-wa:hover {
   .mobile-menu-btn {
     display: inline-flex;
   }
+
+  .mobile-quick-bar {
+    display: block;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -2117,6 +2171,51 @@ a.btn-wa:hover {
 }
 
 @media (max-width: 768px) {
+  .hero-section {
+    padding: 14px 0 12px;
+  }
+
+  .hero-grid {
+    gap: 14px;
+  }
+
+  .hero-lead {
+    border-radius: 16px;
+  }
+
+  .hero-lead-body {
+    padding: 14px 16px 15px;
+    gap: 8px;
+  }
+
+  .hero-lead-body h1 {
+    font-size: 1.24rem;
+    line-height: 1.24;
+  }
+
+  .hero-lead-body p {
+    font-size: 0.88rem;
+    line-height: 1.48;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .hero-lead-body .meta-row {
+    font-size: 0.76rem;
+    gap: 7px;
+    padding-top: 2px;
+  }
+
+  .hero-side {
+    gap: 12px;
+  }
+
+  .channel-strip {
+    padding: 12px 14px;
+  }
+
   .articles-grid,
   .grid-2,
   .grid-3,
