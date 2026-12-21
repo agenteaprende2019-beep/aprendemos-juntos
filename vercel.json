@@ -1,0 +1,10 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/parcerias", "destination": "/midia-kit/", "permanent": true },
+    { "source": "/anuncie", "destination": "/midia-kit/", "permanent": true },
+    { "source": "/contato", "destination": "/midia-kit/#contato", "permanent": true },
+    { "source": "/portfolio", "destination": "/midia-kit/", "permanent": true },
+    { "source": "/blog", "destination": "/", "permanent": true }
+  ]
+}
