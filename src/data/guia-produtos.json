@@ -1,6 +1,6 @@
 {
   "source": "AFILIADOS YOUTUBE MONITOR (somente itens DISPONÍVEL)",
-  "updatedAt": "22/12/2026",
+  "updatedAt": "21/12/2026",
   "items": [
     {
       "id": "smart-tvs-1",
@@ -11,8 +11,8 @@
       "url": "https://link.amazon/B0jiYlNOa",
       "store": "amazon",
       "storeLabel": "Amazon",
-      "price": "R$ 1.115,40",
-      "priceNum": 1115.4,
+      "price": "R$ 1.107,10",
+      "priceNum": 1107.1,
       "image": "https://m.media-amazon.com/images/I/81v-cxglXcL._AC_SL1500_.jpg",
       "imageFit": "contain",
       "videoId": "R0duJaLgRXY",
@@ -27,8 +27,8 @@
         "bright": "medium",
         "gaming": false
       },
-      "missStreak": 0,
-      "inStock": true
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-2",
@@ -55,8 +55,8 @@
         "bright": "medium",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-3",
@@ -83,8 +83,8 @@
         "bright": "medium",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-4",
@@ -111,8 +111,8 @@
         "bright": "medium",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-6",
@@ -139,8 +139,8 @@
         "bright": "medium",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-7",
@@ -167,8 +167,8 @@
         "bright": "medium",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-9",
@@ -195,8 +195,8 @@
         "bright": "medium",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-10",
@@ -223,8 +223,8 @@
         "bright": "high",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-11",
@@ -251,8 +251,8 @@
         "bright": "high",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-12",
@@ -279,8 +279,8 @@
         "bright": "very-high",
         "gaming": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-14",
@@ -307,8 +307,8 @@
         "bright": "medium",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-15",
@@ -335,8 +335,8 @@
         "bright": "high",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-16",
@@ -363,8 +363,8 @@
         "bright": "high",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-17",
@@ -391,8 +391,8 @@
         "bright": "high",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-18",
@@ -419,8 +419,8 @@
         "bright": "high",
         "gaming": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-19",
@@ -447,8 +447,8 @@
         "bright": "very-high",
         "gaming": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-20",
@@ -459,8 +459,8 @@
       "url": "https://link.amazon/B0bLMyOK3",
       "store": "amazon",
       "storeLabel": "Amazon",
-      "price": "R$ 3.584,63",
-      "priceNum": 3584.63,
+      "price": "R$ 3.584,65",
+      "priceNum": 3584.65,
       "image": "https://m.media-amazon.com/images/I/81t5fjTy1vL._AC_SL1500_.jpg",
       "imageFit": "contain",
       "videoId": "WbwXEE4O0FY",
@@ -475,8 +475,8 @@
         "bright": "very-high",
         "gaming": false
       },
-      "missStreak": 0,
-      "inStock": true
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-21",
@@ -503,8 +503,8 @@
         "bright": "very-high",
         "gaming": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-22",
@@ -531,8 +531,8 @@
         "bright": "very-high",
         "gaming": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-23",
@@ -559,8 +559,8 @@
         "bright": "high",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-24",
@@ -587,8 +587,8 @@
         "bright": "high",
         "gaming": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-26",
@@ -615,8 +615,8 @@
         "bright": "medium",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-27",
@@ -643,8 +643,8 @@
         "bright": "medium",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-28",
@@ -671,8 +671,8 @@
         "bright": "very-high",
         "gaming": true
       },
-      "missStreak": 0,
-      "inStock": true
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-29",
@@ -699,8 +699,8 @@
         "bright": "high",
         "gaming": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-31",
@@ -727,8 +727,8 @@
         "bright": "high",
         "gaming": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "smart-tvs-32",
@@ -755,8 +755,8 @@
         "bright": "medium",
         "gaming": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-33",
@@ -783,8 +783,8 @@
         "wifi": false,
         "quiet": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-34",
@@ -811,8 +811,8 @@
         "wifi": true,
         "quiet": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-35",
@@ -839,8 +839,8 @@
         "wifi": true,
         "quiet": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-36",
@@ -867,8 +867,8 @@
         "wifi": true,
         "quiet": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-37",
@@ -895,8 +895,8 @@
         "wifi": true,
         "quiet": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-38",
@@ -923,8 +923,8 @@
         "wifi": true,
         "quiet": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-39",
@@ -951,8 +951,8 @@
         "wifi": true,
         "quiet": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-40",
@@ -979,8 +979,8 @@
         "wifi": true,
         "quiet": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-41",
@@ -1007,8 +1007,8 @@
         "wifi": true,
         "quiet": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-42",
@@ -1035,8 +1035,8 @@
         "wifi": true,
         "quiet": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-43",
@@ -1063,8 +1063,8 @@
         "wifi": false,
         "quiet": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-44",
@@ -1091,8 +1091,8 @@
         "wifi": true,
         "quiet": true
       },
-      "missStreak": 0,
-      "inStock": true
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-45",
@@ -1119,8 +1119,8 @@
         "wifi": true,
         "quiet": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-46",
@@ -1147,8 +1147,8 @@
         "wifi": true,
         "quiet": true
       },
-      "missStreak": 0,
-      "inStock": true
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-47",
@@ -1175,8 +1175,8 @@
         "wifi": true,
         "quiet": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-48",
@@ -1203,8 +1203,8 @@
         "wifi": true,
         "quiet": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-49",
@@ -1231,8 +1231,8 @@
         "wifi": true,
         "quiet": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-50",
@@ -1259,8 +1259,8 @@
         "wifi": true,
         "quiet": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-51",
@@ -1271,10 +1271,10 @@
       "url": "https://amzn.to/4qUvzeG",
       "store": "amazon",
       "storeLabel": "Amazon",
-      "price": "R$ 4.769",
-      "priceNum": 4769,
-      "image": "https://m.media-amazon.com/images/I/51OmHUb71RL._AC_SL1000_.jpg",
-      "imageFit": "contain",
+      "price": "",
+      "priceNum": null,
+      "image": "https://i.ytimg.com/vi/4kjT3gOKyPI/hqdefault.jpg",
+      "imageFit": "cover",
       "videoId": "4kjT3gOKyPI",
       "videoTitle": "Como Escolher a Capacidade em BTUS do AR CONDICIONADO da MANEIRA CORRETA",
       "views": 62036,
@@ -1287,8 +1287,8 @@
         "wifi": true,
         "quiet": true
       },
-      "missStreak": 0,
-      "inStock": true
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "ar-condicionado-52",
@@ -1315,8 +1315,8 @@
         "wifi": true,
         "quiet": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "projetores-53",
@@ -1342,8 +1342,8 @@
         "portable": true,
         "ambient": "dark"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "projetores-54",
@@ -1369,8 +1369,8 @@
         "portable": true,
         "ambient": "dark"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "projetores-55",
@@ -1396,8 +1396,8 @@
         "portable": false,
         "ambient": "dim"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "projetores-56",
@@ -1423,8 +1423,8 @@
         "portable": true,
         "ambient": "dark"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "projetores-57",
@@ -1450,8 +1450,8 @@
         "portable": true,
         "ambient": "dark"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "projetores-58",
@@ -1477,8 +1477,8 @@
         "portable": false,
         "ambient": "dim"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "projetores-59",
@@ -1504,8 +1504,8 @@
         "portable": false,
         "ambient": "dim"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "projetores-60",
@@ -1531,8 +1531,8 @@
         "portable": false,
         "ambient": "dim"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "projetores-61",
@@ -1558,8 +1558,8 @@
         "portable": false,
         "ambient": "dim"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "projetores-62",
@@ -1585,8 +1585,8 @@
         "portable": false,
         "ambient": "dim"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "projetores-63",
@@ -1612,8 +1612,8 @@
         "portable": false,
         "ambient": "dim"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "projetores-64",
@@ -1639,8 +1639,8 @@
         "portable": false,
         "ambient": "bright"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "projetores-65",
@@ -1666,8 +1666,8 @@
         "portable": true,
         "ambient": "bright"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "projetores-66",
@@ -1693,8 +1693,8 @@
         "portable": false,
         "ambient": "bright"
       },
-      "missStreak": 0,
-      "inStock": true
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "projetores-67",
@@ -1720,8 +1720,8 @@
         "portable": true,
         "ambient": "dim"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "tv-box-68",
@@ -1746,8 +1746,8 @@
         "format": "stick",
         "apk": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "tv-box-69",
@@ -1772,8 +1772,8 @@
         "format": "box",
         "apk": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "tv-box-70",
@@ -1798,8 +1798,8 @@
         "format": "stick",
         "apk": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "tv-box-71",
@@ -1824,8 +1824,8 @@
         "format": "box",
         "apk": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "tv-box-72",
@@ -1850,8 +1850,8 @@
         "format": "stick",
         "apk": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "tv-box-73",
@@ -1876,8 +1876,8 @@
         "format": "stick",
         "apk": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "tv-box-74",
@@ -1902,8 +1902,8 @@
         "format": "box",
         "apk": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "tv-box-75",
@@ -1928,8 +1928,8 @@
         "format": "stick",
         "apk": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "tv-box-76",
@@ -1954,8 +1954,8 @@
         "format": "stick",
         "apk": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "tv-box-77",
@@ -1980,8 +1980,8 @@
         "format": "box",
         "apk": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "tv-box-78",
@@ -2006,8 +2006,8 @@
         "format": "box",
         "apk": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "casa-inteligente-79",
@@ -2032,8 +2032,8 @@
         "kit": 1,
         "reliability": "budget"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "casa-inteligente-80",
@@ -2058,8 +2058,8 @@
         "kit": 1,
         "reliability": "good"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "casa-inteligente-81",
@@ -2084,8 +2084,8 @@
         "kit": 1,
         "reliability": "pro"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "casa-inteligente-82",
@@ -2110,8 +2110,8 @@
         "kit": 1,
         "reliability": "pro"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "casa-inteligente-83",
@@ -2136,8 +2136,8 @@
         "kit": 1,
         "reliability": "pro"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "casa-inteligente-84",
@@ -2162,8 +2162,8 @@
         "kit": 1,
         "reliability": "good"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "casa-inteligente-85",
@@ -2188,8 +2188,8 @@
         "kit": 1,
         "reliability": "budget"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "casa-inteligente-86",
@@ -2214,8 +2214,8 @@
         "kit": 2,
         "reliability": "good"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "casa-inteligente-87",
@@ -2240,8 +2240,8 @@
         "kit": 1,
         "reliability": "pro"
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "casa-inteligente-88",
@@ -2252,10 +2252,10 @@
       "url": "https://amzn.to/3zCe6Co",
       "store": "amazon",
       "storeLabel": "Amazon",
-      "price": "R$ 389",
-      "priceNum": 389,
-      "image": "https://m.media-amazon.com/images/I/61evEYmxBZL._AC_SL1000_.jpg",
-      "imageFit": "contain",
+      "price": "",
+      "priceNum": null,
+      "image": "https://i.ytimg.com/vi/agCzK9Z9Now/hqdefault.jpg",
+      "imageFit": "cover",
       "videoId": "agCzK9Z9Now",
       "videoTitle": "Como CONFIGURAR a ECHO DOT 5 na SMART TV SAMSUNG | Atualizado 2024",
       "views": 518046,
@@ -2266,8 +2266,8 @@
         "kit": 1,
         "reliability": "pro"
       },
-      "missStreak": 0,
-      "inStock": true
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "automotivo-89",
@@ -2290,8 +2290,8 @@
         "kind": "sem-fio",
         "apps": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "automotivo-90",
@@ -2314,8 +2314,8 @@
         "kind": "sem-fio",
         "apps": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "automotivo-91",
@@ -2338,8 +2338,8 @@
         "kind": "streaming-box",
         "apps": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "automotivo-92",
@@ -2362,8 +2362,8 @@
         "kind": "streaming-box",
         "apps": true
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "automotivo-93",
@@ -2386,8 +2386,8 @@
         "kind": "dashcam",
         "apps": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     },
     {
       "id": "automotivo-94",
@@ -2410,8 +2410,8 @@
         "kind": "cabo",
         "apps": false
       },
-      "missStreak": 2,
-      "inStock": false
+      "inStock": true,
+      "missStreak": 0
     }
   ]
 }
