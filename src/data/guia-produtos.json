@@ -1,6 +1,6 @@
 {
   "source": "AFILIADOS YOUTUBE MONITOR (somente itens DISPONÍVEL)",
-  "updatedAt": "21/12/2026",
+  "updatedAt": "22/12/2026",
   "items": [
     {
       "id": "smart-tvs-1",
@@ -2412,6 +2412,30 @@
       },
       "inStock": true,
       "missStreak": 0
+    },
+    {
+      "id": "automotivo-mxzb6ant-1",
+      "category": "automotivo",
+      "name": "Streaming Box para Android Auto",
+      "brand": "Genérica",
+      "highlight": "Assista ao YouTube na multimídia sem depender de APKs",
+      "url": "https://meli.la/2sdcTS3",
+      "store": "mercadolivre",
+      "storeLabel": "Mercado Livre",
+      "price": "R$ 889",
+      "priceNum": 889,
+      "image": "https://http2.mlstatic.com/D_NQ_NP_621101-MLA99932129083_112025-P.webp",
+      "imageFit": "contain",
+      "videoId": "ZaZMp-gzdcw",
+      "videoTitle": "Como INSTALAR o YOUTUBE no ANDROID AUTO GRÁTIS | FUNCIONA 100%",
+      "views": 0,
+      "pub": "2026-12-22T21:30:20.000Z",
+      "inStock": true,
+      "missStreak": 0,
+      "specs": {
+        "kind": "streaming-box",
+        "apps": true
+      }
     }
   ]
 }
