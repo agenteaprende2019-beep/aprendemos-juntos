@@ -865,6 +865,13 @@ const isDedicated = Boolean(initialCategory);
       const shareUrl = shareSlug ? `${SITE_URL}/guia/${shareSlug}/` : `${SITE_URL}/guia/`;
       waLines.push('', `Faça o teste grátis: ${shareUrl}`);
       waShare.href = `https://wa.me/?text=${encodeURIComponent(waLines.join('\n'))}`;
+
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'guia_concluido', {
+          categoria: state.category,
+          top1_produto: (top3[0] && top3[0].item && top3[0].item.name) || '',
+        });
+      }
     }
 
     btnBack.addEventListener('click', () => {
