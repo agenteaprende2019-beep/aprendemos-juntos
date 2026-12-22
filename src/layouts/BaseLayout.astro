@@ -72,6 +72,18 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
+    <!-- Google Analytics 4 (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZQXVKLDNM"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', 'G-TZQXVKLDNM');
+    </script>
+
     {SITE.adsenseClient && (
       <script
         async
@@ -103,5 +115,56 @@ const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <slot />
     </main>
     <Footer />
+
+    <!-- Rastreamento automático de downloads, links de afiliados e compartilhamentos (GA4) -->
+    <script is:inline>
+      (function () {
+        const AFFILIATE_RE =
+          /(meli\.la|mercadolivre\.com|link\.amazon|amzn\.to|amazon\.com\.br|a\.co\/|magazineluiza|magalu\.com|melhorplano\.net)/i;
+
+        document.addEventListener('click', function (ev) {
+          const link = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+          if (!link || typeof window.gtag !== 'function') return;
+
+          const href = link.getAttribute('href') || '';
+          const customEvent = link.getAttribute('data-ga-event');
+
+          if (customEvent) {
+            window.gtag('event', customEvent, {
+              file_name: link.getAttribute('data-ga-file') || '',
+              link_type: link.getAttribute('data-ga-type') || 'direct',
+              page_path: window.location.pathname,
+            });
+            return;
+          }
+
+          if (AFFILIATE_RE.test(href)) {
+            const store = /amazon|amzn\.to|a\.co/i.test(href)
+              ? 'amazon'
+              : /meli\.la|mercadolivre/i.test(href)
+                ? 'mercadolivre'
+                : 'outros';
+            const card = link.closest('article, .apk-prod-card, .guia-result-card, .prod-card');
+            const titleEl = card ? card.querySelector('h2, h3') : null;
+            const productName = (titleEl && titleEl.textContent ? titleEl.textContent : link.textContent || '')
+              .trim()
+              .slice(0, 90);
+            window.gtag('event', 'clique_afiliado', {
+              store: store,
+              product_name: productName,
+              link_url: href,
+              page_path: window.location.pathname,
+            });
+            return;
+          }
+
+          if (href.includes('wa.me/?text=')) {
+            window.gtag('event', 'compartilhar_whatsapp', {
+              page_path: window.location.pathname,
+            });
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
