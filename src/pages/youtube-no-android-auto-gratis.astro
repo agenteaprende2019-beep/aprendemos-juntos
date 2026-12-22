@@ -20,6 +20,7 @@ const downloads = [
     step: '1º · Instale primeiro',
     name: 'KingInstaller v2.6.3',
     fileName: 'KingInstaller-v2.6.3.apk',
+    gaEvent: 'download_kinginstaller',
     size: '2,7 MB',
     desc: 'Instalador obrigatório para o Android Auto reconhecer o CarStream na multimídia.',
     directUrl: `https://drive.google.com/uc?export=download&id=${KING_ID}`,
@@ -30,6 +31,7 @@ const downloads = [
     step: '2º · Instale pelo KingInstaller',
     name: 'CarStream (YouTube)',
     fileName: 'CARSTREAM.apk',
+    gaEvent: 'download_carstream',
     size: '11,0 MB',
     desc: 'App que libera vídeos do YouTube diretamente na tela do Android Auto.',
     directUrl: `https://drive.google.com/uc?export=download&id=${CARSTREAM_ID}`,
@@ -224,6 +226,9 @@ const jsonLd = [
                   href={dl.directUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-ga-event={dl.gaEvent}
+                  data-ga-file={dl.fileName}
+                  data-ga-type="direct"
                   class="btn btn-primary apk-dl-btn"
                 >
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -237,6 +242,9 @@ const jsonLd = [
                   href={dl.viewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-ga-event={dl.gaEvent}
+                  data-ga-file={dl.fileName}
+                  data-ga-type="drive_view"
                   class="apk-dl-alt"
                 >
                   Não iniciou? Abrir no Google Drive ↗
