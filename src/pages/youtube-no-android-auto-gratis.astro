@@ -1,11 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import YouTubeEmbed from '../components/YouTubeEmbed.astro';
 import YouTubeIcon from '../components/YouTubeIcon.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { SITE } from '../config/site';
 import guiaData from '../data/guia-produtos.json';
 
 const pageUrl = `${SITE.url}/youtube-no-android-auto-gratis/`;
+
+const YOUTUBE_ID = 'ZaZMp-gzdcw';
+const VIDEO_TITLE = 'YouTube no Android Auto Grátis: Como Baixar e Instalar KingInstaller e CarStream';
+const VIDEO_THUMB = `https://i.ytimg.com/vi/${YOUTUBE_ID}/maxresdefault.jpg`;
 
 const KING_ID = '13Qu16B7xcie9sHjuBpfmmFNSXtoZZEJt';
 const CARSTREAM_ID = '1-N7SYS6M2OVMOrLH2T7WVxmlS4L8LJ1V';
@@ -143,6 +148,17 @@ const jsonLd = [
   },
   {
     '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: VIDEO_TITLE,
+    description:
+      'Vídeo tutorial oficial do canal Aprendemos Juntos ensinando como baixar e instalar KingInstaller v2.6.3 e CarStream para assistir YouTube grátis no Android Auto.',
+    thumbnailUrl: [VIDEO_THUMB, `https://i.ytimg.com/vi/${YOUTUBE_ID}/hqdefault.jpg`],
+    uploadDate: '2026-12-22T21:30:00Z',
+    embedUrl: `https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}`,
+    contentUrl: `https://www.youtube.com/watch?v=${YOUTUBE_ID}`,
+  },
+  {
+    '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Início', item: SITE.url },
@@ -156,6 +172,7 @@ const jsonLd = [
 <BaseLayout
   title="YouTube no Android Auto Grátis: Baixar KingInstaller e CarStream"
   description="Baixe grátis os APKs verificados do KingInstaller v2.6.3 e CarStream e siga o passo a passo seguro e confiável para assistir YouTube no Android Auto sem root."
+  image={VIDEO_THUMB}
   jsonLd={jsonLd}
 >
   <article class="apk-page">
@@ -247,6 +264,17 @@ const jsonLd = [
             <strong>Uso responsável:</strong> assista a vídeos no YouTube apenas com o veículo estacionado — segurança no trânsito sempre em primeiro lugar.
           </p>
         </div>
+      </section>
+
+      <!-- VÍDEO TUTORIAL OFICIAL -->
+      <section class="apk-video-section" aria-label="Vídeo tutorial oficial no YouTube">
+        <div class="apk-section-head">
+          <h2>Assista ao tutorial completo em vídeo</h2>
+          <p>
+            Acompanhe exatamente onde clicar em cada tela do celular antes ou durante a instalação:
+          </p>
+        </div>
+        <YouTubeEmbed youtubeId={YOUTUBE_ID} title={VIDEO_TITLE} thumbnail={VIDEO_THUMB} />
       </section>
 
       <!-- PASSO A PASSO COMPLETO -->
