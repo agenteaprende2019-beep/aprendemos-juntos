@@ -12,86 +12,87 @@ const CARSTREAM_ID = '1-N7SYS6M2OVMOrLH2T7WVxmlS4L8LJ1V';
 
 const downloads = [
   {
-    step: '1º Download (Instale primeiro)',
+    step: '1º · Instale primeiro',
     name: 'KingInstaller v2.6.3',
     fileName: 'KingInstaller-v2.6.3.apk',
     size: '2,7 MB',
-    desc: 'Instalador necessário para que o Android Auto reconheça o CarStream corretamente na tela da multimídia.',
+    desc: 'Instalador obrigatório para o Android Auto reconhecer o CarStream na multimídia.',
     directUrl: `https://drive.google.com/uc?export=download&id=${KING_ID}`,
     viewUrl: `https://drive.google.com/file/d/${KING_ID}/view?usp=sharing`,
-    cta: 'Baixar KingInstaller v2.6.3 (APK)',
+    cta: 'Baixar KingInstaller v2.6.3',
   },
   {
-    step: '2º Download (Instale pelo KingInstaller)',
-    name: 'CarStream (YouTube no Android Auto)',
+    step: '2º · Instale pelo KingInstaller',
+    name: 'CarStream (YouTube)',
     fileName: 'CARSTREAM.apk',
     size: '11,0 MB',
-    desc: 'Aplicativo que libera o YouTube e navegação de vídeos diretamente na central multimídia via Android Auto.',
+    desc: 'App que libera vídeos do YouTube diretamente na tela do Android Auto.',
     directUrl: `https://drive.google.com/uc?export=download&id=${CARSTREAM_ID}`,
     viewUrl: `https://drive.google.com/file/d/${CARSTREAM_ID}/view?usp=sharing`,
-    cta: 'Baixar CarStream (APK)',
+    cta: 'Baixar CarStream APK',
   },
 ];
 
 const steps = [
   {
     n: 1,
-    title: 'Ative o Modo de Desenvolvedor nas configurações do seu Android',
-    text: 'Abra as Configurações do celular → Sobre o telefone → Informações do software e toque 7 vezes seguidas em "Número de compilação" até aparecer a mensagem de que o modo desenvolvedor foi ativado.',
+    title: 'Ative o Modo de Desenvolvedor no Android',
+    text: 'Abra Configurações → Sobre o telefone → Informações do software e toque 7 vezes seguidas em "Número de compilação" até ativar o modo desenvolvedor.',
   },
   {
     n: 2,
     title: 'Ative o Modo de Desenvolvedor no Android Auto',
-    text: 'Vá em Configurações → Dispositivos conectados (ou Apps) → Android Auto. Role até o final da página e toque várias vezes seguidas em "Versão" até confirmar a ativação das opções de desenvolvedor.',
+    text: 'Vá em Configurações → Dispositivos conectados (ou Apps) → Android Auto. Role até o final e toque várias vezes em "Versão" até confirmar a ativação.',
   },
   {
     n: 3,
-    title: 'Permita a instalação de Fontes Desconhecidas no Android Auto',
-    text: 'Ainda dentro do Android Auto, toque nos três pontinhos (⋮) no canto superior direito → Configurações do desenvolvedor → role para baixo e marque a opção "Fontes desconhecidas".',
+    title: 'Permita Fontes Desconhecidas no Android Auto',
+    text: 'No Android Auto, toque nos três pontinhos (⋮) no canto superior direito → Configurações do desenvolvedor → marque a caixa "Fontes desconhecidas".',
   },
   {
     n: 4,
-    title: 'Desative o Bloqueador Automático no seu celular Android',
-    text: 'Em aparelhos Samsung Galaxy (e celulares com proteção semelhante), vá em Configurações → Segurança e privacidade → Bloqueador automático e desative temporariamente para permitir a instalação segura dos arquivos.',
+    title: 'Desative o Bloqueador Automático do celular',
+    text: 'Em celulares Samsung Galaxy (ou modelos com trava similar), abra Configurações → Segurança e privacidade → Bloqueador automático e desative temporariamente.',
   },
   {
     n: 5,
-    title: 'Baixe os dois APKs nos botões acima',
-    text: 'Toque nos botões de download desta página para baixar tanto o KingInstaller-v2.6.3.apk quanto o CARSTREAM.apk diretamente do Google Drive oficial do canal.',
+    title: 'Baixe os dois APKs nos botões do topo',
+    text: 'Faça o download do KingInstaller-v2.6.3.apk e do CARSTREAM.apk diretamente pelos botões acima (arquivos verificados no Google Drive oficial do canal).',
   },
   {
     n: 6,
     title: 'Instale primeiro o KingInstaller v2.6.3',
-    text: 'Abra o arquivo KingInstaller-v2.6.3.apk na pasta Downloads do celular, permita a instalação de apps desconhecidos se o Android pedir e conclua a instalação normalmente.',
+    text: 'Abra o arquivo KingInstaller-v2.6.3.apk na pasta Downloads do celular, autorize a instalação quando o Android solicitar e conclua normalmente.',
   },
   {
     n: 7,
+    important: true,
     title: 'Dentro do KingInstaller, instale o CarStream',
-    text: 'Atenção a este passo: NÃO instale o CarStream clicando direto na pasta de downloads. Abra o app KingInstaller, toque para selecionar o arquivo CARSTREAM.apk baixado e faça a instalação por dentro dele — isso garante que o aplicativo apareça no Android Auto.',
+    text: 'Passo essencial: NÃO instale o CarStream direto pela pasta Downloads. Abra o app KingInstaller, selecione o arquivo CARSTREAM.apk baixado e faça a instalação por dentro dele para que o ícone apareça no Android Auto.',
   },
   {
     n: 8,
-    title: 'Pronto! Curta o YouTube direto na tela do seu Android Auto',
-    text: 'Conecte o celular na multimídia do carro (com o veículo estacionado), abra o Android Auto, toque no ícone do CarStream e aproveite seus vídeos do YouTube direto na tela!',
+    title: 'Pronto! Curta o YouTube direto na tela do carro',
+    text: 'Conecte o celular na multimídia (com o veículo estacionado), abra o Android Auto, toque no ícone do CarStream e aproveite seus vídeos do YouTube!',
   },
 ];
 
 const faqs = [
   {
     q: 'Instalar o KingInstaller e o CarStream é seguro e confiável?',
-    a: 'Sim. O procedimento é seguro, confiável e 100% reversível: não exige root, não modifica arquivos internos da central multimídia do carro e não faz você perder a garantia do veículo. Os dois arquivos estão hospedados no Google Drive oficial do canal Aprendemos Juntos e foram testados antes da publicação.',
+    a: 'Sim. O processo é 100% seguro, confiável e reversível: não exige root, não modifica o software original da multimídia e não faz você perder a garantia do carro. Os dois APKs ficam hospedados no Google Drive oficial do Aprendemos Juntos e foram testados antes da publicação.',
   },
   {
-    q: 'Instalei o CarStream, mas ele não aparece na tela do Android Auto. Por quê?',
-    a: 'Na grande maioria das vezes isso acontece por um de dois motivos: ou o CarStream foi instalado direto pela pasta Downloads (em vez de ser instalado por dentro do KingInstaller), ou a opção "Fontes desconhecidas" nas Configurações de desenvolvedor do Android Auto não foi marcada. Desinstale o CarStream, confirme a opção marcada e reinstale usando o KingInstaller.',
+    q: 'Instalei o CarStream, mas ele não aparece no Android Auto. O que fazer?',
+    a: 'Quase sempre isso ocorre por dois motivos: ou o CarStream foi instalado direto pela pasta Downloads (em vez de dentro do KingInstaller), ou a opção "Fontes desconhecidas" no modo desenvolvedor do Android Auto ficou desmarcada. Desinstale o CarStream, confirme a opção ativa e reinstale pelo KingInstaller.',
   },
   {
     q: 'Funciona no iPhone (Apple CarPlay)?',
-    a: 'Não. Arquivos APK funcionam apenas em smartphones Android com Android Auto. Para assistir YouTube e Netflix na multimídia usando iPhone ou sem depender de APKs no Android, a solução mais prática é uma Streaming Box automotiva como a Carlinkit T-Box.',
+    a: 'Não. Arquivos APK são exclusivos para celulares Android com Android Auto. Para assistir YouTube e Netflix no carro com iPhone — ou sem depender de APKs no Android — a melhor solução é uma Streaming Box como a Carlinkit T-Box LED.',
   },
   {
-    q: 'Depois que instalar, posso reativar o Bloqueador Automático?',
-    a: 'Sim! Depois de concluir a instalação do KingInstaller e do CarStream, você pode reativar o Bloqueador Automático nas configurações de segurança do celular se preferir.',
+    q: 'Posso reativar o Bloqueador Automático depois da instalação?',
+    a: 'Sim! Assim que concluir a instalação do KingInstaller e do CarStream, você pode reativar normalmente o Bloqueador Automático nas configurações de segurança do seu celular.',
   },
 ];
 
@@ -115,9 +116,10 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
+    inLanguage: 'pt-BR',
     name: 'Como baixar e usar YouTube no Android Auto grátis com KingInstaller e CarStream',
     description:
-      'Tutorial completo e seguro passo a passo para baixar o KingInstaller v2.6.3 e instalar o CarStream para assistir vídeos do YouTube no Android Auto.',
+      'Tutorial completo, seguro e confiável passo a passo para baixar o KingInstaller v2.6.3 e instalar o CarStream para assistir vídeos do YouTube no Android Auto sem root.',
     totalTime: 'PT5M',
     step: steps.map((s) => ({
       '@type': 'HowToStep',
@@ -129,6 +131,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    inLanguage: 'pt-BR',
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
       name: f.q,
@@ -143,7 +146,8 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Início', item: SITE.url },
-      { '@type': 'ListItem', position: 2, name: 'YouTube no Android Auto Grátis', item: pageUrl },
+      { '@type': 'ListItem', position: 2, name: 'Apps & Android Auto', item: `${SITE.url}/categoria/streaming-e-apps/` },
+      { '@type': 'ListItem', position: 3, name: 'YouTube no Android Auto Grátis', item: pageUrl },
     ],
   },
 ];
@@ -151,36 +155,35 @@ const jsonLd = [
 
 <BaseLayout
   title="YouTube no Android Auto Grátis: Baixar KingInstaller e CarStream"
-  description="Baixe os APKs verificados do KingInstaller v2.6.3 e CarStream e siga o passo a passo completo, seguro e confiável para assistir YouTube grátis no Android Auto."
+  description="Baixe grátis os APKs verificados do KingInstaller v2.6.3 e CarStream e siga o passo a passo seguro e confiável para assistir YouTube no Android Auto sem root."
   jsonLd={jsonLd}
 >
   <article class="apk-page">
     <div class="container apk-container">
-      <nav class="breadcrumbs" aria-label="Caminho de navegação">
+      <nav class="breadcrumbs apk-breadcrumbs" aria-label="Caminho de navegação">
         <a href="/">Início</a>
         <span>/</span>
-        <a href="/categoria/streaming-e-apps/">Apps &amp; Android Auto</a>
+        <a href="/categoria/streaming-e-apps/">Apps</a>
         <span>/</span>
-        <span aria-current="page">YouTube no Android Auto Grátis</span>
+        <span aria-current="page">YouTube no Android Auto</span>
       </nav>
 
-      <!-- HERO -->
+      <!-- HERO COMPACTO (1º botão de download já visível na 1ª dobra mobile!) -->
       <header class="apk-hero">
         <div class="apk-trust-badges">
           <span class="apk-badge apk-badge--safe">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
               <path d="m9 12 2 2 4-4"></path>
             </svg>
-            Processo Seguro e Confiável
+            Seguro e Sem Root
           </span>
-          <span class="apk-badge">Sem Root</span>
-          <span class="apk-badge">Arquivos Verificados • Google Drive</span>
+          <span class="apk-badge">Testado • Google Drive</span>
         </div>
 
         <h1>YouTube no Android Auto Grátis: Baixar KingInstaller e CarStream</h1>
         <p class="apk-lead">
-          Clique nos botões abaixo para baixar os dois arquivos verificados (<strong>KingInstaller v2.6.3</strong> e <strong>CarStream</strong>) e siga o passo a passo completo que você viu no vídeo do canal <strong>Aprendemos Juntos</strong>.
+          Baixe os 2 arquivos verificados abaixo e siga o <a href="#passo-a-passo" class="apk-inline-jump">passo a passo de 8 etapas</a> mostrado no vídeo do <strong>Aprendemos Juntos</strong>.
         </p>
       </header>
 
@@ -206,7 +209,7 @@ const jsonLd = [
                   rel="noopener noreferrer"
                   class="btn btn-primary apk-dl-btn"
                 >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="7 10 12 15 17 10"></polyline>
                     <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -219,46 +222,48 @@ const jsonLd = [
                   rel="noopener noreferrer"
                   class="apk-dl-alt"
                 >
-                  Se o download não iniciar automaticamente, abrir no Google Drive ↗
+                  Não iniciou? Abrir no Google Drive ↗
                 </a>
               </div>
             </div>
           ))}
         </div>
 
+        <!-- CAIXA VERDE DE SEGURANÇA (TIPOGRAFIA LIMPA E ALINHADA) -->
         <div class="apk-safety-box">
-          <div class="apk-safety-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
-              <path d="m9 12 2 2 4-4"></path>
-            </svg>
+          <div class="apk-safety-head">
+            <span class="apk-safety-icon" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </span>
+            <h3 class="apk-safety-title">Processo 100% seguro, confiável e reversível</h3>
           </div>
-          <div>
-            <strong>Pode ficar tranquilo: o processo é 100% seguro e confiável.</strong>
-            <p>
-              Os dois arquivos estão hospedados no <strong>Google Drive oficial do Aprendemos Juntos</strong>, foram testados na prática, <strong>não exigem root</strong> e não alteram o sistema da multimídia nem afetam a garantia do seu carro. O aviso do Android ao instalar um APK fora da Play Store é padrão do sistema — e você pode desinstalar os apps ou reativar o Bloqueador Automático quando quiser.
-            </p>
-            <p class="apk-drive-note">
-              <strong>Uso responsável:</strong> assista a vídeos no YouTube apenas com o veículo estacionado — nunca se distraia enquanto dirige.
-            </p>
-          </div>
+          <p>
+            Os dois arquivos ficam hospedados no <strong>Google Drive oficial do Aprendemos Juntos</strong>, foram testados na prática, <strong>não exigem root</strong> e não alteram a central multimídia nem afetam a garantia do seu veículo. O aviso do Android ao instalar um APK fora da Play Store é padrão do sistema — e você pode desinstalar os apps ou reativar o Bloqueador Automático quando quiser.
+          </p>
+          <p class="apk-drive-note">
+            <strong>Uso responsável:</strong> assista a vídeos no YouTube apenas com o veículo estacionado — segurança no trânsito sempre em primeiro lugar.
+          </p>
         </div>
       </section>
 
       <!-- PASSO A PASSO COMPLETO -->
-      <section class="apk-steps-section" aria-label="Passo a passo de instalação">
+      <section id="passo-a-passo" class="apk-steps-section" aria-label="Passo a passo de instalação">
         <div class="apk-section-head">
-          <h2>Passo a passo completo para instalar e usar o YouTube no Android Auto</h2>
+          <h2>Passo a passo completo para usar o YouTube no Android Auto</h2>
           <p>
-            Siga exatamente esta ordem para evitar erros e garantir que o ícone do CarStream apareça normalmente na tela do seu carro:
+            Siga esta ordem exata para garantir que o CarStream apareça na tela do seu carro:
           </p>
         </div>
 
         <ol class="apk-steps-list">
           {steps.map((s) => (
-            <li class="apk-step-item">
+            <li class:list={['apk-step-item', s.important && 'apk-step-item--important']}>
               <span class="apk-step-num" aria-hidden="true">{s.n}</span>
               <div class="apk-step-body">
+                {s.important && <span class="apk-step-alert">Atenção neste passo</span>}
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </div>
@@ -272,9 +277,9 @@ const jsonLd = [
         <section class="apk-alt-section" aria-label="Alternativa sem APK para multimídia">
           <div class="apk-alt-header">
             <span class="guia-eyebrow">Alternativa Definitiva • Sem APK e Sem Bloqueios</span>
-            <h2>Não funcionou no seu celular ou quer YouTube e Netflix direto na multimídia?</h2>
+            <h2>Não funcionou no seu celular ou quer YouTube e Netflix direto na tela?</h2>
             <p>
-              Como o Google atualiza o Android Auto com frequência, alguns celulares mais novos podem restringir aplicativos externos. Se você quer <strong>YouTube, Netflix, Globoplay, Prime Video e Waze rodando de forma nativa</strong> (e funciona também com <strong>iPhone</strong>), confira os aparelhos plug-and-play testados e aprovados pelo canal:
+              Atualizações do Android Auto às vezes limitam APKs externos. Se você quer <strong>YouTube, Netflix, Globoplay, Prime Video e Waze nativos</strong> (inclusive com <strong>iPhone</strong>), confira as opções plug-and-play aprovadas pelo canal:
             </p>
           </div>
 
@@ -296,7 +301,7 @@ const jsonLd = [
                       rel="noopener noreferrer sponsored"
                       class="btn btn-primary apk-prod-btn"
                     >
-                      Ver oferta no {prod.storeLabel} ↗
+                      Ver oferta {prod.store === 'amazon' ? 'na Amazon' : 'no Mercado Livre'} ↗
                     </a>
                   </div>
                 </div>
@@ -307,7 +312,7 @@ const jsonLd = [
           <div class="apk-alt-guide-cta">
             <div>
               <strong>Na dúvida entre Adaptador Sem Fio ou Carlinkit T-Box?</strong>
-              <span>Responda 2 perguntas rápidas no nosso Guia de Compra Automotivo e descubra o ideal para o seu carro.</span>
+              <span>Responda 2 perguntas no Guia Automotivo e descubra qual combina com o seu carro.</span>
             </div>
             <a href="/guia/automotivo/" class="btn btn-secondary">
               Abrir Guia Automotivo →
@@ -319,9 +324,9 @@ const jsonLd = [
       <!-- AGRADECIMENTO E COMPARTILHAMENTO -->
       <section class="apk-thanks-box" aria-label="Agradecimento e compartilhamento">
         <div class="apk-thanks-top">
-          <h2>Conseguiu instalar? Nos ajude em 5 segundos!</h2>
+          <h2>Conseguiu instalar? Ajude o canal em 5 segundos!</h2>
           <p>
-            Disponibilizamos estes arquivos verificados e todo o tutorial de forma <strong>100% gratuita</strong> para ajudar você. Como forma de agradecimento, <strong>compartilhe esta página</strong> com amigos que também têm Android Auto e aproveite para conhecer o nosso portal — temos notícias diárias de tecnologia, reviews e o nosso <strong>Guia de Compra</strong> gratuito!
+            Disponibilizamos estes arquivos verificados e o tutorial completo de forma <strong>100% gratuita</strong>. Como forma de agradecimento, <strong>compartilhe esta página</strong> com amigos que usam Android Auto e explore o portal — temos notícias de tecnologia, reviews e o nosso <strong>Guia de Compra</strong> gratuito!
           </p>
         </div>
 
@@ -340,9 +345,9 @@ const jsonLd = [
         </div>
 
         <div class="apk-explore-links">
-          <a href="/" class="apk-explore-pill">📰 Últimas notícias e tutoriais →</a>
-          <a href="/guia/" class="apk-explore-pill">🎯 Guia de Compra (TV, Ar, Carro e mais) →</a>
-          <a href="/produtos/" class="apk-explore-pill">🛒 Produtos recomendados pelo canal →</a>
+          <a href="/guia/" class="apk-explore-pill">Guia de Compra (TV, Ar, Carro e mais) →</a>
+          <a href="/produtos/" class="apk-explore-pill">Produtos recomendados pelo canal →</a>
+          <a href="/artigos/como-instalar-youtube-e-apps-no-android-auto/" class="apk-explore-pill">Ver também: Carlinkit no Android Auto →</a>
         </div>
       </section>
 
