@@ -3318,6 +3318,518 @@ a.guia-btn-wa:hover {
   }
 }
 
+/* ==========================================================================
+   PÁGINA DE DOWNLOAD + GUIA (/youtube-no-android-auto-gratis)
+   ========================================================================== */
+
+.apk-page {
+  padding: 26px 0 64px;
+}
+
+.apk-container {
+  max-width: 960px;
+}
+
+.apk-hero {
+  margin-bottom: 26px;
+}
+
+.apk-trust-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.apk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+
+.apk-badge--safe {
+  background: rgba(4, 120, 87, 0.12);
+  border-color: rgba(4, 120, 87, 0.3);
+  color: var(--success);
+}
+
+[data-theme='dark'] .apk-badge--safe {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #34d399;
+}
+
+.apk-hero h1 {
+  font-size: clamp(1.7rem, 3.8vw, 2.45rem);
+  line-height: 1.15;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+
+.apk-lead {
+  margin: 0;
+  font-size: 1.04rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  max-width: 780px;
+}
+
+.apk-downloads-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.apk-downloads-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.apk-dl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.apk-dl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.apk-dl-step {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent-sky);
+}
+
+.apk-dl-size {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.apk-dl-card h2 {
+  margin: 2px 0 0;
+  font-size: 1.24rem;
+  line-height: 1.25;
+}
+
+.apk-dl-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.52;
+  color: var(--text-secondary);
+}
+
+.apk-dl-filemeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.apk-dl-filemeta code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.apk-dl-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.apk-dl-btn {
+  width: 100%;
+  padding: 13px 18px;
+  font-size: 0.95rem;
+}
+
+.apk-dl-alt {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.apk-dl-alt:hover {
+  color: var(--accent-sky);
+}
+
+.apk-safety-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(4, 120, 87, 0.07);
+  border: 1px solid rgba(4, 120, 87, 0.25);
+}
+
+[data-theme='dark'] .apk-safety-box {
+  background: rgba(52, 211, 153, 0.1);
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+.apk-safety-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(4, 120, 87, 0.14);
+  color: var(--success);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.apk-safety-box strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.apk-safety-box p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.apk-drive-note {
+  margin-top: 8px !important;
+  font-size: 0.84rem !important;
+}
+
+.apk-steps-section {
+  margin-bottom: 40px;
+}
+
+.apk-section-head {
+  margin-bottom: 18px;
+}
+
+.apk-section-head h2 {
+  font-size: clamp(1.32rem, 2.8vw, 1.7rem);
+  margin: 0 0 6px;
+}
+
+.apk-section-head p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.apk-steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.apk-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.apk-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0038b8 0%, #1d6ef5 100%);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.apk-step-body h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.apk-step-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: var(--text-secondary);
+}
+
+/* Bloco Monetização Alternativa Automotiva */
+.apk-alt-section {
+  margin-bottom: 36px;
+  padding: 26px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+}
+
+.apk-alt-header {
+  max-width: 760px;
+  margin-bottom: 20px;
+}
+
+.apk-alt-header h2 {
+  font-size: clamp(1.25rem, 2.6vw, 1.62rem);
+  margin: 0 0 8px;
+}
+
+.apk-alt-header p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+.apk-alt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.apk-prod-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.apk-prod-media {
+  height: 155px;
+  background: #ffffff;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.apk-prod-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.apk-prod-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+
+.apk-prod-store {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.apk-prod-body h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.32;
+}
+
+.apk-prod-body p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.apk-prod-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.apk-prod-price {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--success);
+}
+
+.apk-prod-btn {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 0.83rem;
+}
+
+.apk-alt-guide-cta {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.apk-alt-guide-cta strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+}
+
+.apk-alt-guide-cta span {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Bloco Agradecimento & Compartilhamento */
+.apk-thanks-box {
+  margin-bottom: 36px;
+  padding: 26px 24px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(0, 56, 184, 0.08) 0%, rgba(29, 110, 245, 0.03) 100%);
+  border: 1.5px solid rgba(0, 56, 184, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+[data-theme='dark'] .apk-thanks-box {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.16) 0%, rgba(15, 23, 42, 0.45) 100%);
+  border-color: rgba(124, 196, 255, 0.3);
+}
+
+.apk-thanks-top h2 {
+  font-size: clamp(1.22rem, 2.6vw, 1.55rem);
+  margin: 0 0 8px;
+}
+
+.apk-thanks-top p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.apk-thanks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.apk-explore-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.apk-explore-pill {
+  font-family: var(--font-display);
+  font-size: 0.83rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.apk-explore-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent-sky);
+}
+
+.apk-faq-section h2 {
+  font-size: 1.25rem;
+  margin: 0 0 14px;
+}
+
+@media (max-width: 820px) {
+  .apk-downloads-grid,
+  .apk-alt-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .apk-page {
+    padding: 18px 0 48px;
+  }
+
+  .apk-dl-card,
+  .apk-alt-section,
+  .apk-thanks-box {
+    padding: 18px 16px;
+  }
+
+  .apk-safety-box {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .apk-thanks-actions .btn {
+    width: 100%;
+  }
+}
+
 @media (max-width: 960px) {
   .guia-cat-grid,
   .guia-results-grid,
