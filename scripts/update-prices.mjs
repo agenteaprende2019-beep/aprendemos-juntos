@@ -110,12 +110,7 @@ export async function fetchProductMeta(url) {
         return { image, price, availability: 'unknown' };
       }
 
-      if (
-        pathname === '/' ||
-        pathname.includes('/lists') ||
-        pathname.includes('/social/') ||
-        pathname.includes('/perfil/')
-      ) {
+      if (pathname === '/') {
         return { image, price, availability: 'unavailable' };
       }
 
@@ -245,7 +240,17 @@ async function main() {
       );
     }
 
-    guiaCatalog.updatedAt = todayBR;
+      // Proteção contra bloqueio em massa de IP de nuvem: nunca pausar se afetar >30% do catálogo
+      if (pausedGuia > Math.ceil(guiaCatalog.items.length * 0.3)) {
+        for (const item of guiaCatalog.items) {
+          item.inStock = true;
+          item.missStreak = 0;
+        }
+        pausedGuia = 0;
+        console.warn('Aviso: muitos itens indisponíveis de uma vez (provável bloqueio temporário de IP). Status preservado.');
+      }
+
+      guiaCatalog.updatedAt = todayBR;
     await fs.writeFile(GUIA_PATH, JSON.stringify(guiaCatalog, null, 2) + '\n', 'utf8');
     console.log(
       `Guia de Compra: ${guiaCatalog.items.length} itens verificados. Preços: ${updatedGuia} | Pausados (2 dias sem estoque): ${pausedGuia} | Reativados: ${restoredGuia}.`
