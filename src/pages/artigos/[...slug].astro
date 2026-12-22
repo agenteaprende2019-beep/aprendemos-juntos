@@ -94,6 +94,11 @@ const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${article.data.t
 const twitterHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(article.data.title)}&url=${encodeURIComponent(articleUrl)}`;
 const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`;
 const matchedGuide = matchArticleToGuide(article.data.title, article.data.category, article.data.tags || []);
+const articleSearchText = `${article.id} ${article.data.title} ${article.data.description} ${(article.data.tags || []).join(' ')}`.toLowerCase();
+const isAndroidAutoApkArticle =
+  /(kinginstaller|carstream|android[- ]?auto.*(youtube|gr[aá]tis|apk)|youtube.*android[- ]?auto)/i.test(
+    articleSearchText
+  );
 ---
 
 <BaseLayout
@@ -169,6 +174,21 @@ const matchedGuide = matchArticleToGuide(article.data.title, article.data.catego
       </aside>
     )}
 
+    {isAndroidAutoApkArticle && (
+      <aside class="article-apk-banner" aria-label="Download KingInstaller e CarStream">
+        <div class="article-apk-copy">
+          <span class="apk-badge apk-badge--safe">Arquivos Verificados • Processo Seguro</span>
+          <h3>Procurando os APKs do KingInstaller e CarStream?</h3>
+          <p>
+            Disponibilizamos os dois arquivos oficiais no Google Drive + o passo a passo completo e seguro em uma página dedicada.
+          </p>
+        </div>
+        <a href="/youtube-no-android-auto-gratis/" class="btn btn-primary article-apk-btn">
+          Baixar KingInstaller e CarStream →
+        </a>
+      </aside>
+    )}
+
     <div class="prose">
       <Content />
     </div>
@@ -183,12 +203,25 @@ const matchedGuide = matchArticleToGuide(article.data.title, article.data.catego
 
     <aside class="article-guia-cta" aria-label="Guia de Compra Interativo">
       <div class="article-guia-copy">
-        <span class="guia-eyebrow">Ferramenta Gratuita • Guia de Compra</span>
-        <h3>{matchedGuide.ctaTitle}</h3>
-        <p>{matchedGuide.ctaDesc}</p>
+        <span class="guia-eyebrow">
+          {isAndroidAutoApkArticle ? 'Downloads Verificados • Android Auto' : 'Ferramenta Gratuita • Guia de Compra'}
+        </span>
+        <h3>
+          {isAndroidAutoApkArticle
+            ? 'Baixe o KingInstaller e o CarStream com segurança'
+            : matchedGuide.ctaTitle}
+        </h3>
+        <p>
+          {isAndroidAutoApkArticle
+            ? 'Acesse nossa página oficial com os 2 links diretos no Google Drive, passo a passo em 8 etapas e alternativas plug-and-play para seu carro.'
+            : matchedGuide.ctaDesc}
+        </p>
       </div>
-      <a href={`/guia/${matchedGuide.slug}/`} class="btn btn-primary article-guia-btn">
-        {matchedGuide.ctaButton}
+      <a
+        href={isAndroidAutoApkArticle ? '/youtube-no-android-auto-gratis/' : `/guia/${matchedGuide.slug}/`}
+        class="btn btn-primary article-guia-btn"
+      >
+        {isAndroidAutoApkArticle ? 'Ir para a página de downloads →' : matchedGuide.ctaButton}
       </a>
     </aside>
 
