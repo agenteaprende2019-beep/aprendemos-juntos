@@ -3304,6 +3304,58 @@ a.guia-btn-wa:hover {
   flex-shrink: 0;
 }
 
+.article-apk-banner {
+  margin: 0 0 26px;
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(4, 120, 87, 0.09) 0%, rgba(0, 56, 184, 0.06) 100%);
+  border: 1.5px solid rgba(4, 120, 87, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+[data-theme='dark'] .article-apk-banner {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.14) 0%, rgba(59, 130, 246, 0.14) 100%);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.article-apk-copy {
+  max-width: 510px;
+}
+
+.article-apk-copy .apk-badge {
+  margin-bottom: 8px;
+}
+
+.article-apk-copy h3 {
+  margin: 0 0 5px;
+  font-size: 1.1rem;
+}
+
+.article-apk-copy p {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.article-apk-btn {
+  flex-shrink: 0;
+}
+
+@media (max-width: 780px) {
+  .article-apk-banner {
+    padding: 16px;
+  }
+
+  .article-apk-btn {
+    width: 100%;
+  }
+}
+
 @media (max-width: 780px) {
   .guia-tips-grid {
     grid-template-columns: 1fr;
