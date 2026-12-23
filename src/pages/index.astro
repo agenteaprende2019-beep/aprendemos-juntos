@@ -14,7 +14,7 @@ import {
 const totalProducts = RECOMMENDED_PRODUCTS.length;
 
 const articles = await getPublishedArticles();
-const leadArticle = articles.find((a) => a.data.featured) || articles[0];
+const leadArticle = articles[0];
 const remaining = articles.filter((a) => a.id !== leadArticle?.id);
 const sideArticles = remaining.slice(0, 2);
 const gridArticles = articles;
