@@ -2436,6 +2436,62 @@
         "kind": "streaming-box",
         "apps": true
       }
+    },
+    {
+      "id": "smart-tvs-my0qsorl-1",
+      "category": "smart-tvs",
+      "name": "TCL S5K 43\"",
+      "brand": "TCL",
+      "highlight": "Melhor TV TCL de 43 polegadas para o seu dia a dia",
+      "url": "https://link.amazon/B01ruvolu",
+      "store": "amazon",
+      "storeLabel": "Amazon",
+      "price": "",
+      "priceNum": null,
+      "image": "https://i.ytimg.com/vi/4H--qk4DaJo/maxresdefault.jpg",
+      "imageFit": "cover",
+      "videoId": "4H--qk4DaJo",
+      "videoTitle": "Qual a MELHOR TV de 2026? As MELHORES OPÇÕES por TAMANHO!",
+      "views": 0,
+      "pub": "2026-12-23T21:30:48.000Z",
+      "inStock": true,
+      "missStreak": 0,
+      "specs": {
+        "size": 43,
+        "panel": "led",
+        "os": "google-tv",
+        "hz": 60,
+        "bright": "medium",
+        "gaming": false
+      }
+    },
+    {
+      "id": "smart-tvs-my0qsorl-2",
+      "category": "smart-tvs",
+      "name": "SAMSUNG M75H 55\"",
+      "brand": "Samsung",
+      "highlight": "Smart TV Samsung de 55 polegadas com excelente imagem",
+      "url": "https://link.amazon/B0bSfSbUL",
+      "store": "amazon",
+      "storeLabel": "Amazon",
+      "price": "",
+      "priceNum": null,
+      "image": "https://i.ytimg.com/vi/4H--qk4DaJo/maxresdefault.jpg",
+      "imageFit": "cover",
+      "videoId": "4H--qk4DaJo",
+      "videoTitle": "Qual a MELHOR TV de 2026? As MELHORES OPÇÕES por TAMANHO!",
+      "views": 0,
+      "pub": "2026-12-23T21:30:48.000Z",
+      "inStock": true,
+      "missStreak": 0,
+      "specs": {
+        "size": 55,
+        "panel": "led",
+        "os": "tizen",
+        "hz": 60,
+        "bright": "medium",
+        "gaming": false
+      }
     }
   ]
 }
