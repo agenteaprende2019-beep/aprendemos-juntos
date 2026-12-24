@@ -9,9 +9,9 @@ const navItems = [
   { label: 'Smart TVs', href: '/categoria/smart-tvs/' },
   { label: 'Celulares', href: '/categoria/android-e-celulares/' },
   { label: 'Notícias', href: '/categoria/noticias-e-seguranca/' },
-  { label: 'Guia de Compra', href: '/guia/', isGuide: true },
+  { label: 'Guia de Compra', href: '/guia/' },
   { label: 'Produtos', href: '/produtos/' },
-  { label: 'Mídia Kit', href: '/midia-kit/', isPartner: true },
+  { label: 'Mídia Kit', href: '/midia-kit/' },
 ];
 ---
 
@@ -33,12 +33,8 @@ const navItems = [
         return (
           <a
             href={item.href}
-            class:list={[
-              'nav-link',
-              item.isGuide && 'nav-link-guide',
-              item.isPartner && 'nav-link-partner',
-              isActive && 'active',
-            ]}
+            class:list={['nav-link', isActive && 'active']}
+            aria-current={isActive ? 'page' : undefined}
           >
             {item.label}
           </a>
@@ -92,11 +88,8 @@ const navItems = [
     return (
       <a
         href={item.href}
-        class:list={[
-          'nav-link',
-          item.isPartner && 'nav-link-partner',
-          isActive && 'active',
-        ]}
+        class:list={['nav-link', isActive && 'active']}
+        aria-current={isActive ? 'page' : undefined}
       >
         {item.label}
       </a>
