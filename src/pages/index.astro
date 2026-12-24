@@ -3,15 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import YouTubeIcon from '../components/YouTubeIcon.astro';
 import { CATEGORIES, CATEGORY_MAP, SITE } from '../config/site';
-import { RECOMMENDED_PRODUCTS } from '../data/produtos';
 import {
   formatDateBR,
   getArticleFallbackThumbnail,
   getArticleThumbnail,
   getPublishedArticles,
 } from '../utils/articles';
-
-const totalProducts = RECOMMENDED_PRODUCTS.length;
 
 const articles = await getPublishedArticles();
 const leadArticle = articles[0];
@@ -45,9 +42,34 @@ const jsonLd = [
 <BaseLayout title={SITE.name} description={SITE.description} jsonLd={jsonLd}>
   <nav class="mobile-quick-bar" aria-label="Acesso rápido">
     <div class="container mobile-quick-track">
-      <a href="/guia/" class="mq-pill mq-pill--primary">Guia de Compra</a>
-      <a href="/produtos/" class="mq-pill mq-pill--soft">Produtos ({totalProducts})</a>
-      <a href="/midia-kit/" class="mq-pill">Mídia Kit</a>
+      <a href="/" class="mq-pill mq-pill--active" aria-current="page">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        Início
+      </a>
+      <a href="/guia/" class="mq-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+        </svg>
+        Guia de Compra
+      </a>
+      <a href="/produtos/" class="mq-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+          <path d="M3 6h18M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        Produtos
+      </a>
+      <a href="/midia-kit/" class="mq-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+        </svg>
+        Mídia Kit
+      </a>
       <a href="/categoria/smart-tvs/" class="mq-pill">Smart TVs</a>
       <a href="/categoria/reviews-e-produtos/" class="mq-pill">Reviews</a>
       <a href="/categoria/android-e-celulares/" class="mq-pill">Celulares</a>
