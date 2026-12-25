@@ -1,5 +1,5 @@
 {
-  "updatedAt": "24/12/2026",
+  "updatedAt": "25/12/2026",
   "items": [
     {
       "name": "TCL S5K 32”",
@@ -22,10 +22,11 @@
       "storeLabel": "Amazon",
       "category": "smart-tvs",
       "badge": "Novo",
-      "image": "https://i.ytimg.com/vi/4H--qk4DaJo/maxresdefault.jpg",
-      "imageFit": "cover",
+      "image": "https://m.media-amazon.com/images/I/81yyXps2lKL._AC_SL1500_.jpg",
+      "imageFit": "contain",
       "videoId": "4H--qk4DaJo",
-      "videoTitle": "Qual a MELHOR TV de 2026? As MELHORES OPÇÕES por TAMANHO!"
+      "videoTitle": "Qual a MELHOR TV de 2026? As MELHORES OPÇÕES por TAMANHO!",
+      "price": "R$ 1.910,76"
     },
     {
       "name": "SAMSUNG M75H 55”",
@@ -35,10 +36,11 @@
       "storeLabel": "Amazon",
       "category": "smart-tvs",
       "badge": "Novo",
-      "image": "https://i.ytimg.com/vi/4H--qk4DaJo/maxresdefault.jpg",
-      "imageFit": "cover",
+      "image": "https://m.media-amazon.com/images/I/517yC1kGuBL._AC_SL1000_.jpg",
+      "imageFit": "contain",
       "videoId": "4H--qk4DaJo",
-      "videoTitle": "Qual a MELHOR TV de 2026? As MELHORES OPÇÕES por TAMANHO!"
+      "videoTitle": "Qual a MELHOR TV de 2026? As MELHORES OPÇÕES por TAMANHO!",
+      "price": "R$ 2.899"
     },
     {
       "name": "Não quer depender de APKs para o Youtube no Android Auto? Confira os STREAMING BOXs ",
@@ -50,7 +52,7 @@
       "badge": "Novo",
       "image": "https://http2.mlstatic.com/D_NQ_NP_621101-MLA99932129083_112025-P.webp",
       "imageFit": "contain",
-      "price": "R$ 950",
+      "price": "R$ 1.199",
       "videoId": "ZaZMp-gzdcw",
       "videoTitle": "Como INSTALAR o YOUTUBE no ANDROID AUTO GRÁTIS | FUNCIONA 100%"
     },
@@ -78,7 +80,7 @@
       "videoId": "q0pUO1Xl_x4",
       "image": "https://http2.mlstatic.com/D_NQ_NP_605159-MLA114500017983_072026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 2.369",
+      "price": "R$ 2.405",
       "videoTitle": "TCL TAB A1 Plus — O melhor tablet até R$ 1.500?",
       "featured": true
     },
@@ -176,7 +178,7 @@
       "videoId": "R0duJaLgRXY",
       "image": "https://m.media-amazon.com/images/I/71yrEWLtSJL._AC_SL1000_.jpg",
       "imageFit": "contain",
-      "price": "R$ 4.384,98",
+      "price": "R$ 4.699",
       "videoTitle": "Qual TV comprar? Lista dos melhores preços"
     },
     {
@@ -190,7 +192,7 @@
       "videoId": "WbwXEE4O0FY",
       "image": "https://http2.mlstatic.com/D_NQ_NP_861874-MLA121581938632_122026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 2.498",
+      "price": "R$ 2.480",
       "videoTitle": "Por que comprar uma TV Mini LED?"
     },
     {
@@ -230,7 +232,7 @@
       "videoId": "R0duJaLgRXY",
       "image": "https://m.media-amazon.com/images/I/61EevKXAgKL._AC_SL1000_.jpg",
       "imageFit": "contain",
-      "price": "R$ 5.924,25",
+      "price": "R$ 5.884,33",
       "videoTitle": "Qual TV comprar? Lista dos melhores preços"
     },
     {
@@ -244,7 +246,7 @@
       "videoId": "WbwXEE4O0FY",
       "image": "https://m.media-amazon.com/images/I/81t5fjTy1vL._AC_SL1500_.jpg",
       "imageFit": "contain",
-      "price": "R$ 3.584,63",
+      "price": "R$ 3.611,80",
       "videoTitle": "Por que comprar uma TV Mini LED?"
     },
     {
@@ -271,7 +273,7 @@
       "videoId": "R0duJaLgRXY",
       "image": "https://m.media-amazon.com/images/I/81K9D+mhhlL._AC_SL1500_.jpg",
       "imageFit": "contain",
-      "price": "R$ 2.336,06",
+      "price": "R$ 2.279,05",
       "videoTitle": "Qual TV comprar? Lista dos melhores preços"
     },
     {
@@ -285,7 +287,7 @@
       "videoId": "R0duJaLgRXY",
       "image": "https://m.media-amazon.com/images/I/81v-cxglXcL._AC_SL1500_.jpg",
       "imageFit": "contain",
-      "price": "R$ 1.115,40",
+      "price": "R$ 1.099",
       "videoTitle": "Qual TV comprar? Lista dos melhores preços"
     },
     {
@@ -327,7 +329,7 @@
       "videoId": "mXo86RXzzck",
       "image": "https://http2.mlstatic.com/D_NQ_NP_794582-MLB123731294249_122026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 2.586",
+      "price": "R$ 2.758",
       "videoTitle": "Como fazer seu ar-condicionado bombar no verão 2027"
     },
     {
@@ -408,7 +410,7 @@
       "videoId": "pg_tAQ9EB50",
       "image": "https://http2.mlstatic.com/D_NQ_NP_816367-MLA103652375611_012026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 2.099",
+      "price": "R$ 23,92",
       "videoTitle": "Qual ar-condicionado mais econômico para 2027?"
     },
     {
@@ -421,7 +423,7 @@
       "videoId": "pg_tAQ9EB50",
       "image": "https://http2.mlstatic.com/D_NQ_NP_952375-MLA114456361939_072026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 2.449",
+      "price": "R$ 1.933",
       "videoTitle": "Qual ar-condicionado mais econômico para 2027?"
     },
     {
@@ -434,7 +436,7 @@
       "videoId": "pg_tAQ9EB50",
       "image": "https://http2.mlstatic.com/D_NQ_NP_819525-MLA122970929961_122026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 2.137",
+      "price": "R$ 2.589",
       "videoTitle": "Qual ar-condicionado mais econômico para 2027?"
     },
     {
@@ -447,7 +449,7 @@
       "videoId": "mXo86RXzzck",
       "image": "https://m.media-amazon.com/images/I/51XPqqFVH0L._AC_SL1000_.jpg",
       "imageFit": "contain",
-      "price": "R$ 2.104,21",
+      "price": "R$ 2.360,60",
       "videoTitle": "Como fazer seu ar-condicionado bombar no verão 2027"
     },
     {
@@ -487,7 +489,7 @@
       "videoId": "pg_tAQ9EB50",
       "image": "https://http2.mlstatic.com/D_NQ_NP_653500-MLA122286736635_112026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 2.010",
+      "price": "R$ 2.139",
       "videoTitle": "Qual ar-condicionado mais econômico para 2027?"
     },
     {
@@ -554,7 +556,7 @@
       "videoId": "srS5UbaheFI",
       "image": "https://http2.mlstatic.com/D_NQ_NP_621101-MLA99932129083_112025-P.webp",
       "imageFit": "contain",
-      "price": "R$ 950",
+      "price": "R$ 1.199",
       "videoTitle": "Waze vs Maps — Qual o melhor GPS em viagens longas?",
       "featured": true
     },
@@ -687,7 +689,7 @@
       "badge": "Entrada",
       "image": "https://http2.mlstatic.com/D_NQ_NP_693395-MLA111259396919_052026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 775,99",
+      "price": "R$ 1.499",
       "videoId": "9bYzOBhIDUI",
       "videoTitle": "Vale a Pena Comprar um PROJETOR no Lugar de uma TV? Explicamos!"
     },
@@ -717,7 +719,7 @@
       "imageFit": "contain",
       "videoId": "9bYzOBhIDUI",
       "videoTitle": "Vale a Pena Comprar um PROJETOR no Lugar de uma TV? Explicamos!",
-      "price": "R$ 1.196"
+      "price": "R$ 1.113,72"
     },
     {
       "name": "Projetor Thundeal TD80 Pro Full HD (Android 13 · Wi-Fi 6)",
@@ -743,7 +745,7 @@
       "badge": "Intermediário",
       "image": "https://http2.mlstatic.com/D_NQ_NP_762707-MLA120331117137_102026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 1.807",
+      "price": "R$ 1.805",
       "videoId": "9bYzOBhIDUI",
       "videoTitle": "Vale a Pena Comprar um PROJETOR no Lugar de uma TV? Explicamos!"
     },
@@ -877,7 +879,7 @@
       "imageFit": "contain",
       "videoId": "aUhgYTjVim8",
       "videoTitle": "Qual AR CONDICIONADO Comprar para o VERÃO 2027? Melhores Modelos Bons e Baratos!",
-      "price": "R$ 2.352,93"
+      "price": "R$ 2.330,94"
     },
     {
       "name": "Midea AI Ecomaster 12.000 BTUs Frio",
@@ -888,7 +890,7 @@
       "category": "climatizacao",
       "image": "https://http2.mlstatic.com/D_NQ_NP_755665-MLA105393030224_012026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 2.870",
+      "price": "R$ 3.269",
       "videoId": "aUhgYTjVim8",
       "videoTitle": "Qual AR CONDICIONADO Comprar para o VERÃO 2027? Melhores Modelos Bons e Baratos!"
     },
@@ -902,7 +904,7 @@
       "badge": "Quente e Frio",
       "image": "https://http2.mlstatic.com/D_NQ_NP_819525-MLA122970929961_122026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 2.137",
+      "price": "R$ 2.789",
       "videoId": "aUhgYTjVim8",
       "videoTitle": "Qual AR CONDICIONADO Comprar para o VERÃO 2027? Melhores Modelos Bons e Baratos!"
     },
@@ -956,7 +958,7 @@
       "category": "smart-tvs",
       "image": "https://http2.mlstatic.com/D_NQ_NP_978669-MLA114751005026_082026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 2.435",
+      "price": "R$ 2.300",
       "videoId": "_GEEBdsubKs",
       "videoTitle": "TV TCL: MELHOR CONFIGURAÇÃO DE IMAGEM em 2026 | GUIA DEFINITIVO"
     },
@@ -971,7 +973,7 @@
       "imageFit": "contain",
       "videoId": "_GEEBdsubKs",
       "videoTitle": "TV TCL: MELHOR CONFIGURAÇÃO DE IMAGEM em 2026 | GUIA DEFINITIVO",
-      "price": "R$ 3.728"
+      "price": "R$ 23,92"
     },
     {
       "name": "Smart TV TCL P8L 75\"",
@@ -1058,7 +1060,7 @@
       "category": "tv-box-e-projetores",
       "image": "https://http2.mlstatic.com/D_NQ_NP_707416-MLA99945401555_112025-P.webp",
       "imageFit": "contain",
-      "price": "R$ 293,99",
+      "price": "R$ 366",
       "videoId": "3bW1WtAfXFE",
       "videoTitle": "QUAL TV BOX COMPRAR? GUIA DOS MODELOS, SISTEMAS E PREÇOS EM 2026"
     },
@@ -1071,7 +1073,7 @@
       "category": "tv-box-e-projetores",
       "image": "https://http2.mlstatic.com/D_NQ_NP_646607-MLA117112608354_102026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 229",
+      "price": "R$ 210,68",
       "videoId": "3bW1WtAfXFE",
       "videoTitle": "QUAL TV BOX COMPRAR? GUIA DOS MODELOS, SISTEMAS E PREÇOS EM 2026"
     },
@@ -1244,7 +1246,7 @@
       "imageFit": "contain",
       "videoId": "sofOXHFAP4A",
       "videoTitle": "QUAL TV COMPRAR? NOVOS LANÇAMENTOS e TECNOLOGIAS CHEGARAM!",
-      "price": "R$ 2.295,95"
+      "price": "R$ 2.284,98"
     },
     {
       "name": "Smart TV Philips PUG7019 50\" Google TV",
@@ -1270,7 +1272,7 @@
       "imageFit": "contain",
       "videoId": "sofOXHFAP4A",
       "videoTitle": "QUAL TV COMPRAR? NOVOS LANÇAMENTOS e TECNOLOGIAS CHEGARAM!",
-      "price": "R$ 2.512,24"
+      "price": "R$ 2.497,55"
     },
     {
       "name": "Smart TV LG QNED73 55\"",
@@ -1320,7 +1322,7 @@
       "category": "smart-tvs",
       "image": "https://http2.mlstatic.com/D_NQ_NP_814450-MLA116177523862_092026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 5.618",
+      "price": "R$ 5.626",
       "videoId": "sofOXHFAP4A",
       "videoTitle": "QUAL TV COMPRAR? NOVOS LANÇAMENTOS e TECNOLOGIAS CHEGARAM!"
     },
@@ -1359,7 +1361,7 @@
       "category": "casa-inteligente",
       "image": "https://http2.mlstatic.com/D_NQ_NP_794417-MLA99985509435_112025-P.webp",
       "imageFit": "contain",
-      "price": "R$ 223,18",
+      "price": "R$ 224,86",
       "videoId": "LU-sPAv-gU8",
       "videoTitle": "Câmera de Segurança TP-LINK TAPO C500 V2 | Como Instalar | Como Configurar | Todos os Recursos"
     },
@@ -1385,7 +1387,7 @@
       "category": "smart-tvs",
       "image": "https://http2.mlstatic.com/D_NQ_NP_978669-MLA114751005026_082026-P.webp",
       "imageFit": "contain",
-      "price": "R$ 2.435",
+      "price": "R$ 2.300",
       "videoId": "34yKqkPlTwg",
       "videoTitle": "TCL P7L VS TCL P7K - Comparativo REAL LADO a LADO | Qual a Melhor?"
     },
@@ -1400,7 +1402,7 @@
       "imageFit": "contain",
       "videoId": "34yKqkPlTwg",
       "videoTitle": "TCL P7L VS TCL P7K - Comparativo REAL LADO a LADO | Qual a Melhor?",
-      "price": "R$ 2.512,24"
+      "price": "R$ 2.497,55"
     },
     {
       "name": "Smart TV TCL P7L 65\" 4K (Magalu)",
@@ -1437,7 +1439,7 @@
       "category": "automotivo",
       "image": "https://http2.mlstatic.com/D_NQ_NP_621101-MLA99932129083_112025-P.webp",
       "imageFit": "contain",
-      "price": "R$ 950",
+      "price": "R$ 1.199",
       "videoId": "QiBg0xIhcCU",
       "videoTitle": "ANDROID AUTO - NOVO LAYOUT E MAIS RECURSOS | Como Usar"
     },
@@ -1491,7 +1493,7 @@
       "imageFit": "contain",
       "videoId": "NuXcHGClFwc",
       "videoTitle": "O COMBO BARATO da FIFINE para o MELHOR ÁUDIO - MICROFONE K688 + MESA SC3 | Avaliação Completa",
-      "price": "R$ 358"
+      "price": "R$ 354,90"
     },
     {
       "name": "Cabo XLR Fifine para Microfone",
