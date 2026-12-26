@@ -1,0 +1,383 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import YouTubeIcon from '../../components/YouTubeIcon.astro';
+import { SITE } from '../../config/site';
+
+const pageUrl = `${SITE.url}/post/os-melhores-servidores-dns-para-sua-smart-tv/`;
+const heroImage = '/images/dns-smart-tv.jpg';
+
+const whatsappConsultoriaHref = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+  'Olá! Vi o artigo sobre os melhores servidores DNS para Smart TV no Aprendemos Juntos e gostaria de saber mais sobre a consultoria online para resolver o problema da minha TV.'
+)}`;
+
+const whatsappShareHref = `https://wa.me/?text=${encodeURIComponent(
+  `Os Melhores Servidores DNS para sua Smart TV (Google, Cloudflare, OpenDNS e Quad9): ${pageUrl}`
+)}`;
+
+const dnsServers = [
+  {
+    name: 'Google DNS',
+    badge: 'Mais Popular',
+    primary: '8.8.8.8',
+    secondary: '8.8.4.4',
+    summary:
+      'Um dos servidores DNS mais populares e confiáveis do mundo. Oferece ótima estabilidade, baixa latência e excelente compatibilidade com aplicativos de streaming em Smart TVs Samsung, LG, TCL, Philco e Android TV.',
+    bestFor: 'Estabilidade geral para Netflix, YouTube, Globoplay e Prime Video.',
+  },
+  {
+    name: 'Cloudflare DNS',
+    badge: 'Mais Rápido',
+    primary: '1.1.1.1',
+    secondary: '1.0.0.1',
+    summary:
+      'Referência em velocidade de resposta e foco em privacidade, já que não registra seu histórico de navegação para venda de dados. Excelente para reduzir a demora ao abrir aplicativos e carregar catálogos na TV.',
+    bestFor: 'Máxima velocidade de carregamento e privacidade.',
+  },
+  {
+    name: 'OpenDNS',
+    badge: 'Controle Parental',
+    primary: '208.67.222.222',
+    secondary: '208.67.220.220',
+    summary:
+      'Serviço tradicional mantido pela Cisco, muito confiável e conhecido pelos recursos de proteção e filtragem de conteúdo — uma excelente opção para casas com crianças.',
+    bestFor: 'Famílias que buscam estabilidade com filtragem extra de conteúdo.',
+  },
+  {
+    name: 'Quad9 DNS',
+    badge: 'Segurança Máxima',
+    primary: '9.9.9.9',
+    secondary: '149.112.112.112',
+    summary:
+      'Opção segura e focada em privacidade que bloqueia automaticamente o acesso a domínios maliciosos, golpes e sites de phishing, mantendo boa velocidade para uso diário na Smart TV.',
+    bestFor: 'Quem prioriza proteção contra ameaças e privacidade na rede.',
+  },
+];
+
+const tvGuides = [
+  {
+    brand: 'Smart TV Samsung (Tizen)',
+    steps:
+      'Vá em Configurações → Geral (ou Conexão) → Rede → Status da rede → Config. IP → mude "Config. DNS" para "Digitar manualmente" → insira o DNS desejado (ex.: 8.8.8.8 ou 1.1.1.1) e confirme em OK.',
+  },
+  {
+    brand: 'Smart TV LG (webOS)',
+    steps:
+      'Abra Configurações → Geral → Rede → Conexão Wi-Fi (ou Cabeada) → Outras configurações de rede → Editar → desmarque "Definir automaticamente" → altere o campo "Servidor DNS" e clique em Conectar.',
+  },
+  {
+    brand: 'Smart TV TCL / Android TV / Google TV',
+    steps:
+      'Acesse Configurações → Rede e Internet → toque na sua rede Wi-Fi conectada → Configurações de IP → mude de DHCP para Estático → avance até DNS 1 e DNS 2, digite os endereços escolhidos e salve.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Alterar o DNS deixa a internet da Smart TV mais rápida?',
+    a: 'Trocar o DNS não aumenta a velocidade contratada do seu plano de banda larga, mas pode reduzir bastante o tempo de resposta para abrir aplicativos, carregar capas de filmes e resolver travamentos causados pelo DNS padrão da operadora.',
+  },
+  {
+    q: 'Qual o melhor servidor DNS para Smart TV no Brasil?',
+    a: 'Na maioria das regiões do Brasil, o Cloudflare (1.1.1.1) e o Google DNS (8.8.8.8) costumam entregar os melhores resultados. Porém, o desempenho varia conforme sua cidade e operadora — por isso vale testar os quatro endereços desta lista.',
+  },
+  {
+    q: 'Minha Smart TV pede apenas um campo de DNS. Qual devo colocar?',
+    a: 'Muitas TVs (como Samsung e LG) exibem apenas um campo de Servidor DNS. Nesse caso, basta digitar o DNS Primário (por exemplo, 8.8.8.8 ou 1.1.1.1) e salvar normalmente.',
+  },
+  {
+    q: 'Trocar o DNS é seguro? Posso voltar ao padrão depois?',
+    a: 'Sim, é 100% seguro e reversível. Caso queira desfazer a alteração a qualquer momento, basta voltar às configurações de rede da Smart TV e marcar novamente a opção de obter DNS automaticamente (DHCP).',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    inLanguage: 'pt-BR',
+    headline: 'Os Melhores Servidores DNS para sua Smart TV',
+    description:
+      'Descubra os melhores servidores DNS para Smart TV (Google DNS, Cloudflare, OpenDNS e Quad9), como configurar na Samsung, LG e TCL e como resolver problemas de conexão.',
+    image: [new URL(heroImage, SITE.url).href],
+    datePublished: '2024-06-01T12:00:00-03:00',
+    dateModified: '2026-12-26T12:00:00-03:00',
+    author: {
+      '@type': 'Person',
+      name: 'Mateus Pelisser',
+      url: `${SITE.url}/sobre/`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.name,
+      url: SITE.url,
+    },
+    mainEntityOfPage: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'pt-BR',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.a,
+      },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: SITE.url },
+      { '@type': 'ListItem', position: 2, name: 'Smart TVs', item: `${SITE.url}/categoria/smart-tvs/` },
+      { '@type': 'ListItem', position: 3, name: 'Os Melhores Servidores DNS para sua Smart TV', item: pageUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Os Melhores Servidores DNS para sua Smart TV (Guia Completo)"
+  description="Veja os melhores servidores DNS para sua Smart TV (Google 8.8.8.8, Cloudflare 1.1.1.1, OpenDNS e Quad9), aprenda como configurar na Samsung, LG e TCL e melhore o streaming."
+  image={heroImage}
+  type="article"
+  publishedTime="2024-06-01T12:00:00-03:00"
+  modifiedTime="2026-12-26T12:00:00-03:00"
+  jsonLd={jsonLd}
+>
+  <article class="article-wrap dns-page">
+    <nav class="breadcrumbs" aria-label="Caminho de navegação">
+      <a href="/">Início</a>
+      <span>/</span>
+      <a href="/categoria/smart-tvs/">Smart TVs</a>
+      <span>/</span>
+      <span aria-current="page">Melhores Servidores DNS</span>
+    </nav>
+
+    <header class="article-header">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+        <a href="/categoria/smart-tvs/" class="pill cat-pill--smart-tvs">Smart TVs</a>
+        <span class="pill">Guia Atualizado</span>
+      </div>
+
+      <h1>Os Melhores Servidores DNS para sua Smart TV</h1>
+      <p class="article-subtitle">
+        Melhore a estabilidade dos seus aplicativos de streaming, reduza erros de conexão e deixe sua Smart TV muito mais responsiva escolhendo o servidor DNS certo.
+      </p>
+
+      <div class="article-byline">
+        <div class="author-inline">
+          <div class="author-avatar" aria-hidden="true">MP</div>
+          <div>
+            <strong>Mateus Pelisser</strong>
+            <span>Aprendemos Juntos</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <time datetime="2026-12-26">Atualizado em 26 de dez. de 2026</time>
+          <span class="meta-dot"></span>
+          <span>4 min de leitura</span>
+        </div>
+      </div>
+    </header>
+
+    <figure class="dns-hero-figure">
+      <img
+        src={heroImage}
+        alt="Ilustração de uma Smart TV 4K conectada a servidores DNS de alta velocidade"
+        width="1280"
+        height="720"
+        loading="eager"
+      />
+    </figure>
+
+    <div class="prose">
+      <p>
+        A Smart TV é uma excelente maneira de assistir a filmes, séries e esportes por streaming, mas para obter o melhor desempenho e evitar falhas ao abrir aplicativos, escolher o <strong>servidor DNS certo</strong> faz muita diferença.
+      </p>
+      <p>
+        O <strong>DNS (Domain Name System)</strong> funciona como a "agenda telefônica" da internet: ele traduz o endereço web que o aplicativo da sua TV tenta acessar em um endereço IP numérico, permitindo que a televisão se conecte rapidamente aos servidores da Netflix, YouTube, Globoplay, Prime Video e outros serviços.
+      </p>
+    </div>
+
+    <!-- CARDS INTERATIVOS DE DNS COM BOTÃO COPIAR -->
+    <section class="dns-section" aria-label="Lista dos melhores servidores DNS para Smart TV">
+      <div class="dns-section-head">
+        <h2>Os 4 melhores servidores DNS para sua Smart TV</h2>
+        <p>Toque no endereço para copiar rapidamente ou anote para inserir nas configurações de rede da TV:</p>
+      </div>
+
+      <div class="dns-grid">
+        {dnsServers.map((dns) => (
+          <article class="dns-card">
+            <div class="dns-card-top">
+              <h3>{dns.name}</h3>
+              <span class="dns-badge">{dns.badge}</span>
+            </div>
+
+            <div class="dns-ip-row">
+              <button type="button" class="dns-ip-btn" data-copy-ip={dns.primary} title={`Copiar ${dns.primary}`}>
+                <small>DNS Primário</small>
+                <strong>{dns.primary}</strong>
+                <span class="dns-copy-label">Copiar</span>
+              </button>
+              <button type="button" class="dns-ip-btn" data-copy-ip={dns.secondary} title={`Copiar ${dns.secondary}`}>
+                <small>DNS Secundário</small>
+                <strong>{dns.secondary}</strong>
+                <span class="dns-copy-label">Copiar</span>
+              </button>
+            </div>
+
+            <p class="dns-desc">{dns.summary}</p>
+            <p class="dns-best"><strong>Indicado para:</strong> {dns.bestFor}</p>
+          </article>
+        ))}
+      </div>
+
+      <!-- TABELA RESUMO SEO -->
+      <div class="guia-table-wrap" style="margin-top: 20px;">
+        <table class="guia-table">
+          <thead>
+            <tr>
+              <th>Servidor DNS</th>
+              <th>DNS Primário</th>
+              <th>DNS Secundário</th>
+              <th>Destaque</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dnsServers.map((dns) => (
+              <tr>
+                <td><strong>{dns.name}</strong></td>
+                <td><span class="guia-table-pill">{dns.primary}</span></td>
+                <td><span class="guia-table-pill">{dns.secondary}</span></td>
+                <td>{dns.badge}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CONSULTORIA ONLINE VIA WHATSAPP (SEM VALOR) -->
+    <aside class="dns-consult-box" aria-label="Consultoria online via WhatsApp">
+      <div class="dns-consult-copy">
+        <span class="dns-consult-eyebrow">Atendimento Personalizado • Aprendemos Juntos</span>
+        <h2>O problema na sua Smart TV continuou mesmo mudando o DNS?</h2>
+        <p>
+          Se mesmo após testar os servidores DNS listados acima a sua Smart TV continuar sem conectar, com aplicativos travando ou exibindo erros de rede, oferecemos uma <strong>consultoria online direta pelo WhatsApp</strong> para diagnosticar e resolver o seu problema passo a passo.
+        </p>
+      </div>
+      <a
+        href={whatsappConsultoriaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-ga-event="consultoria_whatsapp_dns"
+        data-ga-file="consultoria-smart-tv"
+        data-ga-type="whatsapp"
+        class="btn guia-btn-wa dns-wa-btn"
+      >
+        <WhatsAppIcon size={20} />
+        Chamar no WhatsApp para Consultoria
+      </a>
+    </aside>
+
+    <!-- COMO CONFIGURAR POR MARCA -->
+    <section class="dns-howto-section" aria-label="Como mudar o DNS na Smart TV">
+      <h2>Como alterar o DNS na sua Smart TV</h2>
+      <p class="dns-howto-intro">
+        O caminho exato muda um pouco dependendo do sistema da televisão. Veja como acessar nas principais marcas:
+      </p>
+
+      <div class="dns-brands-list">
+        {tvGuides.map((g) => (
+          <div class="dns-brand-item">
+            <h3>{g.brand}</h3>
+            <p>{g.steps}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="prose" style="margin-top: 18px;">
+        <blockquote>
+          <p>
+            <strong>Dica importante:</strong> alguns servidores DNS podem responder mais rápido ou mais devagar dependendo da sua região e da sua operadora de internet. Se o primeiro não resolver, vale experimentar todos os endereços desta lista até encontrar aquele que melhor atende à sua Smart TV — e reiniciar a TV da tomada por 30 segundos após salvar o novo DNS.
+          </p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="dns-faq-section" aria-label="Perguntas frequentes sobre DNS em Smart TV">
+      <h2>Perguntas frequentes sobre DNS em Smart TV</h2>
+      <div class="guia-accordion-list">
+        {faqs.map((faq) => (
+          <details class="guia-accordion-item">
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- CTA CONTEXTUAL DO GUIA DE SMART TVS -->
+    <aside class="article-guia-cta" aria-label="Guia de Compra de Smart TVs">
+      <div class="article-guia-copy">
+        <span class="guia-eyebrow">Ferramenta Gratuita • Guia de Compra</span>
+        <h3>Pensando em trocar de Smart TV?</h3>
+        <p>
+          Responda 4 perguntas rápidas sobre tamanho da sala, iluminação e orçamento e descubra o Top 3 de Smart TVs recomendadas pelo canal com preço atualizado.
+        </p>
+      </div>
+      <a href="/guia/smart-tv/" class="btn btn-primary article-guia-btn">
+        Descobrir minha Smart TV ideal →
+      </a>
+    </aside>
+
+    <!-- COMPARTILHAR -->
+    <div class="share-bar">
+      <div>
+        <strong style="display: block; font-family: var(--font-display);">Esse guia de DNS te ajudou?</strong>
+        <span style="font-size: 0.86rem; color: var(--text-muted);">
+          Envie para quem também está sofrendo com a internet na Smart TV.
+        </span>
+      </div>
+      <div class="share-actions">
+        <a href={whatsappShareHref} target="_blank" rel="noopener noreferrer" class="btn guia-btn-wa" style="padding: 8px 14px; font-size: 0.84rem;">
+          <WhatsAppIcon size={16} />
+          Compartilhar no WhatsApp
+        </a>
+        <a href={SITE.youtubeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-yt" style="padding: 8px 14px; font-size: 0.84rem;">
+          <YouTubeIcon size={16} variant="mono" />
+          Canal no YouTube
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-copy-ip]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const ip = btn.getAttribute('data-copy-ip');
+        const lbl = btn.querySelector('.dns-copy-label');
+        if (!ip || !navigator.clipboard) return;
+        navigator.clipboard.writeText(ip).then(function () {
+          if (lbl) {
+            const prev = lbl.textContent;
+            lbl.textContent = 'Copiado ✓';
+            btn.classList.add('is-copied');
+            setTimeout(function () {
+              lbl.textContent = prev;
+              btn.classList.remove('is-copied');
+            }, 1800);
+          }
+        });
+      });
+    });
+  })();
+</script>
