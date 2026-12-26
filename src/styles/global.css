@@ -4041,6 +4041,276 @@ a.guia-btn-wa:hover {
   }
 }
 
+/* ==========================================================================
+   POST PERMANENTE DE DNS PARA SMART TV (/post/os-melhores-servidores-dns-...)
+   ========================================================================== */
+
+.dns-hero-figure {
+  margin: 0 0 28px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  background: #071229;
+}
+
+.dns-hero-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.dns-section {
+  margin: 28px 0 32px;
+}
+
+.dns-section-head {
+  margin-bottom: 16px;
+}
+
+.dns-section-head h2 {
+  font-size: clamp(1.3rem, 2.8vw, 1.68rem);
+  margin: 0 0 6px;
+}
+
+.dns-section-head p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.dns-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dns-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.dns-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dns-card-top h3 {
+  margin: 0;
+  font-size: 1.16rem;
+}
+
+.dns-badge {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent-sky);
+  white-space: nowrap;
+}
+
+.dns-ip-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dns-ip-btn {
+  appearance: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dns-ip-btn:hover,
+.dns-ip-btn.is-copied {
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+}
+
+.dns-ip-btn small {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.dns-ip-btn strong {
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.dns-copy-label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-sky);
+  margin-top: 2px;
+}
+
+.dns-ip-btn.is-copied .dns-copy-label {
+  color: var(--success);
+}
+
+.dns-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: var(--text-secondary);
+}
+
+.dns-best {
+  margin: auto 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.dns-best strong {
+  color: var(--text);
+}
+
+/* Box de Consultoria Online no WhatsApp */
+.dns-consult-box {
+  margin: 30px 0;
+  padding: 24px 24px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.1) 0%, rgba(4, 120, 87, 0.04) 100%);
+  border: 1.5px solid rgba(22, 163, 74, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+[data-theme='dark'] .dns-consult-box {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.16) 0%, rgba(15, 23, 42, 0.45) 100%);
+  border-color: rgba(52, 211, 153, 0.38);
+}
+
+.dns-consult-copy {
+  max-width: 520px;
+}
+
+.dns-consult-eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(22, 163, 74, 0.16);
+  color: var(--success);
+  margin-bottom: 8px;
+}
+
+.dns-consult-copy h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.16rem, 2.5vw, 1.42rem);
+  line-height: 1.25;
+}
+
+.dns-consult-copy p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+.dns-wa-btn {
+  flex-shrink: 0;
+  padding: 13px 20px;
+  font-size: 0.94rem;
+}
+
+/* Como configurar por marca */
+.dns-howto-section,
+.dns-faq-section {
+  margin: 32px 0;
+}
+
+.dns-howto-section h2,
+.dns-faq-section h2 {
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  margin: 0 0 8px;
+}
+
+.dns-howto-intro {
+  margin: 0 0 16px;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.dns-brands-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dns-brand-item {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.dns-brand-item h3 {
+  margin: 0 0 5px;
+  font-size: 1rem;
+  color: var(--accent-sky);
+}
+
+.dns-brand-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 760px) {
+  .dns-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dns-consult-box {
+    padding: 18px 16px;
+  }
+
+  .dns-wa-btn {
+    width: 100%;
+  }
+}
+
 @media (max-width: 960px) {
   .guia-cat-grid,
   .guia-results-grid,
