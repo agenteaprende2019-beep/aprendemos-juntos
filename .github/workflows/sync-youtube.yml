@@ -2,8 +2,12 @@ name: Sincronizar YouTube -> Artigos
 
 on:
   schedule:
-    # Roda automaticamente a cada 30 minutos (horário UTC)
-    - cron: '*/30 * * * *'
+    # Horário de Brasília (BRT = UTC-3) — focado na janela de publicação (18h às 19h)
+    - cron: '30 21 * * *' # 18h30 BRT
+    - cron: '0 22 * * *'  # 19h00 BRT
+    - cron: '30 22 * * *' # 19h30 BRT
+    - cron: '15 23 * * *' # 20h15 BRT (garantia após liberação das legendas)
+    - cron: '0 15 * * *'  # 12h00 BRT (checagem extra de segurança)
   workflow_dispatch:
     inputs:
       video_url:
