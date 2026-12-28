@@ -118,11 +118,28 @@ async function resolveChannelId() {
 
 async function fetchRssVideos(channelId) {
   const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
-  const res = await fetch(feedUrl, {
-    headers: { 'User-Agent': USER_AGENT },
-  });
-  if (!res.ok) {
-    throw new Error(`Falha ao buscar feed RSS (${feedUrl}): HTTP ${res.status}`);
+  let res;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    res = await fetch(feedUrl, {
+      headers: { 'User-Agent': USER_AGENT },
+    });
+    if (res.ok) break;
+    if (res.status >= 500 && attempt < 3) {
+      console.warn(`YouTube RSS retornou HTTP ${res.status} (tentativa ${attempt}/3). Tentando novamente...`);
+      await new Promise((r) => setTimeout(r, 4000 * attempt));
+      continue;
+    }
+    break;
+  }
+  if (!res || !res.ok) {
+    const status = res ? res.status : 0;
+    if (status >= 500 || status === 429) {
+      console.warn(
+        `Aviso: feed RSS do YouTube temporariamente indisponível (HTTP ${status}). Tentaremos novamente no próximo horário agendado.`
+      );
+      return null;
+    }
+    throw new Error(`Falha ao buscar feed RSS (${feedUrl}): HTTP ${status}`);
   }
   const xml = await res.text();
   const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)];
@@ -711,6 +728,10 @@ async function main() {
     const channelId = await resolveChannelId();
     console.log(`Canal identificado: ${YOUTUBE_HANDLE} (${channelId})`);
     candidates = await fetchRssVideos(channelId);
+    if (candidates === null) {
+      console.log('Encerrando ciclo sem erro devido a instabilidade temporária do YouTube.');
+      return;
+    }
     console.log(`Vídeos encontrados no feed RSS: ${candidates.length}`);
   }
 
