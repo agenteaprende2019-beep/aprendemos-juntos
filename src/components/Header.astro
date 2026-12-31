@@ -13,6 +13,23 @@ const navItems = [
   { label: 'Produtos', href: '/produtos/' },
   { label: 'Mídia Kit', href: '/midia-kit/' },
 ];
+
+const quickBarItems = [
+  { label: 'Início', href: '/', icon: 'home' },
+  { label: 'Guia de Compra', href: '/guia/', icon: 'guide' },
+  { label: 'Produtos', href: '/produtos/', icon: 'bag' },
+  { label: 'Mídia Kit', href: '/midia-kit/', icon: 'kit' },
+  { label: 'Smart TVs', href: '/categoria/smart-tvs/' },
+  { label: 'Reviews', href: '/categoria/reviews-e-produtos/' },
+  { label: 'Celulares', href: '/categoria/android-e-celulares/' },
+  { label: 'Notícias', href: '/categoria/noticias-e-seguranca/' },
+  { label: 'Apps', href: '/categoria/streaming-e-apps/' },
+];
+
+const isArticlePage =
+  pathname.startsWith('/artigos/') ||
+  pathname.startsWith('/post/') ||
+  pathname.startsWith('/youtube-no-android-auto-gratis');
 ---
 
 <header class="site-header">
@@ -81,6 +98,50 @@ const navItems = [
   </div>
 </header>
 
+{!isArticlePage && (
+  <nav class="mobile-quick-bar" aria-label="Navegação rápida">
+    <div class="container mobile-quick-track" id="mobile-quick-track">
+      {quickBarItems.map((item) => {
+        const isActive =
+          item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+        return (
+          <a
+            href={item.href}
+            class:list={['mq-pill', isActive && 'mq-pill--active']}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            {item.icon === 'home' && (
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            )}
+            {item.icon === 'guide' && (
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+              </svg>
+            )}
+            {item.icon === 'bag' && (
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <path d="M3 6h18M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            )}
+            {item.icon === 'kit' && (
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+            )}
+            {item.label}
+          </a>
+        );
+      })}
+    </div>
+  </nav>
+)}
+
 <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
   {navItems.map((item) => {
     const isActive =
@@ -124,6 +185,13 @@ const navItems = [
         menuBtn.setAttribute('aria-expanded', String(open));
         drawer.setAttribute('aria-hidden', String(!open));
       });
+    }
+
+    const activeQuick = document.querySelector('#mobile-quick-track .mq-pill--active');
+    if (activeQuick && typeof activeQuick.scrollIntoView === 'function') {
+      try {
+        activeQuick.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
+      } catch {}
     }
   })();
 </script>
