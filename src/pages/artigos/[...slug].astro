@@ -471,10 +471,10 @@ const isAndroidAutoApkArticle =
 
       const storeKey = resolveStoreKey(item.store, item.storeLabel, item.url);
       const logo = document.createElement('img');
-      logo.src = `/images/store-${storeKey}.svg`;
+      logo.src = storeKey === 'oferta' ? '/images/store-oferta.svg' : `/images/store-${storeKey}.png`;
       logo.alt = '';
-      logo.width = 17;
-      logo.height = 17;
+      logo.width = 18;
+      logo.height = 18;
       logo.loading = 'lazy';
       logo.decoding = 'async';
       logo.className = 'store-logo-icon';
