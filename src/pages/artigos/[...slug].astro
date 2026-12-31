@@ -95,13 +95,22 @@ const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${article.data.t
 const twitterHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(article.data.title)}&url=${encodeURIComponent(articleUrl)}`;
 const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`;
 const matchedGuide = matchArticleToGuide(article.data.title, article.data.category, article.data.tags || []);
+function getSafeDisplayPrice(category: string, price?: string): string {
+  if (!price) return '';
+  const cleaned = price.replace(/[^\d,]/g, '').replace(',', '.');
+  const num = Number.parseFloat(cleaned);
+  if (!Number.isFinite(num) || num <= 0) return '';
+  if ((category === 'climatizacao' || category === 'smart-tvs') && num < 500) return '';
+  return price;
+}
+
 const videoAffiliates = article.data.youtubeId
   ? RECOMMENDED_PRODUCTS.filter((p) => p.videoId === article.data.youtubeId).map((p) => ({
       name: p.name,
       url: p.url,
       store: p.store,
       storeLabel: p.storeLabel,
-      price: p.price || '',
+      price: getSafeDisplayPrice(p.category, p.price),
     }))
   : [];
 const articleSearchText = `${article.id} ${article.data.title} ${article.data.description} ${(article.data.tags || []).join(' ')}`.toLowerCase();
