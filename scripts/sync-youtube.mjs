@@ -324,7 +324,7 @@ REGRAS OBRIGATÓRIAS:
 1. Escreva como uma matéria independente e completa do portal — NUNCA use expressões robóticas como "neste vídeo o apresentador explica", "no vídeo acima o youtuber fala", "segundo a transcrição".
 2. Regra anti-alucinação: use APENAS fatos, passos, menus, atalhos, modelos e informações realmente presentes no título, descrição ou transcrição fornecidos. Não invente preços, especificações ou etapas que não existam na fonte.
 3. Estruture com títulos claros em Markdown (## e ###), listas numeradas para tutoriais passo a passo, dicas em destaque usando blockquote (> **Dica:** ...), e feche com uma seção curta de perguntas frequentes ou conclusão prática quando fizer sentido.
-4. Links de produtos/ofertas: se a descrição do vídeo trouxer links de compra/afiliados de produtos citados (ex.: Mercado Livre, Amazon, Melhor Plano), inclua uma seção curta "## Onde encontrar os produtos citados" com os links exatos fornecidos na descrição (sem inventar ou alterar nenhuma URL).
+4. Links de produtos/ofertas: se a descrição do vídeo trouxer links de compra/afiliados de produtos citados (ex.: Mercado Livre, Amazon, Magalu, Melhor Plano), faça DUAS coisas: (a) ao citar cada produto em listas ou tópicos do artigo, já deixe o nome do produto clicável com o link exato (ex.: [**Midea AI Ecomaster 9000 BTUs**](URL_EXATA)) e (b) inclua também no final uma seção "## Onde encontrar os produtos citados" com todos os links exatos fornecidos na descrição (sem inventar ou alterar nenhuma URL).
 5. Escolha EXATAMENTE uma categoria entre: ${VALID_CATEGORIES.join(', ')}.
 6. Retorne APENAS um objeto JSON válido seguindo o formato solicitado.`;
 

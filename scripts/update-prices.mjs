@@ -9,6 +9,7 @@ import path from 'node:path';
 
 const PRODUCTS_PATH = path.resolve(process.cwd(), 'src/data/produtos.json');
 const GUIA_PATH = path.resolve(process.cwd(), 'src/data/guia-produtos.json');
+const CHANNEL_STATS_PATH = path.resolve(process.cwd(), 'src/data/channel-stats.json');
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
@@ -257,6 +258,42 @@ async function main() {
     );
   } catch {
     // guia-produtos.json opcional
+  }
+
+  // Atualiza automaticamente inscritos e views totais do canal @Aprendemos.Juntos
+  try {
+    const res = await fetch('https://www.youtube.com/@Aprendemos.Juntos/about', {
+      headers: { 'User-Agent': UA, 'Accept-Language': 'pt-BR,pt;q=0.9' },
+    });
+    if (res.ok) {
+      const html = await res.text();
+      const subsRaw =
+        html.match(/"subscriberCountText":\{"simpleText":"([^"]+)"/)?.[1] ||
+        html.match(/"subscriberCountText":"([^"]+)"/)?.[1] ||
+        '';
+      const viewsRawStr =
+        html.match(/"viewCountText":"([^"]+)"/)?.[1] ||
+        html.match(/"viewCountText":\{"simpleText":"([^"]+)"/)?.[1] ||
+        '';
+
+      const subscribersText = subsRaw.replace(/\u00a0/g, ' ').trim();
+      const viewsDigits = viewsRawStr.replace(/\D/g, '');
+      const viewsNum = viewsDigits ? parseInt(viewsDigits, 10) : 0;
+
+      if (subscribersText && viewsNum > 1000000) {
+        const viewsMillions = (viewsNum / 1_000_000).toFixed(1).replace('.', ',');
+        const stats = {
+          subscribersText,
+          viewsText: `${viewsMillions}M views totais`,
+          viewsRaw: viewsNum,
+          updatedAt: todayBR,
+        };
+        await fs.writeFile(CHANNEL_STATS_PATH, JSON.stringify(stats, null, 2) + '\n', 'utf8');
+        console.log(`Stats do canal atualizados: ${stats.subscribersText} • ${stats.viewsText}`);
+      }
+    }
+  } catch {
+    // preserva stats atuais em caso de falha temporária
   }
 }
 
