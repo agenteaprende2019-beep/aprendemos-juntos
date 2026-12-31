@@ -838,7 +838,10 @@ const isDedicated = Boolean(initialCategory);
               <div class="guia-result-body">
                 <div class="guia-result-meta">
                   <span class="guia-brand-tag">${escapeHtml(item.brand)}</span>
-                  <span class="guia-store-tag guia-store-tag--${escapeHtml(item.store)}">${escapeHtml(item.storeLabel)}</span>
+                  <span class="guia-store-tag guia-store-tag--${escapeHtml(item.store)}">
+                    <img src="/images/store-${escapeHtml(item.store === 'amazon' || item.store === 'mercadolivre' || item.store === 'magalu' || item.store === 'aliexpress' || item.store === 'melhorplano' ? item.store : 'oferta')}.svg" alt="" width="16" height="16" class="store-logo-icon" loading="lazy" decoding="async" aria-hidden="true" />
+                    <span>${escapeHtml(item.storeLabel)}</span>
+                  </span>
                 </div>
 
                 <h3>${escapeHtml(item.name)}</h3>
@@ -851,7 +854,7 @@ const isDedicated = Boolean(initialCategory);
 
                 <div class="guia-result-cta">
                   <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer sponsored" class="btn btn-primary guia-buy-btn">
-                    Ver melhor preço ${item.store === 'amazon' ? 'na Amazon' : 'no Mercado Livre'} ↗
+                    Ver melhor preço ${item.store === 'amazon' ? 'na Amazon' : item.store === 'magalu' ? 'no Magalu' : 'no Mercado Livre'} ↗
                   </a>
                   ${ytLink}
                 </div>
