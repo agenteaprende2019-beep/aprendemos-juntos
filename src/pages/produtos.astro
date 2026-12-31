@@ -10,6 +10,16 @@ import {
 const totalProducts = RECOMMENDED_PRODUCTS.length;
 const featuredProducts = RECOMMENDED_PRODUCTS.filter((p) => p.featured);
 const catNameBySlug = Object.fromEntries(PRODUCT_CATEGORIES.map((c) => [c.slug, c.shortName]));
+
+function resolveStoreKey(store: string, storeLabel: string, url: string): string {
+  const s = `${store} ${storeLabel} ${url}`.toLowerCase();
+  if (/mercadolivre|mercado livre|meli\.la/.test(s)) return 'mercadolivre';
+  if (/amazon|amzn\.to|a\.co\//.test(s)) return 'amazon';
+  if (/magalu|magazine luiza|magazineluiza/.test(s)) return 'magalu';
+  if (/aliexpress/.test(s)) return 'aliexpress';
+  if (/melhorplano|melhor plano/.test(s)) return 'melhorplano';
+  return 'oferta';
+}
 ---
 
 <BaseLayout
@@ -96,6 +106,7 @@ const catNameBySlug = Object.fromEntries(PRODUCT_CATEGORIES.map((c) => [c.slug, 
           const fallback = `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`;
           const isCover = item.imageFit === 'cover';
           const catShort = catNameBySlug[item.category] || '';
+          const storeKey = resolveStoreKey(item.store, item.storeLabel, item.url);
           return (
             <div
               class="lt-item"
@@ -122,8 +133,18 @@ const catNameBySlug = Object.fromEntries(PRODUCT_CATEGORIES.map((c) => [c.slug, 
 
                   <div class="lt-card-content">
                     <div class="lt-card-top">
-                      <span class={`lt-store lt-store--${item.store}`}>
-                        {item.storeLabel}
+                      <span class={`lt-store lt-store--${storeKey}`}>
+                        <img
+                          src={`/images/store-${storeKey}.svg`}
+                          alt=""
+                          width="15"
+                          height="15"
+                          class="store-logo-icon store-logo-icon--sm"
+                          loading="lazy"
+                          decoding="async"
+                          aria-hidden="true"
+                        />
+                        <span>{item.storeLabel}</span>
                       </span>
                       {catShort && (
                         <span class="lt-cat-tag">{catShort}</span>
