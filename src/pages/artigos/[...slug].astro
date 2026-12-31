@@ -99,7 +99,9 @@ const videoAffiliates = article.data.youtubeId
   ? RECOMMENDED_PRODUCTS.filter((p) => p.videoId === article.data.youtubeId).map((p) => ({
       name: p.name,
       url: p.url,
+      store: p.store,
       storeLabel: p.storeLabel,
+      price: p.price || '',
     }))
   : [];
 const articleSearchText = `${article.id} ${article.data.title} ${article.data.description} ${(article.data.tags || []).join(' ')}`.toLowerCase();
@@ -341,33 +343,155 @@ const isAndroidAutoApkArticle =
         .filter((w) => w.length >= 2 && !STOP_WORDS.has(w));
     }
 
-    const catalog = [];
-    const seen = new Set();
+    function extractNumbers(s) {
+      return (norm(s).match(/\b\d{2,5}\b/g) || []).map((n) => n.replace(/^0+/, ''));
+    }
 
-    function addCandidate(name, url) {
-      if (!name || !url || !AFFILIATE_RE.test(url)) return;
-      const n = norm(name);
-      if (n.length < 4) return;
-      const key = `${n}|${url}`;
-      if (seen.has(key)) return;
-      seen.add(key);
-      catalog.push({
-        name: name.trim(),
-        normName: n,
-        tokens: sigTokens(name),
-        url: url,
+    function cleanProductLabel(raw) {
+      return String(raw || '')
+        .replace(/\s*\((?:mercado livre|amazon|magalu|magazine luiza|aliexpress|shopee)\)\s*$/i, '')
+        .replace(/[\s\u00A0]*[:—–\-|•]+[\s\u00A0]*$/g, '')
+        .replace(/^[\s\u00A0]*[:—–\-|•]+[\s\u00A0]*/g, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
+    function detectStoreMeta(url) {
+      if (/meli\.la|mercadolivre\.com/i.test(url)) {
+        return { store: 'mercadolivre', storeLabel: 'Mercado Livre' };
+      }
+      if (/link\.amazon|amzn\.to|amazon\.com|a\.co\//i.test(url)) {
+        return { store: 'amazon', storeLabel: 'Amazon' };
+      }
+      if (/magazineluiza\.onelink\.me|magalu\.com/i.test(url)) {
+        return { store: 'magalu', storeLabel: 'Magazine Luiza' };
+      }
+      if (/aliexpress\.com/i.test(url)) {
+        return { store: 'aliexpress', storeLabel: 'AliExpress' };
+      }
+      if (/melhorplano\.net/i.test(url)) {
+        return { store: 'melhorplano', storeLabel: 'Melhor Plano' };
+      }
+      return { store: 'oferta', storeLabel: 'Oferta Oficial' };
+    }
+
+    const catalog = [];
+    const byUrl = new Map();
+
+    // Indexa produtos do mesmo vídeo vindos de produtos.json (já trazem preço atualizado e loja!)
+    if (Array.isArray(VIDEO_AFFILIATES)) {
+      VIDEO_AFFILIATES.forEach(function (p) {
+        if (!p || !p.url || !AFFILIATE_RE.test(p.url)) return;
+        const cleanName = cleanProductLabel(p.name);
+        if (norm(cleanName).length < 4) return;
+        const storeMeta = detectStoreMeta(p.url);
+        const entry = {
+          name: cleanName,
+          normName: norm(cleanName),
+          tokens: sigTokens(cleanName),
+          numbers: extractNumbers(cleanName),
+          url: p.url,
+          store: p.store || storeMeta.store,
+          storeLabel: p.storeLabel || storeMeta.storeLabel,
+          price: p.price || '',
+        };
+        if (!byUrl.has(p.url)) {
+          byUrl.set(p.url, entry);
+          catalog.push(entry);
+        }
       });
     }
 
-    // 1. Links de afiliados já presentes na seção "Onde encontrar..." do artigo
-    //    (estiliza a lista final com nome em texto escuro normal + apenas o botão destacado!)
+    function addCandidate(name, url) {
+      if (!name || !url || !AFFILIATE_RE.test(url)) return null;
+      const cleanName = cleanProductLabel(name);
+      const n = norm(cleanName);
+      if (n.length < 4) return byUrl.get(url) || null;
+      const existing = byUrl.get(url);
+      if (existing) {
+        if (cleanName.length > existing.name.length && existing.name.length < 18) {
+          existing.name = cleanName;
+          existing.normName = n;
+          existing.tokens = sigTokens(cleanName);
+          existing.numbers = extractNumbers(cleanName);
+        }
+        return existing;
+      }
+      const storeMeta = detectStoreMeta(url);
+      const entry = {
+        name: cleanName,
+        normName: n,
+        tokens: sigTokens(cleanName),
+        numbers: extractNumbers(cleanName),
+        url: url,
+        store: storeMeta.store,
+        storeLabel: storeMeta.storeLabel,
+        price: '',
+      };
+      byUrl.set(url, entry);
+      catalog.push(entry);
+      return entry;
+    }
+
+    function buildOfferCard(item, variant, overrideTitle) {
+      const card = document.createElement('a');
+      card.href = item.url;
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer sponsored';
+      card.className = `affiliate-offer-card affiliate-offer-card--${variant}`;
+
+      const info = document.createElement('div');
+      info.className = 'affiliate-offer-info';
+
+      const title = document.createElement('span');
+      title.className = 'affiliate-offer-title';
+      title.textContent = cleanProductLabel(overrideTitle || item.name);
+
+      const meta = document.createElement('span');
+      meta.className = 'affiliate-offer-meta';
+
+      const dot = document.createElement('span');
+      dot.className = `affiliate-store-dot affiliate-store-dot--${item.store || 'oferta'}`;
+      dot.setAttribute('aria-hidden', 'true');
+
+      const storeEl = document.createElement('span');
+      storeEl.className = 'affiliate-store-name';
+      storeEl.textContent = item.storeLabel || 'Oferta Oficial';
+
+      meta.appendChild(dot);
+      meta.appendChild(storeEl);
+
+      if (item.price) {
+        const sep = document.createElement('span');
+        sep.className = 'affiliate-meta-sep';
+        sep.textContent = '•';
+        const priceEl = document.createElement('span');
+        priceEl.className = 'affiliate-offer-price';
+        priceEl.textContent = item.price;
+        meta.appendChild(sep);
+        meta.appendChild(priceEl);
+      }
+
+      info.appendChild(title);
+      info.appendChild(meta);
+
+      const cta = document.createElement('span');
+      cta.className = 'affiliate-offer-cta';
+      cta.textContent = 'Ver oferta ↗';
+
+      card.appendChild(info);
+      card.appendChild(cta);
+      return card;
+    }
+
+    // 1. Transforma listas de links de afiliados ("Onde encontrar...", "Outras opções...")
+    //    em cards horizontais limpos, alinhados e 100% clicáveis (sem traço sobrando!)
     prose.querySelectorAll('a[href]').forEach(function (a) {
       const href = a.getAttribute('href') || '';
       if (!AFFILIATE_RE.test(href)) return;
       a.setAttribute('target', '_blank');
       a.setAttribute('rel', 'noopener noreferrer sponsored');
       const label = (a.textContent || '').trim();
-      addCandidate(label, href);
 
       const li = a.parentElement;
       if (li && li.tagName === 'LI' && li.parentElement && li.parentElement.tagName === 'UL') {
@@ -377,120 +501,170 @@ const isAndroidAutoApkArticle =
         if (affLinksInLi.length === 1) {
           const fullText = (li.textContent || '').trim();
           const onlyLinkInLi = fullText === label;
-          let productName = label;
+          let rawName = label;
           if (!onlyLinkInLi) {
-            productName = fullText.replace(label, '').replace(/[:—–\-]+$/, '').trim() || label;
-            addCandidate(productName, href);
+            const stripped = cleanProductLabel(fullText.replace(label, ''));
+            if (stripped.length >= 4) rawName = stripped;
           }
+          const cleanName = cleanProductLabel(rawName);
+          const item = addCandidate(cleanName, href) || {
+            name: cleanName,
+            url: href,
+            ...detectStoreMeta(href),
+            price: '',
+          };
+
           li.parentElement.classList.add('affiliate-list-wrap');
-          li.classList.add('affiliate-list-row');
+          li.classList.add('affiliate-list-item');
           li.textContent = '';
-          const nameSpan = document.createElement('span');
-          nameSpan.className = 'affiliate-list-name';
-          nameSpan.textContent = productName;
-          a.className = 'affiliate-list-btn';
-          a.textContent = 'Ver oferta ↗';
-          li.appendChild(nameSpan);
-          li.appendChild(a);
+          li.appendChild(buildOfferCard(item, 'list', cleanName));
+          return;
         }
       }
-    });
 
-    // 2. Fallback com produtos do mesmo vídeo em produtos.json
-    if (Array.isArray(VIDEO_AFFILIATES)) {
-      VIDEO_AFFILIATES.forEach(function (p) {
-        addCandidate(p.name, p.url);
-      });
-    }
+      addCandidate(label, href);
+    });
 
     if (catalog.length === 0) return;
 
     function findBestMatch(text) {
-      const n = norm(text);
-      if (n.length < 4 || n.length > 90) return null;
-      const t = sigTokens(text);
+      const clean = cleanProductLabel(text);
+      const n = norm(clean);
+      if (n.length < 4 || n.length > 100) return null;
+      const t = sigTokens(clean);
       if (t.length === 0) return null;
+      const nums = extractNumbers(clean);
 
-      // Match exato ou substring forte
-      for (const item of catalog) {
-        if (item.normName === n) return item;
-        if (item.normName.length >= 7 && (n.includes(item.normName) || item.normName.includes(n))) {
-          return item;
-        }
-      }
-
-      // Match por tokens de modelo (ex.: "midea ai ecomaster 9000" vs "Midea AI Ecomaster 9.000 BTUs")
       let best = null;
       let bestScore = 0;
+
       for (const item of catalog) {
-        if (item.tokens.length < 2) continue;
-        let hits = 0;
-        for (const tok of item.tokens) {
-          if (t.includes(tok)) hits++;
+        // Evita cruzar tamanhos/capacidades diferentes (ex.: 32" vs 43", 9000 vs 12000 BTUs)
+        if (nums.length > 0 && item.numbers.length > 0) {
+          const sizeConflict = item.numbers.some(
+            (num) => num.length >= 2 && num !== '2025' && num !== '2026' && num !== '2027' && !nums.includes(num)
+          );
+          const hasSharedSize = item.numbers.some((num) => nums.includes(num));
+          if (sizeConflict && !hasSharedSize) continue;
         }
-        const ratio = hits / Math.max(item.tokens.length, t.length);
-        if (hits >= 2 && ratio >= 0.6 && ratio > bestScore) {
-          bestScore = ratio;
+
+        if (item.normName === n) return item;
+
+        let score = 0;
+        if (item.normName.length >= 7 && (n.includes(item.normName) || item.normName.includes(n))) {
+          score = 0.92;
+        } else if (item.tokens.length >= 2) {
+          let hits = 0;
+          for (const tok of item.tokens) {
+            if (t.includes(tok)) hits++;
+          }
+          const precision = hits / item.tokens.length;
+          const recall = hits / t.length;
+          if (hits >= 2 && Math.max(precision, recall) >= 0.65) {
+            score = (precision * 0.65) + (recall * 0.35);
+          }
+        }
+
+        if (score > 0 && nums.length > 0 && item.numbers.some((num) => nums.includes(num))) {
+          score += 0.15;
+        }
+
+        if (score > bestScore) {
+          bestScore = score;
           best = item;
         }
       }
-      return best;
+
+      return bestScore >= 0.62 ? best : null;
     }
 
-    const linkedUrls = new Set();
-    const targets = prose.querySelectorAll('li > strong, p > strong, h3');
-
-    targets.forEach(function (el) {
-      if (el.closest('a') || el.querySelector('a') || el.closest('.affiliate-list-row')) return;
-      const parentLi = el.closest('li');
-      if (parentLi && parentLi.querySelector('a[href]')) return;
+    function makeSubtleInlineLink(el, item) {
+      if (el.closest('a') || el.querySelector('a')) return;
       const rawText = (el.textContent || '').trim();
-      const match = findBestMatch(rawText);
-      if (!match) return;
-
-      // Evita repetir botão no mesmo item caso o mesmo modelo seja citado muitas vezes
-      const dedupeKey = `${match.url}|${el.tagName}`;
-      if (linkedUrls.has(dedupeKey) && el.tagName !== 'STRONG') return;
-      linkedUrls.add(dedupeKey);
-
       const link = document.createElement('a');
-      link.href = match.url;
+      link.href = item.url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer sponsored';
       link.className = 'inline-prod-link';
       link.textContent = rawText;
-
-      const buyBtn = document.createElement('a');
-      buyBtn.href = match.url;
-      buyBtn.target = '_blank';
-      buyBtn.rel = 'noopener noreferrer sponsored';
-      buyBtn.className = 'inline-buy-btn';
-      buyBtn.textContent = 'Ver oferta ↗';
-
       el.textContent = '';
       el.appendChild(link);
-      el.insertAdjacentElement('afterend', buyBtn);
+    }
+
+    // Controle rígido de deduplicação: no máximo 1 card de oferta por produto no corpo do texto!
+    const insertedCardUrls = new Set();
+
+    // 2A. Subseções com H3 (ex.: "1. Categoria 32 polegadas: TCL S5K"):
+    //     Mantém o H3 limpo e insere 1 único card alinhado APÓS o parágrafo descritivo!
+    prose.querySelectorAll('h3').forEach(function (h3) {
+      const match = findBestMatch(h3.textContent || '');
+      if (!match || insertedCardUrls.has(match.url)) return;
+
+      let anchor = null;
+      let cursor = h3.nextElementSibling;
+      while (cursor && !/^H[1-6]$/.test(cursor.tagName)) {
+        if (cursor.classList.contains('affiliate-list-wrap') || cursor.classList.contains('affiliate-offer-card')) {
+          anchor = null;
+          break;
+        }
+        if (cursor.tagName === 'P') {
+          anchor = cursor;
+        }
+        cursor = cursor.nextElementSibling;
+      }
+
+      if (anchor) {
+        insertedCardUrls.add(match.url);
+        anchor.insertAdjacentElement('afterend', buildOfferCard(match, 'inline'));
+      }
     });
 
-    // Também adiciona o botão "Ver oferta ↗" em links afiliados já gerados inline pelo Gemini (fora da lista final)
-    prose.querySelectorAll('ol li a[href], p a[href]').forEach(function (a) {
-      if (
-        a.classList.contains('inline-prod-link') ||
-        a.classList.contains('inline-buy-btn') ||
-        a.classList.contains('affiliate-list-btn')
-      ) return;
+    // 2B. Itens de lista numerada (ex.: "1. Midea AI Ecomaster: ..."):
+    //     Nome clicável discreto no texto + 1 único card alinhado na base do item!
+    prose.querySelectorAll('ol > li').forEach(function (li) {
+      if (li.querySelector('.affiliate-offer-card')) return;
+      const strong = li.querySelector(':scope > strong, :scope > p > strong');
+      const existingAff = Array.from(li.querySelectorAll('a[href]')).find((a) =>
+        AFFILIATE_RE.test(a.getAttribute('href') || '')
+      );
+
+      let match = null;
+      if (existingAff) {
+        existingAff.classList.add('inline-prod-link');
+        match = byUrl.get(existingAff.getAttribute('href') || '') || addCandidate(existingAff.textContent || '', existingAff.getAttribute('href') || '');
+      } else if (strong) {
+        match = findBestMatch(strong.textContent || '');
+        if (match) makeSubtleInlineLink(strong, match);
+      }
+
+      if (match && !insertedCardUrls.has(match.url)) {
+        insertedCardUrls.add(match.url);
+        li.appendChild(buildOfferCard(match, 'inline'));
+      }
+    });
+
+    // 2C. Menções em parágrafos corridos (p > strong ou links afiliados inline):
+    //     NUNCA quebra a frase com botão no meio — apenas torna o nome clicável discretamente!
+    prose.querySelectorAll('p > strong').forEach(function (strong) {
+      if (strong.closest('a') || strong.querySelector('a') || strong.closest('.affiliate-list-item')) return;
+      const match = findBestMatch(strong.textContent || '');
+      if (!match) return;
+      makeSubtleInlineLink(strong, match);
+
+      // Se esse produto ainda não tem nenhum card inline no corpo do artigo, insere 1 card limpo abaixo do parágrafo
+      const p = strong.closest('p');
+      if (p && !insertedCardUrls.has(match.url) && !p.nextElementSibling?.classList?.contains('affiliate-offer-card')) {
+        insertedCardUrls.add(match.url);
+        p.insertAdjacentElement('afterend', buildOfferCard(match, 'inline'));
+      }
+    });
+
+    // Links afiliados inline soltos em parágrafos também ficam discretos e limpos (sem pílula no meio da frase)
+    prose.querySelectorAll('p a[href]').forEach(function (a) {
+      if (a.classList.contains('affiliate-offer-card')) return;
       const href = a.getAttribute('href') || '';
       if (!AFFILIATE_RE.test(href)) return;
-      const nextEl = a.nextElementSibling;
-      if (nextEl && nextEl.classList.contains('inline-buy-btn')) return;
       a.classList.add('inline-prod-link');
-      const buyBtn = document.createElement('a');
-      buyBtn.href = href;
-      buyBtn.target = '_blank';
-      buyBtn.rel = 'noopener noreferrer sponsored';
-      buyBtn.className = 'inline-buy-btn';
-      buyBtn.textContent = 'Ver oferta ↗';
-      a.insertAdjacentElement('afterend', buyBtn);
     });
   })();
 </script>
