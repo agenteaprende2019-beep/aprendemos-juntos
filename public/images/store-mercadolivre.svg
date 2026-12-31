@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Mercado Livre">
+  <rect x="0.5" y="0.5" width="23" height="23" rx="6" fill="#FFE600" stroke="#E5C800" stroke-width="0.8"/>
+  <ellipse cx="12" cy="12" rx="8.6" ry="6.2" fill="none" stroke="#2D3277" stroke-width="1.35"/>
+  <path d="M5.6 11.4l2.4-1.7c.7-.5 1.6-.4 2.2.1l1.2.9 1.7-1.1c.7-.4 1.6-.4 2.3.1l3 2.1" fill="none" stroke="#2D3277" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7.6 13.3l2.6 1.8c.7.5 1.6.5 2.3 0l3.7-2.5" fill="none" stroke="#2D3277" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10.1 12.6l2.4 1.6M11.6 11.5l2.3 1.5" fill="none" stroke="#2D3277" stroke-width="1.15" stroke-linecap="round"/>
+</svg>

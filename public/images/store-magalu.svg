@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" role="img" aria-label="Magazine Luiza">
+  <defs>
+    <clipPath id="magalu-clip">
+      <rect x="0.5" y="0.5" width="23" height="23" rx="6"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#magalu-clip)">
+    <rect x="0" y="0" width="24" height="24" fill="#0086FF"/>
+    <path d="M4.8 16.4V7.2h2.8l4.4 5.2 4.4-5.2h2.8v9.2h-2.6v-5.3l-3.9 4.5h-1.4l-3.9-4.5v5.3H4.8z" fill="#FFFFFF"/>
+    <rect x="0" y="20.6" width="6" height="3.4" fill="#FF3B30"/>
+    <rect x="6" y="20.6" width="6" height="3.4" fill="#FFCC00"/>
+    <rect x="12" y="20.6" width="6" height="3.4" fill="#34C759"/>
+    <rect x="18" y="20.6" width="6" height="3.4" fill="#A855F7"/>
+  </g>
+</svg>
