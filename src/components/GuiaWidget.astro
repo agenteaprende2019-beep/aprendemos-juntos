@@ -839,7 +839,7 @@ const isDedicated = Boolean(initialCategory);
                 <div class="guia-result-meta">
                   <span class="guia-brand-tag">${escapeHtml(item.brand)}</span>
                   <span class="guia-store-tag guia-store-tag--${escapeHtml(item.store)}">
-                    <img src="/images/store-${escapeHtml(item.store === 'amazon' || item.store === 'mercadolivre' || item.store === 'magalu' || item.store === 'aliexpress' || item.store === 'melhorplano' ? item.store : 'oferta')}.svg" alt="" width="16" height="16" class="store-logo-icon" loading="lazy" decoding="async" aria-hidden="true" />
+                    <img src="${item.store === 'amazon' || item.store === 'mercadolivre' || item.store === 'magalu' || item.store === 'aliexpress' || item.store === 'melhorplano' ? `/images/store-${escapeHtml(item.store)}.png` : '/images/store-oferta.svg'}" alt="" width="18" height="18" class="store-logo-icon" loading="lazy" decoding="async" aria-hidden="true" />
                     <span>${escapeHtml(item.storeLabel)}</span>
                   </span>
                 </div>
