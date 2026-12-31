@@ -6,6 +6,7 @@ import YouTubeIcon from '../../components/YouTubeIcon.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import { CATEGORY_MAP, SITE } from '../../config/site';
 import { matchArticleToGuide } from '../../data/guia-seo';
+import { RECOMMENDED_PRODUCTS } from '../../data/produtos';
 import {
   formatDateLongBR,
   getArticleThumbnail,
@@ -94,6 +95,13 @@ const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${article.data.t
 const twitterHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(article.data.title)}&url=${encodeURIComponent(articleUrl)}`;
 const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(articleUrl)}`;
 const matchedGuide = matchArticleToGuide(article.data.title, article.data.category, article.data.tags || []);
+const videoAffiliates = article.data.youtubeId
+  ? RECOMMENDED_PRODUCTS.filter((p) => p.videoId === article.data.youtubeId).map((p) => ({
+      name: p.name,
+      url: p.url,
+      storeLabel: p.storeLabel,
+    }))
+  : [];
 const articleSearchText = `${article.id} ${article.data.title} ${article.data.description} ${(article.data.tags || []).join(' ')}`.toLowerCase();
 const isAndroidAutoApkArticle =
   /(kinginstaller|carstream|android[- ]?auto.*(youtube|gr[aá]tis|apk)|youtube.*android[- ]?auto)/i.test(
@@ -288,19 +296,169 @@ const isAndroidAutoApkArticle =
   )}
 </BaseLayout>
 
-<script is:inline>
+<script is:inline define:vars={{ VIDEO_AFFILIATES: videoAffiliates }}>
   (function () {
     const btn = document.getElementById('copy-article-link');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-      const url = btn.getAttribute('data-url') || window.location.href;
-      navigator.clipboard.writeText(url).then(function () {
-        const prev = btn.textContent;
-        btn.textContent = 'Link copiado!';
-        setTimeout(() => {
-          btn.textContent = prev;
-        }, 2000);
+    if (btn) {
+      btn.addEventListener('click', function () {
+        const url = btn.getAttribute('data-url') || window.location.href;
+        navigator.clipboard.writeText(url).then(function () {
+          const prev = btn.textContent;
+          btn.textContent = 'Link copiado!';
+          setTimeout(() => {
+            btn.textContent = prev;
+          }, 2000);
+        });
       });
+    }
+
+    // Transforma automaticamente citações de produtos afiliados em texto clicável + botão "Ver oferta ↗"
+    const prose = document.querySelector('.prose');
+    if (!prose) return;
+
+    const AFFILIATE_RE =
+      /(meli\.la|mercadolivre\.com|link\.amazon|amzn\.to|amazon\.com\.br|a\.co\/|magazineluiza|magalu\.com|melhorplano\.net|shope\.ee|aliexpress\.com)/i;
+
+    const STOP_WORDS = new Set([
+      'de', 'da', 'do', 'das', 'dos', 'para', 'com', 'em', 'na', 'no', 'e', 'o', 'a', 'os', 'as',
+      'smart', 'tv', 'ar', 'condicionado', 'inverter', 'btus', 'btu', 'frio', 'quente', '4k', 'full', 'hd',
+      'confira', 'melhor', 'menor', 'preco', 'oferta', 'link', 'comprar', 'amazon', 'mercado', 'livre', 'magalu',
+    ]);
+
+    function norm(s) {
+      return String(s || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function sigTokens(s) {
+      return norm(s)
+        .split(' ')
+        .filter((w) => w.length >= 2 && !STOP_WORDS.has(w));
+    }
+
+    const catalog = [];
+    const seen = new Set();
+
+    function addCandidate(name, url) {
+      if (!name || !url || !AFFILIATE_RE.test(url)) return;
+      const n = norm(name);
+      if (n.length < 4) return;
+      const key = `${n}|${url}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      catalog.push({
+        name: name.trim(),
+        normName: n,
+        tokens: sigTokens(name),
+        url: url,
+      });
+    }
+
+    // 1. Links de afiliados já presentes na seção "Onde encontrar..." do artigo
+    prose.querySelectorAll('a[href]').forEach(function (a) {
+      const href = a.getAttribute('href') || '';
+      if (!AFFILIATE_RE.test(href)) return;
+      a.setAttribute('target', '_blank');
+      a.setAttribute('rel', 'noopener noreferrer sponsored');
+      addCandidate(a.textContent || '', href);
+    });
+
+    // 2. Fallback com produtos do mesmo vídeo em produtos.json
+    if (Array.isArray(VIDEO_AFFILIATES)) {
+      VIDEO_AFFILIATES.forEach(function (p) {
+        addCandidate(p.name, p.url);
+      });
+    }
+
+    if (catalog.length === 0) return;
+
+    function findBestMatch(text) {
+      const n = norm(text);
+      if (n.length < 4 || n.length > 90) return null;
+      const t = sigTokens(text);
+      if (t.length === 0) return null;
+
+      // Match exato ou substring forte
+      for (const item of catalog) {
+        if (item.normName === n) return item;
+        if (item.normName.length >= 7 && (n.includes(item.normName) || item.normName.includes(n))) {
+          return item;
+        }
+      }
+
+      // Match por tokens de modelo (ex.: "midea ai ecomaster 9000" vs "Midea AI Ecomaster 9.000 BTUs")
+      let best = null;
+      let bestScore = 0;
+      for (const item of catalog) {
+        if (item.tokens.length < 2) continue;
+        let hits = 0;
+        for (const tok of item.tokens) {
+          if (t.includes(tok)) hits++;
+        }
+        const ratio = hits / Math.max(item.tokens.length, t.length);
+        if (hits >= 2 && ratio >= 0.6 && ratio > bestScore) {
+          bestScore = ratio;
+          best = item;
+        }
+      }
+      return best;
+    }
+
+    const linkedUrls = new Set();
+    const targets = prose.querySelectorAll('li > strong, p > strong, h3');
+
+    targets.forEach(function (el) {
+      if (el.closest('a') || el.querySelector('a')) return;
+      const rawText = (el.textContent || '').trim();
+      const match = findBestMatch(rawText);
+      if (!match) return;
+
+      // Evita repetir botão no mesmo item caso o mesmo modelo seja citado muitas vezes
+      const dedupeKey = `${match.url}|${el.tagName}`;
+      if (linkedUrls.has(dedupeKey) && el.tagName !== 'STRONG') return;
+      linkedUrls.add(dedupeKey);
+
+      const link = document.createElement('a');
+      link.href = match.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer sponsored';
+      link.className = 'inline-prod-link';
+      link.textContent = rawText;
+
+      const buyBtn = document.createElement('a');
+      buyBtn.href = match.url;
+      buyBtn.target = '_blank';
+      buyBtn.rel = 'noopener noreferrer sponsored';
+      buyBtn.className = 'inline-buy-btn';
+      buyBtn.textContent = 'Ver oferta ↗';
+
+      el.textContent = '';
+      el.appendChild(link);
+      el.insertAdjacentText('afterend', ' ');
+      el.insertAdjacentElement('afterend', buyBtn);
+    });
+
+    // Também adiciona o botão "Ver oferta ↗" em links afiliados já gerados inline pelo Gemini (fora da lista final)
+    prose.querySelectorAll('ol li a[href], p a[href]').forEach(function (a) {
+      if (a.classList.contains('inline-prod-link') || a.classList.contains('inline-buy-btn')) return;
+      const href = a.getAttribute('href') || '';
+      if (!AFFILIATE_RE.test(href)) return;
+      const nextEl = a.nextElementSibling;
+      if (nextEl && nextEl.classList.contains('inline-buy-btn')) return;
+      a.classList.add('inline-prod-link');
+      const buyBtn = document.createElement('a');
+      buyBtn.href = href;
+      buyBtn.target = '_blank';
+      buyBtn.rel = 'noopener noreferrer sponsored';
+      buyBtn.className = 'inline-buy-btn';
+      buyBtn.textContent = 'Ver oferta ↗';
+      a.insertAdjacentText('afterend', ' ');
+      a.insertAdjacentElement('afterend', buyBtn);
     });
   })();
 </script>
