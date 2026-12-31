@@ -9,6 +9,7 @@ import {
 
 const totalProducts = RECOMMENDED_PRODUCTS.length;
 const featuredProducts = RECOMMENDED_PRODUCTS.filter((p) => p.featured);
+const catNameBySlug = Object.fromEntries(PRODUCT_CATEGORIES.map((c) => [c.slug, c.shortName]));
 ---
 
 <BaseLayout
@@ -42,9 +43,9 @@ const featuredProducts = RECOMMENDED_PRODUCTS.filter((p) => p.featured);
         </p>
       </header>
 
-      <!-- Busca instantânea + Filtro por categoria -->
+      <!-- Busca instantânea + Caixa de seleção de categoria -->
       <div class="lt-controls">
-        <div class="search-box" style="max-width: 100%; margin-bottom: 12px;">
+        <div class="search-box" style="max-width: 100%; margin-bottom: 10px;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
             <path d="m21 21-4.3-4.3"></path>
@@ -52,112 +53,113 @@ const featuredProducts = RECOMMENDED_PRODUCTS.filter((p) => p.featured);
           <input
             type="search"
             id="prod-search"
-            placeholder={`Buscar entre ${totalProducts} produtos (TCL, Midea, WindFree, câmera...)`}
+            placeholder="Buscar produto ou marca (TCL, Midea, WindFree, câmera...)"
             autocomplete="off"
           />
         </div>
 
-        <div class="lt-filter-bar" role="tablist" aria-label="Filtrar produtos por categoria">
-          <button type="button" class="cat-chip active" data-prod-filter="all">
-            Todos ({totalProducts})
-          </button>
-          <button type="button" class="cat-chip" data-prod-filter="featured">
-            Destaques ({featuredProducts.length})
-          </button>
-          {PRODUCT_CATEGORIES.map((cat) => {
-            const count = RECOMMENDED_PRODUCTS.filter((p) => p.category === cat.slug).length;
-            return (
-              <button type="button" class="cat-chip" data-prod-filter={cat.slug}>
-                {cat.shortName} ({count})
-              </button>
-            );
-          })}
+        <div class="lt-select-wrap">
+          <label for="prod-cat-select" class="sr-only">Escolha a categoria do produto</label>
+          <svg class="lt-select-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <select id="prod-cat-select" class="lt-select" aria-label="Escolha a categoria do produto">
+            <option value="all">Escolha a categoria do produto (Todos — Mais recentes)</option>
+            <option value="featured">Destaques do Canal ({featuredProducts.length})</option>
+            {PRODUCT_CATEGORIES.map((cat) => {
+              const count = RECOMMENDED_PRODUCTS.filter((p) => p.category === cat.slug).length;
+              return (
+                <option value={cat.slug}>
+                  {cat.name} ({count})
+                </option>
+              );
+            })}
+          </select>
+          <svg class="lt-select-chevron" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
         </div>
       </div>
 
-      <!-- Lista de Produtos estilo Linktree com miniatura + preço vigente -->
-      <div id="lt-groups">
-        {PRODUCT_CATEGORIES.map((cat) => {
-          const items = RECOMMENDED_PRODUCTS.filter((p) => p.category === cat.slug);
+      <!-- Cabeçalho dinâmico da lista -->
+      <div class="lt-group-head" style="margin-bottom: 12px;">
+        <h2 id="lt-list-title">Mais recentes do canal</h2>
+        <span id="lt-list-count">{totalProducts} itens</span>
+      </div>
+
+      <!-- Lista única ordenada por publicação/adição mais recente primeiro -->
+      <div class="lt-list" id="lt-flat-list">
+        {RECOMMENDED_PRODUCTS.map((item) => {
+          const thumb =
+            item.image ||
+            `https://i.ytimg.com/vi/${item.videoId}/maxresdefault.jpg`;
+          const fallback = `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`;
+          const isCover = item.imageFit === 'cover';
+          const catShort = catNameBySlug[item.category] || '';
           return (
-            <div class="lt-group" data-group-cat={cat.slug}>
-              <div class="lt-group-head">
-                <h2>{cat.name}</h2>
-                <span>{items.length} {items.length === 1 ? 'item' : 'itens'}</span>
-              </div>
+            <div
+              class="lt-item"
+              data-cat={item.category}
+              data-featured={item.featured ? 'true' : 'false'}
+              data-search={`${item.name} ${item.subtitle} ${item.storeLabel} ${catShort} ${item.badge || ''} ${item.price || ''} ${item.videoTitle}`.toLowerCase()}
+            >
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                class="lt-card-main"
+              >
+                <div class="lt-card-grid">
+                  <div class:list={['lt-thumb', isCover && 'lt-thumb--cover']}>
+                    <img
+                      src={thumb}
+                      alt={item.name}
+                      loading="lazy"
+                      decoding="async"
+                      onerror={`this.onerror=null;this.src='${fallback}';this.parentElement.classList.add('lt-thumb--cover');`}
+                    />
+                  </div>
 
-              <div class="lt-list">
-                {items.map((item) => {
-                  const thumb =
-                    item.image ||
-                    `https://i.ytimg.com/vi/${item.videoId}/maxresdefault.jpg`;
-                  const fallback = `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`;
-                  const isCover = item.imageFit === 'cover';
-                  return (
-                    <div
-                      class="lt-item"
-                      data-cat={item.category}
-                      data-featured={item.featured ? 'true' : 'false'}
-                      data-search={`${item.name} ${item.subtitle} ${item.storeLabel} ${item.badge || ''} ${item.price || ''} ${item.videoTitle}`.toLowerCase()}
-                    >
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer sponsored"
-                        class="lt-card-main"
-                      >
-                        <div class="lt-card-grid">
-                          <div class:list={['lt-thumb', isCover && 'lt-thumb--cover']}>
-                            <img
-                              src={thumb}
-                              alt={item.name}
-                              loading="lazy"
-                              decoding="async"
-                              onerror={`this.onerror=null;this.src='${fallback}';this.parentElement.classList.add('lt-thumb--cover');`}
-                            />
-                          </div>
-
-                          <div class="lt-card-content">
-                            <div class="lt-card-top">
-                              <span class={`lt-store lt-store--${item.store}`}>
-                                {item.storeLabel}
-                              </span>
-                              {item.badge && (
-                                <span class="lt-badge">{item.badge}</span>
-                              )}
-                            </div>
-
-                            <strong class="lt-prod-name">{item.name}</strong>
-                            <span class="lt-prod-sub">{item.subtitle}</span>
-
-                            <div class="lt-price-row">
-                              {item.price ? (
-                                <span class="lt-price">{item.price}</span>
-                              ) : (
-                                <span class="lt-price lt-price--muted">Consultar na loja</span>
-                              )}
-                              <span class="lt-cta-arrow" aria-hidden="true">
-                                Ver oferta ↗
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </a>
-
-                      <div class="lt-card-footer">
-                        <a
-                          href={`https://www.youtube.com/watch?v=${item.videoId}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="lt-video-link"
-                        >
-                          <YouTubeIcon size={15} variant="color" />
-                          <span>Vídeo: {item.videoTitle}</span>
-                        </a>
-                      </div>
+                  <div class="lt-card-content">
+                    <div class="lt-card-top">
+                      <span class={`lt-store lt-store--${item.store}`}>
+                        {item.storeLabel}
+                      </span>
+                      {catShort && (
+                        <span class="lt-cat-tag">{catShort}</span>
+                      )}
+                      {item.badge && (
+                        <span class="lt-badge">{item.badge}</span>
+                      )}
                     </div>
-                  );
-                })}
+
+                    <strong class="lt-prod-name">{item.name}</strong>
+                    <span class="lt-prod-sub">{item.subtitle}</span>
+
+                    <div class="lt-price-row">
+                      {item.price ? (
+                        <span class="lt-price">{item.price}</span>
+                      ) : (
+                        <span class="lt-price lt-price--muted">Consultar na loja</span>
+                      )}
+                      <span class="lt-cta-arrow" aria-hidden="true">
+                        Ver oferta ↗
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+
+              <div class="lt-card-footer">
+                <a
+                  href={`https://www.youtube.com/watch?v=${item.videoId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="lt-video-link"
+                >
+                  <YouTubeIcon size={15} variant="color" />
+                  <span>Vídeo: {item.videoTitle}</span>
+                </a>
               </div>
             </div>
           );
@@ -182,11 +184,23 @@ const featuredProducts = RECOMMENDED_PRODUCTS.filter((p) => p.featured);
 <script is:inline>
   (function () {
     const searchInput = document.getElementById('prod-search');
-    const filterButtons = document.querySelectorAll('[data-prod-filter]');
+    const catSelect = document.getElementById('prod-cat-select');
+    const listTitle = document.getElementById('lt-list-title');
+    const listCount = document.getElementById('lt-list-count');
     const items = document.querySelectorAll('.lt-item');
-    const groups = document.querySelectorAll('.lt-group');
     const emptyMsg = document.getElementById('lt-empty');
-    let activeFilter = 'all';
+
+    const titleMap = {
+      all: 'Mais recentes do canal',
+      featured: 'Destaques do Canal',
+      'smart-tvs': 'Smart TVs',
+      'tv-box-e-projetores': 'TV Box, Sticks & Projetores',
+      climatizacao: 'Ar-Condicionado Inverter',
+      'casa-inteligente': 'Câmeras Wi-Fi & Casa Inteligente',
+      automotivo: 'Automotivo & Android Auto',
+      'audio-tech-e-casa': 'Tablets, Áudio & Tech',
+      'planos-e-servicos': 'Planos & Fibra',
+    };
 
     function normalize(str) {
       return (str || '')
@@ -196,6 +210,7 @@ const featuredProducts = RECOMMENDED_PRODUCTS.filter((p) => p.featured);
     }
 
     function applyFilters() {
+      const activeFilter = catSelect ? catSelect.value : 'all';
       const q = normalize(searchInput ? searchInput.value.trim() : '');
       const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
       let totalVisible = 0;
@@ -216,24 +231,22 @@ const featuredProducts = RECOMMENDED_PRODUCTS.filter((p) => p.featured);
         if (show) totalVisible++;
       });
 
-      groups.forEach(function (group) {
-        const visibleInGroup = group.querySelectorAll('.lt-item:not([style*="display: none"])').length;
-        group.style.display = visibleInGroup > 0 ? '' : 'none';
-      });
-
+      if (listTitle) {
+        listTitle.textContent = q
+          ? `Resultados para "${searchInput.value.trim()}"`
+          : titleMap[activeFilter] || 'Mais recentes do canal';
+      }
+      if (listCount) {
+        listCount.textContent = `${totalVisible} ${totalVisible === 1 ? 'item' : 'itens'}`;
+      }
       if (emptyMsg) {
         emptyMsg.style.display = totalVisible === 0 ? 'block' : 'none';
       }
     }
 
-    filterButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        activeFilter = btn.getAttribute('data-prod-filter') || 'all';
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        applyFilters();
-      });
-    });
+    if (catSelect) {
+      catSelect.addEventListener('change', applyFilters);
+    }
 
     if (searchInput) {
       searchInput.addEventListener('input', applyFilters);

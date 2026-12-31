@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import YouTubeIcon from '../components/YouTubeIcon.astro';
 import { CATEGORIES, CATEGORY_MAP, SITE } from '../config/site';
+import channelStats from '../data/channel-stats.json';
 import {
   formatDateBR,
   getArticleFallbackThumbnail,
@@ -13,7 +14,7 @@ import {
 const articles = await getPublishedArticles();
 const leadArticle = articles[0];
 const remaining = articles.filter((a) => a.id !== leadArticle?.id);
-const sideArticles = remaining.slice(0, 2);
+const sideArticles = remaining.slice(0, 3);
 const gridArticles = articles;
 
 const jsonLd = [
@@ -40,44 +41,6 @@ const jsonLd = [
 ---
 
 <BaseLayout title={SITE.name} description={SITE.description} jsonLd={jsonLd}>
-  <nav class="mobile-quick-bar" aria-label="Acesso rápido">
-    <div class="container mobile-quick-track">
-      <a href="/" class="mq-pill mq-pill--active" aria-current="page">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-          <polyline points="9 22 9 12 15 12 15 22"></polyline>
-        </svg>
-        Início
-      </a>
-      <a href="/guia/" class="mq-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"></circle>
-          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
-        </svg>
-        Guia de Compra
-      </a>
-      <a href="/produtos/" class="mq-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-          <path d="M3 6h18M16 10a4 4 0 0 1-8 0"></path>
-        </svg>
-        Produtos
-      </a>
-      <a href="/midia-kit/" class="mq-pill">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="7" width="20" height="14" rx="2"></rect>
-          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-        </svg>
-        Mídia Kit
-      </a>
-      <a href="/categoria/smart-tvs/" class="mq-pill">Smart TVs</a>
-      <a href="/categoria/reviews-e-produtos/" class="mq-pill">Reviews</a>
-      <a href="/categoria/android-e-celulares/" class="mq-pill">Celulares</a>
-      <a href="/categoria/noticias-e-seguranca/" class="mq-pill">Notícias</a>
-      <a href="/categoria/streaming-e-apps/" class="mq-pill">Apps</a>
-    </div>
-  </nav>
-
   {leadArticle && (
     <section class="hero-section">
       <div class="container">
@@ -121,12 +84,12 @@ const jsonLd = [
           </a>
 
           <div class="hero-side">
-            <div class="channel-strip">
+            <div class="channel-strip channel-strip--desktop">
               <div style="display: flex; align-items: center; gap: 12px;">
                 <img src="/brand/logo-v3.png" alt="AJ" width="36" height="36" style="flex-shrink: 0;" />
                 <div>
                   <strong>Canal @Aprendemos.Juntos</strong>
-                  <span>299,9K inscritos • 73,8M views totais</span>
+                  <span>{channelStats.subscribersText} • {channelStats.viewsText}</span>
                 </div>
               </div>
               <a
@@ -153,7 +116,7 @@ const jsonLd = [
                     onerror={`this.onerror=null;this.src='${getArticleFallbackThumbnail(art)}';`}
                   />
                 </div>
-                <div>
+                <div class="side-card-body">
                   <span class={`pill cat-pill--${art.data.category}`} style="font-size: 0.68rem; padding: 3px 8px;">
                     {CATEGORY_MAP[art.data.category]?.shortName || art.data.category}
                   </span>
@@ -177,11 +140,11 @@ const jsonLd = [
   <section class="section-block">
     <div class="container">
       <div class="section-head">
-        <div>
-          <h2>Últimas Notícias & Tutoriais</h2>
-          <p>Conteúdos atualizados automaticamente a cada novo vídeo no YouTube.</p>
+        <div class="section-head-copy">
+          <h2>Últimas Notícias &amp; Tutoriais</h2>
+          <p>Guias práticos, comparativos reais e novidades de tecnologia para facilitar seu dia a dia.</p>
         </div>
-        <a href="/buscar/" class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">
+        <a href="/buscar/" class="btn btn-secondary section-head-btn">
           Buscar tudo →
         </a>
       </div>
@@ -210,8 +173,31 @@ const jsonLd = [
         id="empty-filter-msg"
         style="display: none; text-align: center; padding: 40px 20px; color: var(--text-muted);"
       >
-        Ainda não há artigos publicados nesta editoria. Assim que o próximo vídeo sair no YouTube, ele aparecerá aqui automaticamente!
+        Ainda não há artigos publicados nesta editoria. Em breve teremos novidades por aqui!
       </p>
+    </div>
+  </section>
+
+  <!-- Card do canal no mobile (posicionado abaixo das notícias para não interromper a leitura inicial) -->
+  <section class="container channel-strip-mobile-wrap" aria-label="Canal Aprendemos Juntos no YouTube">
+    <div class="channel-strip channel-strip--mobile">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <img src="/brand/logo-v3.png" alt="AJ" width="38" height="38" style="flex-shrink: 0;" />
+        <div>
+          <strong>Canal @Aprendemos.Juntos</strong>
+          <span>{channelStats.subscribersText} • {channelStats.viewsText}</span>
+        </div>
+      </div>
+      <a
+        href={SITE.youtubeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-yt"
+        style="padding: 9px 16px; font-size: 0.84rem;"
+      >
+        <YouTubeIcon size={18} variant="mono" />
+        Assistir no YouTube
+      </a>
     </div>
   </section>
 
@@ -219,7 +205,7 @@ const jsonLd = [
     <div class="partner-banner">
       <div>
         <span class="pill" style="background: rgba(56, 189, 248, 0.2); color: #7dd3fc;">
-          Para Marcas & Agências
+          Para Marcas &amp; Agências
         </span>
         <h2>Quer divulgar sua marca no Aprendemos Juntos?</h2>
         <p>
@@ -227,7 +213,7 @@ const jsonLd = [
         </p>
       </div>
       <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <a href="/midia-kit/" class="btn btn-primary">Ver Mídia Kit & Parcerias</a>
+        <a href="/midia-kit/" class="btn btn-primary">Ver Mídia Kit &amp; Parcerias</a>
         <a href={`mailto:${SITE.email}?subject=Parceria%20Aprendemos%20Juntos`} class="btn btn-secondary" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.25);">
           Falar por E-mail
         </a>
