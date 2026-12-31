@@ -135,10 +135,10 @@ function resolveStoreKey(store: string, storeLabel: string, url: string): string
                     <div class="lt-card-top">
                       <span class={`lt-store lt-store--${storeKey}`}>
                         <img
-                          src={`/images/store-${storeKey}.svg`}
+                          src={storeKey === 'oferta' ? '/images/store-oferta.svg' : `/images/store-${storeKey}.png`}
                           alt=""
-                          width="15"
-                          height="15"
+                          width="16"
+                          height="16"
                           class="store-logo-icon store-logo-icon--sm"
                           loading="lazy"
                           decoding="async"

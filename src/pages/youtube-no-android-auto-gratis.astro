@@ -328,7 +328,7 @@ const jsonLd = [
                 <div class="apk-prod-body">
                   <span class="apk-prod-store">
                     <img
-                      src={`/images/store-${prod.store === 'amazon' || prod.store === 'mercadolivre' || prod.store === 'magalu' ? prod.store : 'oferta'}.svg`}
+                      src={prod.store === 'amazon' || prod.store === 'mercadolivre' || prod.store === 'magalu' ? `/images/store-${prod.store}.png` : '/images/store-oferta.svg'}
                       alt=""
                       width="16"
                       height="16"
