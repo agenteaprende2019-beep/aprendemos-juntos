@@ -360,12 +360,40 @@ const isAndroidAutoApkArticle =
     }
 
     // 1. Links de afiliados já presentes na seção "Onde encontrar..." do artigo
+    //    (estiliza a lista final com nome em texto escuro normal + apenas o botão destacado!)
     prose.querySelectorAll('a[href]').forEach(function (a) {
       const href = a.getAttribute('href') || '';
       if (!AFFILIATE_RE.test(href)) return;
       a.setAttribute('target', '_blank');
       a.setAttribute('rel', 'noopener noreferrer sponsored');
-      addCandidate(a.textContent || '', href);
+      const label = (a.textContent || '').trim();
+      addCandidate(label, href);
+
+      const li = a.parentElement;
+      if (li && li.tagName === 'LI' && li.parentElement && li.parentElement.tagName === 'UL') {
+        const affLinksInLi = Array.from(li.querySelectorAll('a[href]')).filter((el) =>
+          AFFILIATE_RE.test(el.getAttribute('href') || '')
+        );
+        if (affLinksInLi.length === 1) {
+          const fullText = (li.textContent || '').trim();
+          const onlyLinkInLi = fullText === label;
+          let productName = label;
+          if (!onlyLinkInLi) {
+            productName = fullText.replace(label, '').replace(/[:—–\-]+$/, '').trim() || label;
+            addCandidate(productName, href);
+          }
+          li.parentElement.classList.add('affiliate-list-wrap');
+          li.classList.add('affiliate-list-row');
+          li.textContent = '';
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'affiliate-list-name';
+          nameSpan.textContent = productName;
+          a.className = 'affiliate-list-btn';
+          a.textContent = 'Ver oferta ↗';
+          li.appendChild(nameSpan);
+          li.appendChild(a);
+        }
+      }
     });
 
     // 2. Fallback com produtos do mesmo vídeo em produtos.json
@@ -413,7 +441,9 @@ const isAndroidAutoApkArticle =
     const targets = prose.querySelectorAll('li > strong, p > strong, h3');
 
     targets.forEach(function (el) {
-      if (el.closest('a') || el.querySelector('a')) return;
+      if (el.closest('a') || el.querySelector('a') || el.closest('.affiliate-list-row')) return;
+      const parentLi = el.closest('li');
+      if (parentLi && parentLi.querySelector('a[href]')) return;
       const rawText = (el.textContent || '').trim();
       const match = findBestMatch(rawText);
       if (!match) return;
@@ -439,13 +469,16 @@ const isAndroidAutoApkArticle =
 
       el.textContent = '';
       el.appendChild(link);
-      el.insertAdjacentText('afterend', ' ');
       el.insertAdjacentElement('afterend', buyBtn);
     });
 
     // Também adiciona o botão "Ver oferta ↗" em links afiliados já gerados inline pelo Gemini (fora da lista final)
     prose.querySelectorAll('ol li a[href], p a[href]').forEach(function (a) {
-      if (a.classList.contains('inline-prod-link') || a.classList.contains('inline-buy-btn')) return;
+      if (
+        a.classList.contains('inline-prod-link') ||
+        a.classList.contains('inline-buy-btn') ||
+        a.classList.contains('affiliate-list-btn')
+      ) return;
       const href = a.getAttribute('href') || '';
       if (!AFFILIATE_RE.test(href)) return;
       const nextEl = a.nextElementSibling;
@@ -457,7 +490,6 @@ const isAndroidAutoApkArticle =
       buyBtn.rel = 'noopener noreferrer sponsored';
       buyBtn.className = 'inline-buy-btn';
       buyBtn.textContent = 'Ver oferta ↗';
-      a.insertAdjacentText('afterend', ' ');
       a.insertAdjacentElement('afterend', buyBtn);
     });
   })();
