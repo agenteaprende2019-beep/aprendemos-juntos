@@ -442,6 +442,16 @@ const isAndroidAutoApkArticle =
       return entry;
     }
 
+    function resolveStoreKey(store, storeLabel, url) {
+      const s = `${store || ''} ${storeLabel || ''} ${url || ''}`.toLowerCase();
+      if (/mercadolivre|mercado livre|meli\.la/.test(s)) return 'mercadolivre';
+      if (/amazon|amzn\.to|a\.co\//.test(s)) return 'amazon';
+      if (/magalu|magazine luiza|magazineluiza/.test(s)) return 'magalu';
+      if (/aliexpress/.test(s)) return 'aliexpress';
+      if (/melhorplano|melhor plano/.test(s)) return 'melhorplano';
+      return 'oferta';
+    }
+
     function buildOfferCard(item, variant, overrideTitle) {
       const card = document.createElement('a');
       card.href = item.url;
@@ -459,15 +469,22 @@ const isAndroidAutoApkArticle =
       const meta = document.createElement('span');
       meta.className = 'affiliate-offer-meta';
 
-      const dot = document.createElement('span');
-      dot.className = `affiliate-store-dot affiliate-store-dot--${item.store || 'oferta'}`;
-      dot.setAttribute('aria-hidden', 'true');
+      const storeKey = resolveStoreKey(item.store, item.storeLabel, item.url);
+      const logo = document.createElement('img');
+      logo.src = `/images/store-${storeKey}.svg`;
+      logo.alt = '';
+      logo.width = 17;
+      logo.height = 17;
+      logo.loading = 'lazy';
+      logo.decoding = 'async';
+      logo.className = 'store-logo-icon';
+      logo.setAttribute('aria-hidden', 'true');
 
       const storeEl = document.createElement('span');
       storeEl.className = 'affiliate-store-name';
       storeEl.textContent = item.storeLabel || 'Oferta Oficial';
 
-      meta.appendChild(dot);
+      meta.appendChild(logo);
       meta.appendChild(storeEl);
 
       if (item.price) {
